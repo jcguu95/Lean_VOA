@@ -532,13 +532,13 @@ We collect the Mathlib notions that occur in the statement, each explained in pl
   complex manifold $\chsixteenH$, i.e.\ holomorphic.
 \item \lean{Subgroup.adjoinNegOne Γ} is $\pm\Gamma=\{g: g\in\Gamma\ \text{or}\ -g\in\Gamma\}$.
 \end{itemize}
-The two local definitions of the statement file in this area are the cusp $\infty$ and the $q$-parameter.
+The two shared analytic definitions in this area are the cusp $\infty$ and the $q$-parameter.
 \begin{leancode}
 abbrev cuspInfty : OnePoint ℝ := OnePoint.infty
 
 noncomputable def qPar (τ : ℍ) : ℂ := Function.Periodic.qParam 1 (τ : ℂ)
 \end{leancode}
-(\leanpath{VOA/Moonshine/MoonshineCNStatement.lean}.)
+(\leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}, imported by the statement file.)
 \begin{dictionary}
 \lean{OnePoint.infty} is the point $\infty\in\chsixteenP(\chsixteenR)$.  Mathlib's \lean{Function.Periodic.qParam h z} is
 $\exp(2\pi i z/h)$; with $h=1$, \lean{qPar τ} $=e^{2\pi i\tau}=q$.  Since $|q|=e^{-2\pi\operatorname{Im}\tau}<1$, $q$
@@ -917,7 +917,7 @@ def HasCuspValue (f : ℍ → ℂ) (c : OnePoint ℝ) (w : ℂ) : Prop :=
 def IsOtherCusp (Γ : Subgroup (GL (Fin 2) ℝ)) (c : OnePoint ℝ) : Prop :=
   IsCusp c Γ ∧ ∀ γ ∈ Γ, γ • cuspInfty ≠ c
 \end{leancode}
-(\leanpath{VOA/Moonshine/MoonshineCNStatement.lean}.)
+(\leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}.)
 \begin{dictionary}
 \lean{(γ.det : ℝ)} is $\det\gamma$; \lean{γ • cuspInfty} is $\gamma\cdot\infty=a/c$ (or $\infty$ if $c=0$).
 \lean{Tendsto (fun τ => f (γ • τ)) atImInfty (𝓝 w)} is ``$f(\gamma\tau)\to w$ as $\operatorname{Im}\tau\to\infty$,
@@ -986,7 +986,7 @@ structure IsNormalizedHauptmodul (Γ : Subgroup (GL (Fin 2) ℝ)) (f : ℍ → �
 def IsGenusZero (Γ : Subgroup (GL (Fin 2) ℝ)) : Prop :=
   ∃ f : ℍ → ℂ, IsNormalizedHauptmodul Γ f
 \end{leancode}
-(\leanpath{VOA/Moonshine/MoonshineCNStatement.lean}.)
+(\leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}.)
 \begin{dictionary}
 \textbf{Field by field.}  A \lean{structure ... : Prop} is a conjunction of named clauses
 (Chapter~\ref{ch:01}, \S\ref{ch01:sec:structures}).
@@ -1011,9 +1011,11 @@ conjecture; it records the terminology.
 \textbf{Same as the textbook notion?}  For $\Gamma\le\chsixteenSLR$ commensurable with $\chsixteenSL$ and containing
 the translation $\tau\mapsto\tau+1$ (both hold in the conjecture), \lean{IsNormalizedHauptmodul Γ f} holds if and only
 if $\chsixteenX$ has genus zero, the width of $\infty$ is $1$, and $f$ is its normalised Hauptmodul.  The proof is
-Proposition~\ref{ch16:prop:haupt} below.  It is a paper argument: the library contains neither Riemann surfaces nor
-genus, so this equivalence is a statement \emph{about} the definition, not a Lean theorem.  This is the central
-translation step of the chapter, and the referee should check it.
+Proposition~\ref{ch16:prop:haupt} below.  The full equivalence is a paper argument.  For the moonshine groups of
+Definition~\ref{ch16:def:moonshinegroup}, the geometric bridge in \S\ref{ch16:sec:geometricbridge} formalizes the
+forward construction of the specified biholomorphism.  A numerical genus invariant and the reverse implication
+are not separately formalized here.  The referee should still check the definitions of the source curve, the
+standard sphere, and the agreement of the constructed map with $f$.
 
 \textbf{How the definition could have been wrong, and why it is not.}
 \begin{itemize}
@@ -1074,6 +1076,39 @@ $\chsixteenX\cong\chsixteenP(\C)$ has genus zero, and $F$ is a Hauptmodul with t
 because $F$ is holomorphic with its only pole at $\infty$; \ref{ch16:H5}--\ref{ch16:H8} hold because $F$ is
 bijective. \qed
 
+\subsection{The geometric bridge in Lean}\label{ch16:sec:geometricbridge}
+
+The shared analytic declarations have been moved verbatim from the statement file to
+\leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}, which the statement file now imports.
+Their fully qualified names, bodies and hypotheses are unchanged.  The generic geometric
+proof can therefore be checked independently of the construction of $\Vnat$, using the same
+definitions as the Conway--Norton statement.
+
+For a moonshine group $\Gamma$ of Definition~\ref{ch16:def:moonshinegroup},
+\lean{VOA.Moonshine.Geometry.geometricHauptmodul} turns the eight analytic fields into a biholomorphism
+$E:X(\bar\Gamma)\to\chsixteenP(\C)$, where $\bar\Gamma$ is the image in $\mathrm{PSL}_2(\chsixteenR)$.
+The source is TauCeti's \lean{Subgroup.CompactifiedQuotient}: the coarse orbit quotient of $\chsixteenH$
+with one point for each cusp orbit, with its independently constructed quotient and cusp charts.
+The target is \lean{OnePoint ℂ}, with the standard affine and inversion charts in
+\leanpath{VOA/Moonshine/Geometry/RiemannSphere.lean}; its complex structure does not depend on $f$.
+The group adapter proves that the matrix and projective actions have the same orbits.
+
+The construction first descends the original $f$ to the coarse quotient, including elliptic points.
+Its cusp values are those supplied by the analytic fields.  Horoball limits give continuity at each cusp,
+and the removable singularity theorem in charts gives holomorphy, using the inversion chart at a pole.
+The remaining fields give bijectivity, and the holomorphic inverse theorem gives a biholomorphism.
+The companion declarations \lean{geometricEquiv_interior}, \lean{geometricEquiv_infty} and
+\lean{geometricEquiv_normalized} identify this very map with $f$, its distinguished cusp value and its
+original $q$-normalization, respectively.
+The source is \leanpath{VOA/Moonshine/Geometry/GeometricHauptmodul.lean}.
+
+Applied to \lean{conwayNorton g}, the theorem
+\lean{VOA.Moonshine.ConwayNorton.conwayNorton_geometric} states the biholomorphism and these three properties
+together for $T_g$ (\leanpath{VOA/Moonshine/MoonshineCNGeometry.lean}).  Thus the geometric coordinate is a
+Lean conclusion.  The consequences expressed using numerical genus or the meromorphic function field, and
+the reverse implication of Proposition~\ref{ch16:prop:haupt}, remain paper arguments.  This bridge also
+does not add the Conway--Norton table-level identification of groups and levels.
+
 \begin{example}[The eight clauses for $\Gamma_0(2)$; on paper]\label{ch16:ex:gamma02}
 Let $\Gamma=\Gamma_0(2)$ and $f=t+24$, $t(\tau)=(\eta(\tau)/\eta(2\tau))^{24}=\Delta(\tau)/\Delta(2\tau)$, so that
 $f=T_{2B}$ of \eqref{ch16:eq:T2B}.
@@ -1120,8 +1155,10 @@ partition functions of a general orbifold are invariant under congruence groups 
 \end{physics}
 \begin{status}
 \lean{IsNormalizedHauptmodul}, \lean{IsGenusZero}: definitions, printed in
-\leanpath{VOA/Moonshine/MoonshineCNAudit3.lean}, standard axioms.  Proposition~\ref{ch16:prop:haupt}: argued on paper
-only (it is about the meaning of the definition and needs Riemann surfaces, which the library does not have).
+\leanpath{VOA/Moonshine/MoonshineCNAudit3.lean}, standard axioms.  Proposition~\ref{ch16:prop:haupt}: its full
+equivalence is argued on paper.  The forward biholomorphic coordinate construction for moonshine groups is
+formalized in \S\ref{ch16:sec:geometricbridge}; numerical genus and function-field consequences are not
+separately formalized.
 \end{status}
 
 %======================================================================
@@ -1147,7 +1184,7 @@ abbrev gamma1GL (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := ((Gamma1 N : Subgroup S
 def IsMoonshineGroup (Γ : Subgroup (GL (Fin 2) ℝ)) (N : ℕ) : Prop :=
   0 < N ∧ Γ.HasDetOne ∧ gamma0GL N ≤ Γ ∧ Subgroup.Commensurable Γ 𝒮ℒ
 \end{leancode}
-(\leanpath{VOA/Moonshine/MoonshineCNStatement.lean}.)
+(\leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}.)
 \begin{dictionary}
 \textbf{Decoding.}  \lean{((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))} is the image of Mathlib's
 $\Gamma_0(N)\le\chsixteenSL$ under \lean{mapGL ℝ} (\S\ref{ch16:sec:analytic}); likewise \lean{gamma1GL}.  In
@@ -1236,7 +1273,8 @@ other degenerations.
 \begin{status}
 Definitions (propositions); printed in \leanpath{VOA/Moonshine/MoonshineCNAudit3.lean}, standard axioms.  The
 proposition \lean{ConwayNortonConjecture} is \emph{proved}, with no hypotheses, as \lean{conwayNorton}
-(\S\ref{ch16:sec:final}).  The statement file was fixed before the proof was attempted and has not been modified since.
+(\S\ref{ch16:sec:final}).  The logical statement was fixed before the proof was attempted and is unchanged;
+its shared analytic definitions now live in \leanpath{VOA/Moonshine/HauptmodulDefinitions.lean}.
 \end{status}
 
 \begin{definition}[The $\Gamma_1$ variant]\label{ch16:def:gammaone}
@@ -1301,7 +1339,8 @@ $T_g$ (Definition~\ref{ch16:def:mtfun}), with the conventions $q=e^{2\pi i\tau}$
 (Theorem~\ref{ch16:thm:T1}).
 
 \paragraph{(3) ``Normalised Hauptmodul of a genus-zero group''.}  Encoded by \lean{IsNormalizedHauptmodul}, which is
-equivalent to the textbook notion for the groups in question (Proposition~\ref{ch16:prop:haupt}, on paper).  The
+equivalent to the textbook notion for the groups in question (Proposition~\ref{ch16:prop:haupt}, on paper);
+\S\ref{ch16:sec:geometricbridge} formalizes the forward biholomorphic coordinate construction.  The
 normalisation $q^{-1}+0+O(q)$ is Conway--Norton's: it matches $\tr(g|\Vnat_0)=1$ and $\tr(g|\Vnat_1)=0$.
 
 \paragraph{(4) ``Contains $\Gamma_0(N)$ and is commensurable with $\chsixteenSL$''.}  Encoded by
@@ -2186,9 +2225,9 @@ $T_{g^p}$ are taken from the $\Gamma_1$ theorem applied to $g^p$, so the bridge 
 For every automorphism $g$ of $\Vnat$ there are a subgroup $\Gamma_g\le\chsixteenSLR$ and $N\ge1$ such that
 $\Gamma_0(N)\le\Gamma_g$, $\Gamma_g$ is commensurable with $\chsixteenSL$, and the McKay--Thompson series
 $T_g=q^{-1}+\sum_{n\ge1}\tr(g|\Vnat_{n+1})q^n$ is the normalised Hauptmodul of $\Gamma_g$ in the sense of Definition~\ref{ch16:def:cn}; in particular $\Gamma_g$ has
-genus zero (this last consequence is Proposition~\ref{ch16:prop:haupt}, an argument on paper that is not formalized:
-the Lean statement asserts the defining properties of a normalised Hauptmodul, not the topology of
-$\Gamma_g\backslash\mathbb H^{*}$).
+genus zero.  The original Lean statement asserts the eight analytic properties; the downstream theorem
+\lean{conwayNorton_geometric} additionally constructs the specified biholomorphism of the cusp compactification
+with the standard sphere (\S\ref{ch16:sec:geometricbridge}).  Numerical genus is still read off on paper.
 \end{theorem}
 \begin{leancode}
 theorem conwayNorton : ConwayNortonConjecture :=
@@ -2205,9 +2244,9 @@ example (g : AutMonster.AutVnat) : ∃ (Γ : Subgroup (GL (Fin 2) ℝ)) (N : ℕ
 hypotheses}: no arguments, no section variables, no type-class assumptions beyond the fixed objects.  Its proof term
 \lean{M8.conwayNortonConjecture_holds} is the assembly of Chapter~\ref{ch:20}.  The full fidelity discussion is
 \S\ref{ch16:sec:fidelity}: this is the genus-zero form of the Conway--Norton conjecture, for the full automorphism group
-of the library's $\Vnat$.  ``Genus zero'' is read off on paper: Lean proves that $T_g$ has the defining properties of
-a normalised Hauptmodul (\lean{IsNormalizedHauptmodul}), and Proposition~\ref{ch16:prop:haupt} shows, without Lean, that
-a group admitting such a function has genus zero.
+of the library's $\Vnat$.  The geometric bridge in \S\ref{ch16:sec:geometricbridge} proves that this same $T_g$
+is the normalized biholomorphic coordinate on the cusp compactification.  The numerical genus-zero conclusion
+of Proposition~\ref{ch16:prop:haupt} remains a paper consequence of that biholomorphism.
 \end{dictionary}
 \paragraph{Proof on paper; where each step lives.}  Unwinding the proof term, the theorem is the composite of the
 following implications (names in \chsixteenlean{VOA.Moonshine.ConwayNorton}).
@@ -2388,7 +2427,8 @@ declaration & intended meaning & hypotheses; status & check\\
 \chsixteenlean{mckayThompsonFun_one} & $T_1=j-744$ & none; std. & Thm.~\ref{ch16:thm:T1}\\
 \chsixteenlean{SendsInftyTo}, \chsixteenlean{HasCuspValue}, \chsixteenlean{IsOtherCusp} & cusp data & definitions & Def.~\ref{ch16:def:cuspdata}\\
 \chsixteenlean{IsNormalizedHauptmodul}, \chsixteenlean{IsGenusZero} & normalised Hauptmodul; genus zero (width-one cusp) & definitions;
-  equivalence with textbook notion on paper & Def.~\ref{ch16:def:hauptmodul}, Prop.~\ref{ch16:prop:haupt}\\
+  full equivalence with textbook notion on paper; forward geometric bridge in Lean for moonshine groups &
+  Def.~\ref{ch16:def:hauptmodul}, Prop.~\ref{ch16:prop:haupt}, \S\ref{ch16:sec:geometricbridge}\\
 \chsixteenlean{gamma0GL}, \chsixteenlean{gamma1GL}, \chsixteenlean{IsMoonshineGroup} & $\Gamma_0(N)$, $\Gamma_1(N)$ in $\chsixteenGLR$; moonshine
   group & definitions & Def.~\ref{ch16:def:moonshinegroup}\\
 \chsixteenlean{ConwayNortonFor}, \chsixteenlean{ConwayNortonConjecture}, \chsixteenlean{ConwayNortonVia} & the conjecture (genus-zero form) for
@@ -2426,7 +2466,8 @@ declaration & intended meaning & hypotheses; status & check\\
 \bottomrule
 \end{longtable}
 \end{center}
-\noindent\textbf{Files of this chapter and how they are covered.}  \leanpath{MoonshineCNStatement.lean},
+\noindent\textbf{Files of this chapter and how they are covered.}  \leanpath{HauptmodulDefinitions.lean},
+\leanpath{MoonshineCNStatement.lean},
 \leanpath{MoonshineCNTrace.lean}, \leanpath{MoonshineCNTraceBounds.lean}, \leanpath{MoonshineCNFinalAudit.lean}: every
 declaration individually.  \leanpath{MoonshineCNGammaZeroShimizu.lean}, \leanpath{...Cosets.lean},
 \leanpath{...Bridge.lean}, \leanpath{...Galois.lean}, \leanpath{...Family.lean}: headline declarations individually,

@@ -18,7 +18,7 @@ library declares no axiom of its own.
 - **Release:** v1.1 (tag `v1.1`; previous releases v1.06, v1.05 and v1.0). Lean v4.35.0-rc3, Mathlib `b63f6e8a`
 - **Monster package:** [`MoonshineCFSG/`](MoonshineCFSG/), a separate Lake package that depends on this library and on
   AxiomMath's CFSG library, where `GmatEqAutO` is proved (see its [README](MoonshineCFSG/README.md)). The library
-  itself depends only on Mathlib.
+  itself depends on Mathlib and TauCeti; the geometric Hauptmodul bridge does not import CFSG.
 - **Book:** [`Notes/book.pdf`](Notes/book.pdf), *Vertex Operator Algebras in Lean* (sources in
   [`Notes/Textbook/`](Notes/Textbook/))
 - **Brief:** [`Notes/brief.pdf`](Notes/brief.pdf), the book's headline statements with their Lean names and verbatim
@@ -93,6 +93,34 @@ also checks that theorem's axiom footprint.
 
 **Also in the library.** Vertex operator superalgebras, with symplectic fermions and the βγ system as examples, and
 the triplet algebra W(2), proved simple, C₂-cofinite and not rational.
+
+## Geometric Hauptmodul bridge
+
+The shared analytic definitions live in `VOA.Moonshine.HauptmodulDefinitions`.
+They are moved verbatim from `MoonshineCNStatement`, which imports them with the
+same fully qualified names. This lets the generic geometric proof build independently
+of the VOA construction; it introduces no second Hauptmodul predicate.
+
+`VOA.Moonshine.Geometry` connects the existing eight analytic conditions in
+`IsNormalizedHauptmodul` to the corresponding geometric coordinate. Its theorem
+`VOA.Moonshine.Geometry.geometricHauptmodul` constructs a biholomorphism
+from TauCeti's cusp compactification of the specified group quotient to the standard
+Riemann sphere. On the upper half-plane it is the original function, and it sends
+the distinguished cusp to infinity. The sphere uses its usual affine and inversion
+charts, independently of that function. The proof includes descent at elliptic
+orbits and holomorphic extension across the cusps.
+
+`VOA.Moonshine.ConwayNorton.conwayNorton_geometric` applies this bridge to the
+McKay–Thompson functions of every automorphism of V♮, retaining the existing
+normalization. This does not add the Conway–Norton table-level identification of
+groups and levels. The dependency pins remain compatible with Lean v4.35.0-rc3;
+the standard sphere atlas is backported from TauCeti with attribution.
+
+To check the bridge and print the final theorem's axioms:
+
+```sh
+lake build VOA.Moonshine.MoonshineCNGeometry
+```
 
 ## Trust model
 

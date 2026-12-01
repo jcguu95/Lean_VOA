@@ -14,5 +14,10 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "b63f6e8a68d220e3b3bc4f3792bb53650d375f24"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "6e0c6acab5f4c6f42e5f5bab9bd5e4e84f74c380"
+
 [[lean_lib]]
 name = "VOA"

@@ -91,6 +91,7 @@ import VOA.Moonshine.MoonshineLRConwayNortonAudit
 import VOA.Moonshine.MoonshineLRGenerationAudit
 import VOA.Moonshine.MoonshineLRFinOrderAudit
 import VOA.Moonshine.MoonshineCNFinalAudit
+import VOA.Moonshine.MoonshineCNGeometry
 import VOA.Moonshine.MoonshineLRLiftAudit
 import VOA.Moonshine.MoonshineCNGriessAudit
 import VOA.Moonshine.MoonshineCNGriessAudit2
