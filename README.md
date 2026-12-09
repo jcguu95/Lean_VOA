@@ -15,7 +15,9 @@ L<sub>−3/2</sub>(sl₃), and of the other members of the Deligne series under 
 graded unitarity of the boundary admissible L<sub>k</sub>(sl₂) implies that of the minimal models M(2,2n+1). The
 library declares no axiom of its own.
 
-- **Release:** v1.1 (tag `v1.1`; previous releases v1.06, v1.05 and v1.0). Lean v4.35.0-rc3, Mathlib `b63f6e8a`
+- **Upstream release:** v1.1 (tag `v1.1`; previous releases v1.06, v1.05 and v1.0), based on Popov commit `faedf8eb9e3fe275d3ac09e645aac694e496e965`.
+- **Fork toolchain:** Lean v4.37.0-rc1, Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
+- **TauCeti reference:** toolchain versions match [TauCeti main at `e84b5083`](https://github.com/TauCetiProject/TauCeti/commit/e84b508324fd0391cea732ce74fb4c3d597edc83) (2026-12-09).
 - **Monster package:** [`MoonshineCFSG/`](MoonshineCFSG/), a separate Lake package that depends on this library and on
   AxiomMath's CFSG library, where `GmatEqAutO` is proved (see its [README](MoonshineCFSG/README.md)). The library
   itself depends only on Mathlib.
@@ -96,7 +98,7 @@ the triplet algebra W(2), proved simple, C₂-cofinite and not rational.
 
 ## Trust model
 
-**Base.** The library is built with Lean v4.35.0-rc3 and Mathlib `b63f6e8a` and declares no axiom of its own. Production code
+**Base.** The library is built with Lean v4.37.0-rc1 and Mathlib `9a422c5b` and declares no axiom of its own. Production code
 contains no `sorry`, `admit`, `native_decide`, `stop` or `implemented_by`. The repository checker
 `scripts/check_repository.py` rejects any of these, as well as any `axiom` declaration, and requires every library
 file to be reachable from the umbrella module `VOA.lean`. Large finite verifications are done by kernel reduction

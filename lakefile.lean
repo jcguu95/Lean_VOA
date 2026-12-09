@@ -4,6 +4,7 @@ open Lake DSL
 package VOA where
   version := v!"0.1.0"
   keywords := #["math"]
+  -- The VOA sources use the legacy format alongside module-based Mathlib imports.
   allowNonModules := true
   leanOptions := #[
     ⟨`pp.unicode.fun, true⟩,
