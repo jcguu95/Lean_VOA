@@ -62,7 +62,7 @@ theorem top_support_is_pure (Q : MvPolynomial σ ℂ) (a : σ)
     have hz : ((pderiv a)^[r] Q).coeff e = 0 :=
       coeff_iterate_pderiv_eq_zero Q a r e (by omega)
     have hc := congrArg (fun p : MvPolynomial σ ℂ => p.coeff e) hpde
-    rw [VOA.VirasoroScreening.screening_pderiv_coeff, he, coeff_smul, hz, smul_zero] at hc
+    rw [VOA.VirasoroScreening.screening_pderiv_coeff, he, MvPolynomial.coeff_smul, hz, smul_zero] at hc
     exact (mul_ne_zero (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)) (mem_support_iff.mp hd)) hc
   ext j
   by_cases hj : j = a

@@ -167,7 +167,7 @@ theorem not_win_of_vanish : ∀ (k : ℕ) (P : (Fin k → ℂ) → Prop) (r : Mv
       · rw [hp, ← eval_eq_eval_mv_eval']
         exact hv _ (hsv v hvs)
       · rw [hs]; exact Nat.lt_succ_of_le Polynomial.natDegree_map_le
-    have := congrArg (fun q => Polynomial.coeff q p.natDegree) hq
+    have := congrArg (fun q : Polynomial ℂ => q.coeff p.natDegree) hq
     simpa only [Polynomial.coeff_map, Polynomial.coeff_zero, Polynomial.leadingCoeff] using this
 
 /-! ### The `n`-equal game -/

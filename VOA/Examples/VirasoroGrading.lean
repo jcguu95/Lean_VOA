@@ -200,10 +200,9 @@ theorem gradingVir_finiteDimensional (n : ℤ) : FiniteDimensional ℂ (gradingV
   rw [gradingVir]
   apply FiniteDimensional.span_of_finite
   rcases lt_or_ge n 0 with hn | hn
-  · convert Set.finite_empty
-    ext x
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists]
-    rintro ws ⟨hen, -⟩; omega
+  · apply Set.Finite.subset Set.finite_empty
+    rintro x ⟨ws, hen, -⟩
+    omega
   · apply Set.Finite.subset ((finite_energyEq n.toNat).image (negWordVir c))
     rintro x ⟨ws, hen, rfl⟩
     exact ⟨ws, by simp only [Set.mem_setOf_eq]; omega, rfl⟩

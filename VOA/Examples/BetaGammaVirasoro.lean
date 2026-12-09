@@ -991,7 +991,6 @@ theorem omegaBG_eq :
     show (-2 : ℤ) - -1 - 1 = -2 from by norm_num, hb2, hb1, hg1, hg2]
   simp only [mulX_apply, vacBG, mul_one, Acoef]
   push_cast
-  module
 
 /-- `L₀ω = 2ω`. -/
 theorem Lbg_zero_omegaBG : Lbg 0 omegaBG = (2 : ℂ) • omegaBG := by

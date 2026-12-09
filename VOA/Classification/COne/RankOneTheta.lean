@@ -210,6 +210,8 @@ theorem rankOneTheta_S_residues (n₀ : ℤ) (r : ℕ) [NeZero r] {t : ℝ} (ht 
   exact ((hprod.prod_fiberwise hfib).unique (hasSum_fintype _)).trans (by simp)
 
 /-- The lattice case: `θ_{0,1,t}(−1/τ) = (−iτ/(2t))^{1/2} θ_{0,1,1/(4t)}(τ)`. -/
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem rankOneTheta_zero_one_S {t : ℝ} (ht : 0 < t) {τ : ℂ} (hτ : 0 < τ.im) :
     rankOneTheta 0 1 t (-1 / τ) =
       (-I * (τ / (2 * t))) ^ (1 / 2 : ℂ) * rankOneTheta 0 1 (1 / (4 * t)) τ := by

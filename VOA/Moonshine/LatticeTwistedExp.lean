@@ -369,7 +369,7 @@ theorem reflect_gpoly (a b : ℕ) :
 
 theorem coeff_gpoly_reflect (a b t : ℕ) (ht : t ≤ a + b) :
     (gpoly a b).coeff (a + b - t) = (-1 : ℂ) ^ a * (gpoly a b).coeff t := by
-  have := congrArg (fun p => Polynomial.coeff p t) (reflect_gpoly a b)
+  have := congrArg (fun p : Polynomial ℂ => p.coeff t) (reflect_gpoly a b)
   simp only [Polynomial.coeff_reflect, Polynomial.revAt_le ht, Polynomial.coeff_smul,
     smul_eq_mul] at this
   exact this

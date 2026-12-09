@@ -61,7 +61,7 @@ theorem pseudoTraceExpPolynomial_coeff (phi : symmetricFunctionals ℂ A)
     (pseudoTraceExpPolynomial P phi S N r).coeff k =
       if k < r then logExpCoeff k * pseudoTrace P phi (S * N ^ k) else 0 := by
   classical
-  simp [pseudoTraceExpPolynomial, Polynomial.coeff_monomial, eq_comm]
+  simp [pseudoTraceExpPolynomial, Polynomial.coeff_monomial, Finsupp.single_apply, eq_comm]
 
 /-- Evaluation gives the expected finite pseudo-trace exponential. -/
 theorem pseudoTraceExpPolynomial_eval (phi : symmetricFunctionals ℂ A)

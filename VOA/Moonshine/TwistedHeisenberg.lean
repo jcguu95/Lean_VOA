@@ -560,7 +560,7 @@ theorem coeff_thetaT (r : ℕ) (m : (ℕ × Fin r) →₀ ℕ) (p : FockT r) :
     (thetaT r p).coeff m = (-1 : ℂ) ^ m.degree * p.coeff m := by
   induction p using MvPolynomial.induction_on' with
   | monomial n c =>
-    rw [thetaT_monomial, coeff_smul, coeff_monomial, smul_eq_mul]
+    rw [thetaT_monomial, MvPolynomial.coeff_smul, coeff_monomial, smul_eq_mul]
     by_cases h : n = m
     · subst h; simp
     · simp [h]
@@ -629,11 +629,11 @@ theorem thetaT_eq_neg_iff (r : ℕ) (p : FockT r) :
     by_contra hev
     rw [Nat.not_odd_iff_even] at hev
     have : (thetaT r p).coeff m = (-p).coeff m := by rw [h]
-    rw [coeff_thetaT, hev.neg_one_pow, coeff_neg] at this
+    rw [coeff_thetaT, hev.neg_one_pow, MvPolynomial.coeff_neg] at this
     exact hm (by linear_combination this / 2)
   · intro h
     ext m
-    rw [coeff_thetaT, coeff_neg]
+    rw [coeff_thetaT, MvPolynomial.coeff_neg]
     by_cases hm : p.coeff m = 0
     · rw [hm, mul_zero, neg_zero]
     · rw [(h m hm).neg_one_pow]; ring

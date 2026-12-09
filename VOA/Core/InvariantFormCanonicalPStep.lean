@@ -593,7 +593,7 @@ theorem L1pow_smul_neg1 (hqp : ∀ v, v ∈ W.grading 1 → W.L 1 v = 0)
         rw [← Module.End.mul_apply, ← pow_succ', show m - 1 + 1 = m by omega]
     rw [hcoeff, show (m + 1 - 1) = m by omega]
     push_cast
-    rw [show (W.L 1 * W.L 1 ^ m) = (W.L 1 ^ (m+1)) from (pow_succ' (W.L 1) m).symm]
+    rw [Function.comp_apply, hpow]
     -- u₍₋₁₎(L₁^{m+1}a) + u₍₀₎(L₁ᵐa) + m•u₍₀₎(L₁ᵐa) = u₍₋₁₎(L₁^{m+1}a) + (m+1)•u₍₀₎(L₁ᵐa)
     rw [add_smul, one_smul]
     abel

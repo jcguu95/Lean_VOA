@@ -187,7 +187,7 @@ theorem tendsto_rescaled (P : Matrix ι ι ℂ[X]) (d : ι → ℝ)
       (P i j).coeff m * ((-1) ^ m * ((μ : ℂ)⁻¹) ^ (a + b - 2 * m))) atTop
       (𝓝 (∑ m ∈ Finset.range (min a b + 1),
         (P i j).coeff m * ((-1) ^ m * (if a + b - 2 * m = 0 then 1 else 0)))) :=
-    tendsto_finset_sum _ fun m _ =>
+    tendsto_finsetSum _ fun m _ =>
       tendsto_const_nhds.mul (tendsto_const_nhds.mul (tendsto_inv_pow _))
   convert hlim using 2
   -- evaluate the limit
@@ -221,7 +221,7 @@ theorem tendsto_matrix_mul' {α : Type*} {l : Filter α} {m n p : Type*} [Fintyp
     Tendsto (fun a => f a * g a) l (𝓝 (F * G)) := by
   refine tendsto_pi_nhds.mpr fun i => tendsto_pi_nhds.mpr fun q => ?_
   simp only [Matrix.mul_apply]
-  exact tendsto_finset_sum _ fun j _ =>
+  exact tendsto_finsetSum _ fun j _ =>
     (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hf i) j).mul
       (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hg j) q)
 

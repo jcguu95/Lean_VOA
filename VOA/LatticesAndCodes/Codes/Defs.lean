@@ -124,7 +124,7 @@ def dual (C : Code q n) : Code q n := (stdBilin q n).orthogonal C
 
 @[simp] theorem mem_dual {C : Code q n} {x : Fin n → ZMod q} :
     x ∈ C.dual ↔ ∀ y ∈ C, y ⬝ᵥ x = 0 := by
-  simp [dual, LinearMap.BilinForm.isOrtho_def]
+  simp [dual]
 
 theorem mem_dual' {C : Code q n} {x : Fin n → ZMod q} :
     x ∈ C.dual ↔ ∀ y ∈ C, x ⬝ᵥ y = 0 := by

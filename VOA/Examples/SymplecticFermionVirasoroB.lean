@@ -275,8 +275,6 @@ theorem Lsf_bracket_chiM (n : ℤ) (b : Fin 2) (k : ℤ) (x : FockSF) :
       (fun j hj => by rw [if_neg (by omega : ¬ (j + k = 0)), zero_smul]),
       if_pos (by ring), show n - -k = n + k from by ring]
     congr 1
-    push_cast
-    ring
   rw [e1, e2, ← omega_combo (n + k) x b, smul_sub, smul_smul, smul_smul]
 
 /-- The bracket relation in the form used everywhere below. -/
@@ -668,8 +666,6 @@ theorem omegaSF_eq : omegaSF = stWordSF [(0, 1), (0, 0)] := by
 theorem Lsf_zero_omegaSF : Lsf 0 omegaSF = (2 : ℂ) • omegaSF := by
   rw [omegaSF, Lsf_zero_Lsf_vac (-2)]
   congr 1
-  push_cast
-  ring
 
 /-- `L₁ω = 0`: the conformal vector is quasi-primary. -/
 theorem Lsf_one_omegaSF : Lsf 1 omegaSF = 0 := by

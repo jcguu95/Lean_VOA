@@ -110,14 +110,14 @@ theorem a2_posDef : a2.PosDef :=
 
 theorem quad_D4 (v : Fin 4 → ℤ) :
     Matrix.toBilin' (CartanMatrix.D 4) v v =
-      2 * (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2 - v 0 * v 1 - v 1 * v 2 - v 1 * v 3) := by
+      2 * (v 0 ^ 2 + v 2 ^ 2 + v 1 ^ 2 + v 3 ^ 2 - v 0 * v 2 - v 2 * v 1 - v 2 * v 3) := by
   rw [CartanMatrix.D_four, Matrix.toBilin'_apply']
   simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
   ring
 
 theorem sos_D4 (v : Fin 4 → ℤ) :
     ((Matrix.toBilin' (CartanMatrix.D 4) v v : ℤ) : ℚ) =
-      (2 : ℚ) * ((v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ)) ^ 2 + (3/2 : ℚ) * ((v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)) ^ 2 + (4/3 : ℚ) * ((v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)) ^ 2 + (1 : ℚ) * ((v 3 : ℚ)) ^ 2 := by
+      (2 : ℚ) * ((v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ)) ^ 2 + (3/2 : ℚ) * ((v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)) ^ 2 + (4/3 : ℚ) * ((v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)) ^ 2 + (1 : ℚ) * ((v 3 : ℚ)) ^ 2 := by
   rw [quad_D4]
   push_cast
   ring
@@ -126,27 +126,27 @@ theorem eq_zero_of_le_zero_D4 (v : Fin 4 → ℤ)
     (h : Matrix.toBilin' (CartanMatrix.D 4) v v ≤ 0) : v = 0 := by
   have hq : ((Matrix.toBilin' (CartanMatrix.D 4) v v : ℤ) : ℚ) ≤ 0 := by exact_mod_cast h
   rw [sos_D4] at hq
-  have y0 : (v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ) = 0 :=
+  have y0 : (v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ) = 0 :=
     pow_eq_zero_iff two_ne_zero |>.mp
-      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
-  have y1 : (v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ) = 0 :=
+      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
+  have y1 : (v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ) = 0 :=
     pow_eq_zero_iff two_ne_zero |>.mp
-      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
-  have y2 : (v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ) = 0 :=
+      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
+  have y2 : (v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ) = 0 :=
     pow_eq_zero_iff two_ne_zero |>.mp
-      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
+      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
   have y3 : (v 3 : ℚ) = 0 :=
     pow_eq_zero_iff two_ne_zero |>.mp
-      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 1 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-2/3 : ℚ) * (v 2 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
+      (le_antisymm (by linarith [sq_nonneg ((v 0 : ℚ) + (-1/2 : ℚ) * (v 2 : ℚ)), sq_nonneg ((v 2 : ℚ) + (-2/3 : ℚ) * (v 1 : ℚ) + (-2/3 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 1 : ℚ) + (-1/2 : ℚ) * (v 3 : ℚ)), sq_nonneg ((v 3 : ℚ))]) (sq_nonneg _))
   have e0 : (v 0 : ℚ) = 0 := by linarith
-  have e1 : (v 1 : ℚ) = 0 := by linarith
   have e2 : (v 2 : ℚ) = 0 := by linarith
+  have e1 : (v 1 : ℚ) = 0 := by linarith
   have e3 : (v 3 : ℚ) = 0 := by linarith
   ext i
   fin_cases i
   · exact Int.cast_eq_zero.mp e0
-  · exact Int.cast_eq_zero.mp e1
   · exact Int.cast_eq_zero.mp e2
+  · exact Int.cast_eq_zero.mp e1
   · exact Int.cast_eq_zero.mp e3
 
 theorem nonneg_D4 (v : Fin 4 → ℤ) : 0 ≤ Matrix.toBilin' (CartanMatrix.D 4) v v := by

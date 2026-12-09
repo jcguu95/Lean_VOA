@@ -113,7 +113,8 @@ theorem exists_ringHom_apply_ne_of_isAlgebraic {x : ℂ} (hx : IsAlgebraic ℚ x
   apply hy'
   apply Subtype.ext
   have : τ x' = x' := (algebraMap L ℂ).injective h'
-  simpa [τ, hf] using this
+  change f x' = x' at this
+  simpa only [hf] using this
 
 /-- An irrational complex number is moved by some ring endomorphism (indeed automorphism)
 of `ℂ`. -/

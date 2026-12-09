@@ -245,7 +245,7 @@ theorem coeff_quadOp_self (μ : ℕ → ℂ) (K : ℕ) (a : Fin r) (q : FockN r)
   unfold quadOp lvlWt
   rw [coeff_sum, Finset.mul_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [coeff_smul, MvPolynomial.coeff_add, coeff_X_mul_pderiv_self, smul_eq_mul]
+  rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_add, coeff_X_mul_pderiv_self, smul_eq_mul]
   ring
 
 /-- The off-diagonal operator in coefficients (`a ≠ b`). -/
@@ -261,7 +261,7 @@ theorem coeff_quadOp_ne (μ : ℕ → ℂ) (K : ℕ) {a b : Fin r} (hab : a ≠ 
   rw [coeff_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   have h1 : ((k, a) : ℕ × Fin r) ≠ (k, b) := fun h => hab (Prod.mk.inj h).2
-  rw [coeff_smul, MvPolynomial.coeff_add, coeff_X_mul_pderiv_ne h1, coeff_X_mul_pderiv_ne h1.symm,
+  rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_add, coeff_X_mul_pderiv_ne h1, coeff_X_mul_pderiv_ne h1.symm,
     smul_eq_mul]
 
 /-- ⭐ **The joint-eigenvector lemma.**  If `q ≠ 0` is an eigenvector of every `quadOp μ K a b`
@@ -278,7 +278,7 @@ theorem quadOp_joint_eigen (μ : ℕ → ℂ) (hsum : ∀ k k', μ k + μ k' ≠
   have hD : ∀ a s, q.coeff s ≠ 0 → 2 * lvlWt μ K a s = c a a := by
     intro a s hs
     have := congrArg (fun p : FockN r => p.coeff s) (h a a)
-    rw [coeff_quadOp_self, coeff_smul, smul_eq_mul] at this
+    rw [coeff_quadOp_self, MvPolynomial.coeff_smul, smul_eq_mul] at this
     exact mul_right_cancel₀ hs this
   -- monomials of `q` share the level weight of any fixed monomial of `q`
   have hsame : ∀ a s t, q.coeff s ≠ 0 → lvlWt μ K a t ≠ lvlWt μ K a s → q.coeff t = 0 := by
@@ -289,13 +289,13 @@ theorem quadOp_joint_eigen (μ : ℕ → ℂ) (hsum : ∀ k k', μ k + μ k' ≠
   -- levels of monomials of `q` are below `K`
   have hlev : ∀ s, q.coeff s ≠ 0 → ∀ v, s v ≠ 0 → v.1 < K := by
     intro s hs v hv
-    exact hK v ((mem_vars v).2 ⟨s, MvPolynomial.mem_support_iff.2 hs, Finsupp.mem_support_iff.2 hv⟩)
+    exact hK v ((mem_vars_iff_mem_support v).2 ⟨s, MvPolynomial.mem_support_iff.2 hs, Finsupp.mem_support_iff.2 hv⟩)
   obtain ⟨s₀, hs₀⟩ := ne_zero_iff.1 hq
   -- off-diagonal eigenvalues vanish
   have hO : ∀ a b, a ≠ b → c a b = 0 := by
     intro a b hab
     have hc := congrArg (fun p : FockN r => p.coeff s₀) (h a b)
-    rw [coeff_quadOp_ne μ K hab, coeff_smul, smul_eq_mul] at hc
+    rw [coeff_quadOp_ne μ K hab, MvPolynomial.coeff_smul, smul_eq_mul] at hc
     have hz : ∀ k ∈ Finset.range K, μ k *
         ((if s₀ (k, a) = 0 then 0
           else ((s₀ (k, b) : ℂ) + 1) * q.coeff (s₀ - Finsupp.single (k, a) 1 + Finsupp.single (k, b) 1))

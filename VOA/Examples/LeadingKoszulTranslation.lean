@@ -153,7 +153,7 @@ theorem euler_eulerInv (p : MvPolynomial ι A) :
 theorem coeff_zero_euler (p : MvPolynomial ι A) : (euler A ι p).coeff 0 = 0 := by
   have h : (lcoeff A 0).comp (euler A ι) = 0 := by
     refine lin_ext fun m => ?_
-    simp only [LinearMap.comp_apply, euler_monomial, lcoeff_apply, coeff_smul, coeff_monomial,
+    simp only [LinearMap.comp_apply, euler_monomial, lcoeff_apply, MvPolynomial.coeff_smul, coeff_monomial,
       LinearMap.zero_apply, smul_eq_mul]
     by_cases hm : m = 0
     · subst hm; simp [wt]

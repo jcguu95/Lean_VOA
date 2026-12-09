@@ -34,7 +34,7 @@ def AtMost (w : σ → ℕ) (d : ℕ) : Submodule ℂ (MvPolynomial σ ℂ) wher
     · exact hp e h
   smul_mem' := by
     intro c P hp e he
-    exact hp e (right_ne_zero_of_mul (by simpa [coeff_smul] using he))
+    exact hp e (right_ne_zero_of_mul (by simpa [MvPolynomial.coeff_smul] using he))
 
 /-- Every nonzero coefficient lies strictly below weight d. -/
 def Below (w : σ → ℕ) (d : ℕ) : Submodule ℂ (MvPolynomial σ ℂ) where
@@ -47,7 +47,7 @@ def Below (w : σ → ℕ) (d : ℕ) : Submodule ℂ (MvPolynomial σ ℂ) where
     · exact hp e h
   smul_mem' := by
     intro c P hp e he
-    exact hp e (right_ne_zero_of_mul (by simpa [coeff_smul] using he))
+    exact hp e (right_ne_zero_of_mul (by simpa [MvPolynomial.coeff_smul] using he))
 
 /-- A polynomial with homogeneous top Q and strictly lower remainder. -/
 structure Symbol (w : σ → ℕ) (d : ℕ) (P Q : MvPolynomial σ ℂ) : Prop where
@@ -170,7 +170,7 @@ theorem Symbol.component {d : ℕ} {P Q : MvPolynomial σ ℂ} (h : Symbol w d P
   · have hr : (P-Q).coeff e = 0 := by
       by_contra hc
       exact (Nat.lt_irrefl d) (he ▸ h.remainder e hc)
-    simpa only [coeff_sub, sub_eq_zero] using hr
+    simpa only [MvPolynomial.coeff_sub, sub_eq_zero] using hr
   · exact (h.homogeneous.coeff_eq_zero e he).symm
 
 /-- Every component above the declared leading weight is zero. -/

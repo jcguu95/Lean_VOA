@@ -129,6 +129,8 @@ end Matrices
 
 /-- A finite-dimensional semisimple complex algebra admits a symmetric,
 nondegenerate associative trace pairing. -/
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem exists_trace_pairing [FiniteDimensional ℂ R] [IsSemisimpleRing R] :
     ∃ t : R →ₗ[ℂ] ℂ, (∀ a b, t (a * b) = t (b * a)) ∧
       Function.Bijective (pairing t) := by
@@ -179,6 +181,8 @@ omit [∀ i, FiniteDimensional ℂ (U i)] in
   simp [endTrace]
 
 omit [∀ i, FiniteDimensional ℂ (U i)] in
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem endTrace_comm (a b : ∀ i, Module.End ℂ (U i)) :
     endTrace U (a * b) = endTrace U (b * a) := by
   simp only [endTrace_apply, Pi.mul_apply]
@@ -186,6 +190,8 @@ theorem endTrace_comm (a b : ∀ i, Module.End ℂ (U i)) :
 
 /-- The sum of the simple-module traces gives a nondegenerate pairing on
  their full product of endomorphism algebras. -/
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem endTrace_pairing_bijective : Function.Bijective (pairing (endTrace U)) := by
   classical
   have hinj : Function.Injective (pairing (endTrace U)) := by

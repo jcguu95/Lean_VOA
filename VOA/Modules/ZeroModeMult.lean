@@ -138,7 +138,7 @@ theorem eigenvector_mem_weight (N : OrdVModule W M) {γ : ℂ} {y : M}
       rw [hzero, DirectSum.decompose_zero, DirectSum.zero_apply]
     have hcomp : ((DirectSum.decompose N.weight (∑ k ∈ s, ((k - γ) • c k)) j : N.weight j) : M)
         = (0 : M) := by rw [hdz, ZeroMemClass.coe_zero]
-    rw [DirectSum.decompose_sum, DirectSum.sum_apply, AddSubmonoidClass.coe_finset_sum,
+    rw [DirectSum.decompose_sum, DirectSum.sum_apply, AddSubmonoidClass.coe_finsetSum,
       Finset.sum_eq_single j (fun k hks hkj => ?_) (fun hjns => ?_)] at hcomp
     · -- diagonal term: ((j-γ)•c j) at slot j is itself.
       rw [DirectSum.decompose_of_mem_same N.weight (hmem j)] at hcomp

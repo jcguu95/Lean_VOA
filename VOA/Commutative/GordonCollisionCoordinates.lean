@@ -32,6 +32,8 @@ def unshift : Polynomial K[X] →+* MvPolynomial Bool K :=
     (Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X false))
     (MvPolynomial.X true - MvPolynomial.X false)
 
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem unshift_shiftedSpecialize (S : Finset σ) (F : MvPolynomial σ K) :
     unshift (shiftedSpecialize Polynomial.X S (MvPolynomial.map Polynomial.C F)) =
       twoValueEval S F := by
@@ -60,6 +62,8 @@ def shift : MvPolynomial Bool K →+* Polynomial K[X] :=
   MvPolynomial.eval₂Hom (Polynomial.C.comp Polynomial.C)
     (fun b ↦ if b then Polynomial.C Polynomial.X + Polynomial.X else Polynomial.C Polynomial.X)
 
+set_option maxHeartbeats 2000000 in
+-- This proof needs a larger elaboration budget with Lean 4.37.
 theorem shift_twoValueEval (S : Finset σ) (F : MvPolynomial σ K) :
     shift (twoValueEval S F) =
       shiftedSpecialize Polynomial.X S (MvPolynomial.map Polynomial.C F) := by

@@ -366,7 +366,7 @@ theorem vSqHom_omega_zero (x : 𝒱) :
     · exact absurd rfl h.1
     · rw [sqCoeffZ, if_pos (le_of_lt hgt), sqBracketCoeff_zero 2 _ (by norm_num),
         Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero, zero_smul]
-  rw [finsum_eq_finset_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)]
+  rw [finsum_eq_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)]
   have c0 : sqCoeffZ 2 0 0 = 1 := by
     rw [sqCoeffZ, if_pos le_rfl, sqBracketCoeff_zero 2 _ (by norm_num)]; norm_num
   have c1 : sqCoeffZ 2 0 1 = 1 := by

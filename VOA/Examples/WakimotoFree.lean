@@ -1101,7 +1101,7 @@ theorem coeff_X_mul_pderiv (v : Fin 3 × ℕ) (d : Fin 3 × ℕ →₀ ℕ) (Q :
     (X v * pderiv v Q).coeff d = (d v : ℂ) * Q.coeff d := by
   induction Q using MvPolynomial.induction_on' with
   | monomial s a =>
-      rw [X_mul_pderiv_monomial, coeff_smul, coeff_monomial]
+      rw [X_mul_pderiv_monomial, MvPolynomial.coeff_smul, coeff_monomial]
       by_cases h : s = d
       · subst h; simp [nsmul_eq_mul]
       · simp [h]

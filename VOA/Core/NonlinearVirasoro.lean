@@ -599,7 +599,7 @@ theorem list_last_of_append_one {α : Type*} {l : List α} {x a b c : α}
 
 /-- Decidable equality on words, inherited from lists. -/
 instance freeMonoidDecidableEq {α : Type*} [DecidableEq α] : DecidableEq (FreeMonoid α) :=
-  inferInstanceAs (DecidableEq (List α))
+  FreeMonoid.toListEquiv.decidableEq
 
 /-- The three-letter test word `[TᵗL/t!, L, L]` of `T(R)` for the Virasoro generator set. -/
 def testWord (t : ℕ) : FreeMonoid (GenIdx Unit) :=
@@ -634,7 +634,7 @@ theorem ofList_three_eq_testWord (t mn nn : ℕ) :
   constructor
   · intro h
     have hl : [((), mn), ((), nn), (((), 0) : GenIdx Unit)]
-        = [((), t), ((), 0), ((), 0)] := h
+        = [((), t), ((), 0), ((), 0)] := congrArg FreeMonoid.toList h
     simp only [List.cons.injEq, Prod.mk.injEq, and_true, true_and] at hl
     exact ⟨hl.1, hl.2⟩
   · rintro ⟨rfl, rfl⟩; rfl
@@ -645,9 +645,9 @@ theorem two_letter_eq_testWord {t : ℕ} {w : FreeMonoid (GenIdx Unit)} {a b : �
     (h : w * FreeMonoid.of ((), a) * FreeMonoid.of ((), b) = testWord t) :
     w = FreeMonoid.ofList [((), t)] ∧ a = 0 ∧ b = 0 := by
   have hl : FreeMonoid.toList w ++ [((), a)] ++ [(((), b) : GenIdx Unit)]
-      = [((), t), ((), 0), ((), 0)] := h
+      = [((), t), ((), 0), ((), 0)] := congrArg FreeMonoid.toList h
   obtain ⟨hw, hx, hy⟩ := list_three_of_append_two hl
-  exact ⟨hw, congrArg Prod.snd hx, congrArg Prod.snd hy⟩
+  exact ⟨FreeMonoid.ext hw, congrArg Prod.snd hx, congrArg Prod.snd hy⟩
 
 /-- Appending a **one**-letter tail with a nonzero index never hits the test word: the last letter
 of the test word is the bottom generator. -/
@@ -655,7 +655,7 @@ theorem one_letter_ne_testWord (t : ℕ) (w : FreeMonoid (GenIdx Unit)) {n : ℕ
     w * FreeMonoid.of ((), n) ≠ testWord t := by
   intro h
   have hl : FreeMonoid.toList w ++ [(((), n) : GenIdx Unit)]
-      = [((), t), ((), 0), ((), 0)] := h
+      = [((), t), ((), 0), ((), 0)] := congrArg FreeMonoid.toList h
   exact hn (congrArg Prod.snd (list_last_of_append_one hl))
 
 /-- The divided powers of a **bottom** generator are the generators themselves. -/
@@ -816,7 +816,8 @@ theorem wordCoord_gv_two (t : ℕ) (x y : GenIdx Unit) :
     rfl
   rw [e, wordCoord_wbasis, if_neg]
   intro h
-  have hl : [x, y] = [((), t), (((), 0) : GenIdx Unit), ((), 0)] := h
+  have hl : [x, y] = [((), t), (((), 0) : GenIdx Unit), ((), 0)] :=
+    congrArg FreeMonoid.toList h
   simp at hl
 
 /-- **The `D = 1` slice is strictly smaller than the two-sided ideal.**  The witness is

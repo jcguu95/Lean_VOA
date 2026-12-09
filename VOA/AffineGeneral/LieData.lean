@@ -158,7 +158,7 @@ theorem struct_casimir_contract (c e : ι) :
       if c = e then 2 * D.h else 0 := by
   have h := congrArg (fun x : 𝔤 => D.coordinates x e) (D.casimir (D.generator c))
   simp only [D.dualGenerator_expand, sum_lie, smul_lie, lie_sum, lie_smul, D.generator_bracket,
-    map_sum, map_smul, Finsupp.coe_finset_sum, Finsupp.coe_smul, Finset.sum_apply,
+    map_sum, map_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply,
     Pi.smul_apply, smul_eq_mul, coordinates] at h
   simp only [generator, Module.Basis.repr_self, Finsupp.single_apply, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true, Finset.mul_sum] at h
