@@ -144,11 +144,15 @@ variable (Bs : OppBase W M) (z : ℂ)
 def Wit (a : V) (α : Module.Dual ℂ M) (k : ℕ) (N : ℤ) : Prop :=
   ∀ q : ℂ[X], Bs.ys a (T N * Polynomial.toLaurent (lz z ^ k * q)) α = 0
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- `α` is a `P(z)`-linear functional. -/
 def InD (α : Module.Dual ℂ M) : Prop := ∀ a : V, ∃ (k : ℕ) (N : ℤ), Bs.Wit z a α k N
 
 variable {Bs z}
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 theorem Wit.mono {a : V} {α : Module.Dual ℂ M} {k k' : ℕ} {N N' : ℤ} (h : Bs.Wit z a α k N)
     (hk : k ≤ k') (hN : N ≤ N') : Bs.Wit z a α k' N' := by
   intro q
@@ -225,6 +229,8 @@ noncomputable def yR (hz : z ≠ 0) (a : V) (n : ℤ) (α : Module.Dual ℂ M) :
       (bzB hz (h.choose_spec.choose - n).toNat h.choose * lz z ^ h.choose)) α
   else 0
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- **Independence of the choices.** Any witness and any Bézout data with `L ≥ N − n`
 compute the regularized mode. -/
 theorem yR_eq (hz : z ≠ 0) {a : V} {α : Module.Dual ℂ M} {k : ℕ} {N : ℤ}
