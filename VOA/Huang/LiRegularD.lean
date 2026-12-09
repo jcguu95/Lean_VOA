@@ -144,8 +144,6 @@ variable (Bs : OppBase W M) (z : ℂ)
 def Wit (a : V) (α : Module.Dual ℂ M) (k : ℕ) (N : ℤ) : Prop :=
   ∀ q : ℂ[X], Bs.ys a (T N * Polynomial.toLaurent (lz z ^ k * q)) α = 0
 
-set_option maxHeartbeats 2000000 in
--- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- `α` is a `P(z)`-linear functional. -/
 def InD (α : Module.Dual ℂ M) : Prop := ∀ a : V, ∃ (k : ℕ) (N : ℤ), Bs.Wit z a α k N
 
