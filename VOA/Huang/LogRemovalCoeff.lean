@@ -117,8 +117,8 @@ theorem monoEig_add_int (x : ℂ) (m : ℤ) : monoEig (x + m) = monoEig x := by
   rw [add_mul, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
 theorem monoEig_sub_nat (x : ℂ) (m : ℕ) : monoEig (x - m) = monoEig x := by
-  have := monoEig_add_int x (-(m : ℤ))
-  rw [← this]; congr 1; push_cast; ring
+  simpa only [Int.cast_neg, Int.cast_natCast, sub_eq_add_neg] using
+    monoEig_add_int x (-(m : ℤ))
 
 /-- If `λ + m = μ + n` with `m, n ∈ ℕ`, the monodromy eigenvalues agree. -/
 theorem monoEig_eq_of_add_nat_eq {lam μ : ℂ} {m n : ℕ} (h : lam + m = μ + n) :

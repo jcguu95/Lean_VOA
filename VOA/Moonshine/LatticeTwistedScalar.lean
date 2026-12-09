@@ -104,8 +104,7 @@ theorem sum_gz_cbinom (a b : ℕ) (M : ℤ) :
         rw [hterm, mul_smul_comm, LinearMap.map_smul_of_tower, smul_eq_mul]
     _ = coeff a (X ^ a * (bs ((M : ℂ) / 2) * Wser ^ a * (1 + bs (-1 / 2)) ^ b)) := by
         rw [hG, one_sub_bs_half, mul_pow]
-        congr 1
-        ring
+        exact congrArg (fun p : PowerSeries ℂ => coeff a p) (by ring)
     _ = (1 / 2 : ℂ) ^ a * 2 ^ b := by
         rw [coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, coeff_zero_eq_constantCoeff_apply]
         simp only [map_mul, map_pow, map_add, map_one, constantCoeff_bs, constantCoeff_Wser]
