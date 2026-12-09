@@ -150,7 +150,7 @@ theorem blockRelSpanG_le_ker {S : 𝒱 →ₗ[ℂ] FormalQSeries} {hbase : ℂ}
   · refine LinearMap.mem_ker.mpr ?_
     rw [map_add, blockLift_ιG, map_sum]
     refine Subtype.ext ?_
-    rw [Submodule.coe_add, blockRestrict_coe, map_sum (QSeriesAt hbase).subtype]
+    rw [Submodule.coe_add, blockRestrict_coe, AddSubmonoidClass.coe_finsetSum]
     have hterm : ∀ m ∈ Finset.range K,
         (((blockLift hsupp) (coefG m • ιG (vSqZ W a ka (2 * (m + 2) - 2 : ℤ) v))
             : ↥(QSeriesAt hbase)) : FormalQSeries)

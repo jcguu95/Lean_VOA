@@ -340,7 +340,7 @@ theorem prod_FgenTFld_YTLFld_pos (a : Fin (rank L)) (β : L.carrier) (e : ℤ) {
 
 /-- **The generating set of the twisted lattice field system**: the rescaled twisted Heisenberg
 generators and all rescaled twisted exponential fields. -/
-def latGenSet : Set (Fld (FockT (rank L) ⊗[ℂ] Rep (cocMat L) (isUnit_det_cocMat L hEven hU))) :=
+noncomputable def latGenSet : Set (Fld (FockT (rank L) ⊗[ℂ] Rep (cocMat L) (isUnit_det_cocMat L hEven hU))) :=
   Set.range (FgenTFld L hEven hU) ∪ Set.range (fun p : L.carrier × ℤ => YTLFld L hEven hU p.1 p.2)
 
 theorem latGenSet_local (hPos : L.PosDef) :
