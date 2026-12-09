@@ -166,13 +166,13 @@ theorem im_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) : 0 < (-1 / τ : ℂ).im := 
   rw [h]
   positivity
 
-set_option maxHeartbeats 2000000 in
--- This declaration needs a larger elaboration budget with Lean 4.37.
 theorem gaussCoeff_neg_one_div {τ : ℂ} (hτ0 : τ ≠ 0) :
     gaussCoeff (-1 / τ) = (Real.pi : ℂ) * Complex.I / τ := by
   rw [gaussCoeff]
   field_simp
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- The Fourier transform of the Gaussian `v ↦ e^{π i (-1/τ) v²}` is
 `(τ/i)^{n/2} e^{π i τ v²}`.  This is Ebeling's Lemma 2.1 in the form Proposition 2.1 needs;
 the input is Mathlib's `fourier_gaussian_innerProductSpace`. -/

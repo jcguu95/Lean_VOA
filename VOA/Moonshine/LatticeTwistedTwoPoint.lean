@@ -40,8 +40,6 @@ variable {r : ℕ}
 
 /-! ## Good bounds -/
 
-set_option maxHeartbeats 2000000 in
--- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- `Q` bounds all `E⁺` coefficients relevant for the pair `(v, u)` on `x`. -/
 def GoodB (v u : Fin r → ℂ) (x : FockT r) (Q : ℕ) : Prop :=
   (∀ q, Q ≤ q → EpC v q x = 0) ∧ (∀ q, Q ≤ q → EpC u q x = 0) ∧
@@ -130,6 +128,8 @@ theorem DD_sMz_mul (v u : Fin r → ℂ) (A p : ℤ) (y : FockT r) (Q : ℕ)
   rw [Finset.smul_sum, Finset.sum_range_eq_of_vanish' Q (Q + J - j) (by omega)
     (fun m _ hm => hF1 j m hm)]
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- **The two-point function**: `DD v A (DD u B x) = Σ_j fco(⟨v,u⟩)_j · NN(A+j, B−j) x`. -/
 theorem DD_DD_eq (v u : Fin r → ℂ) {x : FockT r} {Q : ℕ} (hQ : GoodB v u x Q) (A B : ℤ) (J : ℕ)
     (hJ : B + Q ≤ J) :
