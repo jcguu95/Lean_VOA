@@ -189,6 +189,7 @@ theorem diagonalBound_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K) :
     exact hp.mul (by simpa [liftGenerators] using diagonalBound_generator (K := K) (i.val + 1))
 
 set_option maxHeartbeats 2000000 in
+-- Nested polynomial congruence needs a larger elaboration budget with Lean 4.37.
 /-- Evaluation of occupancy at a subset cardinality recovers literal specialization. -/
 theorem map_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K)
     (S : Finset σ) :
