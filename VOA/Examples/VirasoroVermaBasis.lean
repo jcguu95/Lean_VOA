@@ -187,9 +187,10 @@ entry i stands for the part i+1. -/
 def VermaPartitions (n : ℕ) := {w : List ℕ // SortedWord w ∧ energyHW w=n}
 
 /-- The finite partition index type needed for level matrices and dimensions. -/
-noncomputable instance vermaPartitionsFintype (n : ℕ) : Fintype (VermaPartitions n) :=
-  ((verma_finite_energyEq n).subset
-    (fun w (hw : SortedWord w ∧ energyHW w = n) => hw.2)).fintype
+noncomputable instance vermaPartitionsFintype (n : ℕ) : Fintype (VermaPartitions n) := by
+  have hs : {w : List ℕ | SortedWord w ∧ energyHW w = n}.Finite :=
+    (verma_finite_energyEq n).subset (fun _ hw => hw.2)
+  exact hs.fintype
 
 /-- The original creation word, regarded as a vector in its level span. -/
 noncomputable def vermaLevelWord (n : ℕ) (w : VermaPartitions n) : sortedSpan c h n :=
