@@ -188,6 +188,7 @@ theorem diagonalBound_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K) :
     rw [map_mul]
     exact hp.mul (by simpa [liftGenerators] using diagonalBound_generator (K := K) (i.val + 1))
 
+set_option maxHeartbeats 2000000 in
 /-- Evaluation of occupancy at a subset cardinality recovers literal specialization. -/
 theorem map_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K)
     (S : Finset σ) :
@@ -199,7 +200,6 @@ theorem map_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K)
   | mul_X p i hp =>
     simp only [map_mul, Polynomial.map_mul, hp, MvPolynomial.aeval_X]
     congr 1
-    set_option maxHeartbeats 800000 in
     simp [liftGenerators, generator, eval_binomial, specialize_esymm,
       ← Polynomial.C_mul_X_pow_eq_monomial]
 
