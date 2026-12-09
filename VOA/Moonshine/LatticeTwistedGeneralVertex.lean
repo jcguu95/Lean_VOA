@@ -76,7 +76,7 @@ theorem prod_FgenTFld_YTLFld_pos (a : Fin (rank L)) (β : L.carrier) (e : ℤ) {
   rw [bracketDist_FgenT_YTg, cCoeff_deltaDeriv, if_neg (by omega)]
   rfl
 
-def latGenSet : Set (Fld (FockT (rank L) ⊗[ℂ] Space L hEven C)) :=
+noncomputable def latGenSet : Set (Fld (FockT (rank L) ⊗[ℂ] Space L hEven C)) :=
   Set.range (FgenTFld L hEven C) ∪ Set.range (fun p : L.carrier × ℤ => YTLFld L hEven C p.1 p.2)
 
 theorem latGenSet_local (hPos : L.PosDef) :

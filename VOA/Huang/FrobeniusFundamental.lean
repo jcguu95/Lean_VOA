@@ -259,8 +259,9 @@ theorem basis_indep {s : ℕ} (hs : 1 ≤ s) {c : ℕ → PowerSeries ℂ} (hc :
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [logFun_smul, ← logFun_add_nat]
     have hjμ : monoEig j.exp = μ := (Finset.mem_filter.mp hj).2
-    congr 1
-    rw [← hjμ, repOf_add_nShift j.exp_mem]
+    have hexp : repOf s c μ + (nShift s c j.exp : ℂ) = j.exp := by
+      rw [← hjμ, repOf_add_nShift j.exp_mem]
+    exact congrArg (fun lam : ℂ => a j * logFun lam (basisSol j) t) hexp
   have hsum : ∀ t ∈ halfPlane, ∑ μ ∈ M, logFun (repOf s c μ) (Q μ) t = 0 := by
     intro t ht
     rw [Finset.sum_congr rfl fun μ _ => hfib μ t ht]
