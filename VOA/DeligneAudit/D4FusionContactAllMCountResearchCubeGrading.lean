@@ -16,7 +16,7 @@ theorem deriv_eq_sum (D : Derivation K (P8 K) (P8 K)) :
   change D (MvPolynomial.X j) = (Derivation.coeFnAddMonoidHom
     (∑ i : Fin 8, D (MvPolynomial.X i) • MvPolynomial.pderiv i)) (MvPolynomial.X j)
   rw [map_sum,Finset.sum_apply]
-  simp [Derivation.smul_apply,smul_eq_mul,MvPolynomial.pderiv_X,Pi.single_apply]
+  simp [Derivation.coeFnAddMonoidHom_apply,Derivation.smul_apply,smul_eq_mul,MvPolynomial.pderiv_X,Pi.single_apply]
 
 theorem deriv_apply_eq_sum (D : Derivation K (P8 K) (P8 K)) (p : P8 K) :
     D p = ∑ i : Fin 8, D (MvPolynomial.X i) * MvPolynomial.pderiv i p := by
