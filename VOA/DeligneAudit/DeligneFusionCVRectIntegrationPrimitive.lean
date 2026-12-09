@@ -56,7 +56,7 @@ theorem primitive_derivative (p : (Polynomial A)) :
       | succ n =>
           rw [derivative_monomial_succ_smul, map_smul, primitive_monomial, smul_smul,
             mul_inv_cancel₀ (by exact_mod_cast Nat.succ_ne_zero n), one_smul]
-          simp only [Polynomial.coeff_monomial, Nat.add_one_ne_zero, if_false,
+          simp only [Polynomial.coeff_monomial_apply, Nat.add_one_ne_zero, if_false,
             map_zero, sub_zero]
 
 /-- A functional killing every zero-mode-free polynomial factors through
