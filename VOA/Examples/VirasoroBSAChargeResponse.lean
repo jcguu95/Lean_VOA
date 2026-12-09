@@ -254,6 +254,8 @@ theorem fockMap_bsaL2_propagation_error {c lam : ℂ}
       rw [show (j:ℤ)-((k+2:ℕ):ℤ) = -((k-j.val:ℕ):ℤ)-2 by have := j.isLt; omega]
       exact FDeg_mono hle (Lld_mem_FDeg lam (k-j.val) hp)
 
+set_option maxHeartbeats 2000000 in
+-- The final scalar congruence needs a larger elaboration budget with Lean 4.37.
 /-- The source response has top coefficient (k+1)/2 times the old BSA
 coefficient, while the intermediate response acquires the next recursion
 factor. These simultaneous estimates sum all contributions to the top degree. -/
