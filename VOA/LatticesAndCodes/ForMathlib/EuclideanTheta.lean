@@ -166,6 +166,8 @@ theorem im_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) : 0 < (-1 / τ : ℂ).im := 
   rw [h]
   positivity
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 theorem gaussCoeff_neg_one_div {τ : ℂ} (hτ0 : τ ≠ 0) :
     gaussCoeff (-1 / τ) = (Real.pi : ℂ) * Complex.I / τ := by
   rw [gaussCoeff]

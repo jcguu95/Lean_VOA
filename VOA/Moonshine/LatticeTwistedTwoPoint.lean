@@ -40,6 +40,8 @@ variable {r : ℕ}
 
 /-! ## Good bounds -/
 
+set_option maxHeartbeats 2000000 in
+-- This declaration needs a larger elaboration budget with Lean 4.37.
 /-- `Q` bounds all `E⁺` coefficients relevant for the pair `(v, u)` on `x`. -/
 def GoodB (v u : Fin r → ℂ) (x : FockT r) (Q : ℕ) : Prop :=
   (∀ q, Q ≤ q → EpC v q x = 0) ∧ (∀ q, Q ≤ q → EpC u q x = 0) ∧
