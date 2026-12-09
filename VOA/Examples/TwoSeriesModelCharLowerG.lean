@@ -243,7 +243,7 @@ theorem idxP_indep {n : ℕ} {P : List ℕ} (hP : P ≠ [] ∧ P.length ≤ n) {
     intro w
     ext d
     rw [MvPolynomial.coeff_zero, Finsupp.zero_apply, coeff_sum]
-    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul, mul_assoc]
+    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul, mul_assoc]
     apply (mul_right_injective₀ hNv)
     simp only [mul_zero, Finset.mul_sum]
     by_cases hW : ∑ i, d i + jcount w.1 + nbL P + 2 * tsL P = N
@@ -254,7 +254,7 @@ theorem idxP_indep {n : ℕ} {P : List ℕ} (hP : P ≠ [] ∧ P.length ≤ n) {
         intro ro _
         apply Finset.sum_congr rfl
         intro x _
-        rw [LamG_push_own hP, toF_coe, eval_own_eq, coeff_smul, smul_eq_mul]
+        rw [LamG_push_own hP, toF_coe, eval_own_eq, MvPolynomial.coeff_smul, smul_eq_mul]
         ring
       · intro k _ hk
         apply Finset.sum_eq_zero
@@ -274,7 +274,7 @@ theorem idxP_indep {n : ℕ} {P : List ℕ} (hP : P ≠ [] ∧ P.length ≤ n) {
         have h1 := tsL_le_sqL P
         rw [awt_topExp]
         omega)
-      rw [eval_own_eq, coeff_smul, smul_eq_mul] at hzero
+      rw [eval_own_eq, MvPolynomial.coeff_smul, smul_eq_mul] at hzero
       rw [(mul_eq_zero.mp hzero).resolve_left hNv, mul_zero, mul_zero]
   have hy0 := block_indep (nbL P) k0 hk0 y hy
   have hs0 : VL P * ∑ x ∈ fibE P N ro0, κ ⟨k0, (ro0, x)⟩ • FamL P x = 0 := by

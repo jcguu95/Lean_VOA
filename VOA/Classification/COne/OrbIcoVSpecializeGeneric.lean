@@ -113,7 +113,7 @@ theorem exists_finiteBlock_coordinates (self : Bool) (R : ℕ) (a : FiniteFockPB
           (symbolFamilyMap self s
             (vermaLevelState (familyCharge s) (symbolFamilyWeight self s) n.val
               (a n j))).coeff d.val := by
-      simpa only [finiteBlockFock,LinearMap.comp_apply,coeff_sum,coeff_smul,smul_eq_mul,v] using! hm
+      simpa only [finiteBlockFock,LinearMap.comp_apply,coeff_sum,MvPolynomial.coeff_smul,smul_eq_mul,v] using! hm
     rw [hcol]
     simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
     apply Finset.sum_congr rfl

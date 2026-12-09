@@ -95,7 +95,7 @@ def particlePolynomialLinear (D : ℕ) (color : ι → Fin 3) :
     split_ifs <;> simp
   map_smul' c L := by
     ext r
-    simp only [coeff_particlePolynomial, LinearMap.smul_apply, coeff_smul]
+    simp only [coeff_particlePolynomial, LinearMap.smul_apply, MvPolynomial.coeff_smul]
     split_ifs <;> simp
 
 /-- The exponent fiber is exactly the ordered antidiagonal used in ordinary series products. -/

@@ -54,7 +54,7 @@ theorem exists_first_freeLi_component (P : WakFock) (hP : P≠0) :
   · exact weightedHomogeneousComponent_isWeightedHomogeneous d P
   · apply mem_freeLiAtLeast_of_coeff
     intro f hf
-    rw [coeff_sub] at hf
+    rw [MvPolynomial.coeff_sub] at hf
     change P.coeff f-(weightedHomogeneousComponent freeLiWeight d P).coeff f≠0 at hf
     rw [coeff_weightedHomogeneousComponent] at hf
     by_cases hd : Finsupp.weight freeLiWeight f=d

@@ -32,10 +32,10 @@ theorem hypPBWMap_coefficient_at_max (κ ell : ℂ) (p : hypFock)
       have hlt := (hypBFiltered_mem _ _ _).mp (hypPBWMap_leading κ ell t) e hc
       have hle := hmax t ht
       omega
-    rw [coeff_sub, coeff_smul] at hz
+    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_smul] at hz
     have hm : (monomial t (p.coeff t) : hypFock) = p.coeff t • monomial t 1 := by
       rw [smul_monomial, smul_eq_mul, mul_one]
-    rw [hm, map_smul, coeff_smul, sub_eq_zero.mp hz]
+    rw [hm, map_smul, MvPolynomial.coeff_smul, sub_eq_zero.mp hz]
     by_cases hte : t = e
     · subst t
       simp [mul_comm]

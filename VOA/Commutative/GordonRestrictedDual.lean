@@ -65,7 +65,7 @@ def particleMap (m D : ℕ) (color : ι → Fin 3) :
     split_ifs <;> simp [pullbackDual, extendDual]
   map_smul' c L := by
     ext r
-    simp only [coeff_particlePolynomial, coeff_smul]
+    simp only [coeff_particlePolynomial, MvPolynomial.coeff_smul]
     split_ifs <;> simp [pullbackDual, extendDual]
 
 /-- Exact ordinary coefficients of the realized dual polynomial. -/

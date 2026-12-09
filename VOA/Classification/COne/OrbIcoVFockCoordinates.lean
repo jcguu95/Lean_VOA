@@ -22,7 +22,7 @@ instance fockOccupations_fintype (N : ℕ) : Fintype (FockOccupations N) :=
 def fockCoordinates (N : ℕ) : gradingWN 1 N →ₗ[ℂ] (FockOccupations N → ℂ) where
   toFun v d := v.val.coeff d.val
   map_add' v w := by ext d; exact MvPolynomial.coeff_add _ _ _
-  map_smul' z v := by ext d; exact coeff_smul _ _ _
+  map_smul' z v := by ext d; exact MvPolynomial.coeff_smul _ _ _
 
 theorem fockCoordinates_injective (N : ℕ) : Function.Injective (fockCoordinates N) := by
   intro v w he

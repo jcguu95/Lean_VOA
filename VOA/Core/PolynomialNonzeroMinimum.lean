@@ -40,7 +40,7 @@ theorem exists_nonzero_symbol (w : σ → ℤ) (P : MvPolynomial σ ℂ) (hP : P
   refine ⟨d,Q,hQ,weightedHomogeneousComponent_isWeightedHomogeneous d P,?_⟩
   apply (mem_iff _).mpr
   intro f hf
-  rw [coeff_sub] at hf
+  rw [MvPolynomial.coeff_sub] at hf
   change P.coeff f-(weightedHomogeneousComponent w d P).coeff f≠0 at hf
   rw [coeff_weightedHomogeneousComponent] at hf
   by_cases hd : Finsupp.weight w f=d

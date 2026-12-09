@@ -5,6 +5,7 @@ Authors: Fedor Popov
 -/
 import VOA.Examples.LeadingKoszulTranslation
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Associator
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedFintypeInType false

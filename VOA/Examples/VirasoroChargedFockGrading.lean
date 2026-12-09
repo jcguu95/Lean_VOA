@@ -25,7 +25,7 @@ theorem fock_zero_coefficient (d : (ℕ × Fin 1) →₀ ℕ) (P : FockN 1) :
   induction P using MvPolynomial.induction_on' with
   | add P Q hP hQ => simp only [map_add, MvPolynomial.coeff_add, hP, hQ, mul_add]
   | monomial e c =>
-    rw [LvirN_zero_monomial 1 2 (by norm_num), coeff_smul]
+    rw [LvirN_zero_monomial 1 2 (by norm_num), MvPolynomial.coeff_smul]
     simp only [smul_eq_mul, coeff_monomial]
     by_cases he : e=d
     · subst e; simp
@@ -44,7 +44,7 @@ theorem chargedFock_zero_coefficient (ell p : ℂ) (d : (ℕ × Fin 1) →₀ �
     (P : FockN 1) :
     (sectorVirasoro ell p 0 P).coeff d =
       ((Finsupp.weight weightFnN d:ℂ)+(p^2-2*ell*p)) * P.coeff d := by
-  rw [chargedFock_zero_formula, MvPolynomial.coeff_add, coeff_smul, fock_zero_coefficient]
+  rw [chargedFock_zero_formula, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, fock_zero_coefficient]
   simp only [smul_eq_mul]
   ring
 

@@ -206,7 +206,7 @@ theorem coeff_tS_mul_gS (g : Fin 4) (a : ℕ) :
   simp [tp]
 
 theorem LowM.neg' {k : ℕ} {P : MPoly TPoly} (hP : LowM k P) : LowM k (-P) :=
-  fun m => by rw [coeff_neg]; exact lowDeg_neg (hP m)
+  fun m => by rw [MvPolynomial.coeff_neg]; exact lowDeg_neg (hP m)
 
 theorem blk_coeff_sub_lowM_00 (g : Fin 4) (hg : g ≠ 3) (a : ℕ) :
     PowerSeries.coeff a (blk TPoly X 0 g) - lowC 0 g a = 0 := by

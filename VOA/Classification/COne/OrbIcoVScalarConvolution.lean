@@ -49,7 +49,7 @@ theorem polyWidthSource_monomial_smul (H K t a : ℂ) (n k : ℕ) :
     (polyWidthSource H K t (monomial n a)).coeff k=
       a*(polyWidthSource H K t (monomial n 1)).coeff k := by
   have he : monomial n a=a • monomial n (1:ℂ) := by simp [smul_monomial]
-  rw [he,polyWidthSource_smul,coeff_smul,smul_eq_mul]
+  rw [he,polyWidthSource_smul,Polynomial.coeff_smul,smul_eq_mul]
 
 def evenScalarPolynomial (N : ℕ) (u : ℕ → ℂ) : ℂ[X] :=
   ∑ m ∈ Finset.range (N+1), monomial m (u m)

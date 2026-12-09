@@ -44,7 +44,7 @@ theorem coefficientEuler_degree (f : R[X]) (d : ℕ) (hd : f.natDegree ≤ d) (h
   have hnpos : 0 < n := by omega
   have hx : (X * f.derivative).coeff n = f.derivative.coeff (n - 1) := by
     simpa only [Nat.sub_add_cancel hnpos] using! coeff_X_mul f.derivative (n - 1)
-  rw [coeff_sub, coeff_C_mul, hx, coeff_derivative,
+  rw [Polynomial.coeff_sub, coeff_C_mul, hx, coeff_derivative,
     Nat.sub_add_cancel (by omega)]
   by_cases he : n = d
   · subst n
@@ -64,7 +64,7 @@ theorem coefficientEuler_top (f : R[X]) (d : ℕ) (hpos : 0 < d) :
     simp
   · have hx : (X * f.derivative).coeff (d - 1) = f.derivative.coeff (d - 2) := by
       convert coeff_X_mul f.derivative (d - 2) using 1 <;> congr 1 <;> omega
-    rw [coeff_sub, coeff_C_mul, hx, coeff_derivative,
+    rw [Polynomial.coeff_sub, coeff_C_mul, hx, coeff_derivative,
       show d - 2 + 1 = d - 1 by omega]
     have hc : (d : R) = ((d - 2 : ℕ) : R) + 2 := by
       simpa only [Nat.cast_add, Nat.cast_ofNat] using!
@@ -97,7 +97,7 @@ theorem powerSumOfCoeff_last_mode (f g : R[X]) (d e : ℕ)
       dsimp only [u]
       rw [sub_mul, mul_assoc, hfg, mul_one, mul_assoc]
     have hn : d - 1 + e = d + e - 1 := by omega
-    rw [hn, hu, coeff_sub, coeff_C, if_neg (by omega), zero_sub] at ht
+    rw [hn, hu, Polynomial.coeff_sub, coeff_C, if_neg (by omega), zero_sub] at ht
     have hx : (X * (f.derivative * g)).coeff (d + e - 1) =
         (f.derivative * g).coeff (d + e - 2) := by
       convert coeff_X_mul (f.derivative * g) (d + e - 2) using 1 <;> congr 1 <;> omega

@@ -62,7 +62,7 @@ theorem affineWeightRootPolynomial_ne_zero (h : ℂ) (i : (Fin 3×ℕ)×ℕ)
     affineWeightRootPolynomial h i ≠ 0 := by
   intro hz
   have hs := congrArg (fun p : ℂ[X] => p.coeff 1) hz
-  simp only [affineWeightRootPolynomial,coeff_sub,coeff_add,coeff_C_mul,coeff_C,
+  simp only [affineWeightRootPolynomial,Polynomial.coeff_sub,coeff_add,coeff_C_mul,coeff_C,
     coeff_X,ite_false,ite_true,one_ne_zero,zero_add,mul_one,zero_sub] at hs
   norm_num at hs
   have hs' : realRootSlope i.1 = 0 := by exact_mod_cast hs

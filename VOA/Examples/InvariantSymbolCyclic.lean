@@ -296,7 +296,7 @@ def modePairing : MvPolynomial ℕ ℂ →ₗ[ℂ] MvPolynomial ℕ ℂ →ₗ[�
       simp only [pairSum, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul,
         Finset.sum_add_distrib])
     (fun c F P => by
-      simp only [pairSum, coeff_smul, smul_eq_mul, Finset.mul_sum]
+      simp only [pairSum, MvPolynomial.coeff_smul, smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => by ring)
     (fun F P Q => by
       classical
@@ -309,7 +309,7 @@ def modePairing : MvPolynomial ℕ ℂ →ₗ[ℂ] MvPolynomial ℕ ℂ →ₗ[�
     (fun c F P => by
       simp only [smul_eq_mul]
       rw [pairSum_eq_of_subset F (c • P) P.support (support_smul), pairSum, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun _ _ => by rw [coeff_smul, smul_eq_mul]; ring)
+      exact Finset.sum_congr rfl fun _ _ => by rw [MvPolynomial.coeff_smul, smul_eq_mul]; ring)
 
 theorem modePairing_apply (F P : MvPolynomial ℕ ℂ) : modePairing F P = pairSum F P := rfl
 

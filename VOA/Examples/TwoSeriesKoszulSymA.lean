@@ -132,7 +132,7 @@ theorem evalA_symDer_X (c : Fin 3) (n : ℕ) (q : LexLetter) :
     ((evalA L) hA (symDer c n (X q)) : Module.End ℂ (ASpace L)) = -(posLeadComm L) hA c n q := by
   rw [symDer_X, posLeadComm]
   split_ifs
-  · rw [map_sum, AddSubmonoidClass.coe_finset_sum, ← Finset.sum_neg_distrib]
+  · rw [map_sum, AddSubmonoidClass.coe_finsetSum, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, Subalgebra.coe_smul, evalA_X, smul_neg]
   · simp
@@ -547,7 +547,7 @@ theorem ev_mem (i : (ℤ × ℤ) × ℂ) :
   · obtain ⟨t, m, htm⟩ := hi
     rw [← htm] at hu
     have hsupp := (PhiU_support_of_mem L) hu
-    rw [((PhiU L) u).as_sum, map_sum, AddSubmonoidClass.coe_finset_sum, rTensor_sum_apply]
+    rw [((PhiU L) u).as_sum, map_sum, AddSubmonoidClass.coe_finsetSum, rTensor_sum_apply]
     refine Submodule.sum_mem _ fun μ hμ => ?_
     obtain ⟨hdeg, hen⟩ := hsupp μ hμ
     rw [show monomial μ (((PhiU L) u).coeff μ) = ((PhiU L) u).coeff μ • monomial μ 1 by

@@ -132,7 +132,7 @@ theorem coeff_dOp_X_add_C_pow (a : ℂ) (i k : ℕ) (q : ℂ[X]) :
     omega
   rw [dOp, aeval_eq_sum_range' hdeg, LinearMap.coe_sum, Finset.sum_apply, finsetSum_coeff,
     Finset.sum_range_succ', remL]
-  simp only [LinearMap.smul_apply, Module.End.pow_apply, coeff_smul, coeff_iterate_derivative,
+  simp only [LinearMap.smul_apply, Module.End.pow_apply, Polynomial.coeff_smul, coeff_iterate_derivative,
     coeff_X_add_C_pow, smul_eq_mul, nsmul_eq_mul]
   rw [add_comm]
   congr 1
@@ -305,7 +305,7 @@ theorem subexponential_coeff_step {lam : ℂ} {s : ℕ} (hs : 1 ≤ s) {c : ℕ 
     simp only [coeff_add, coeff_zero] at heq
     rw [indPoly, dOp_add, LinearMap.add_apply, coeff_add, dOp_sum_apply, finsetSum_coeff,
       coeff_dOp_X_add_C_pow, tailL, finsetSum_coeff] at heq
-    simp only [dOp_C_mul, coeff_smul, smul_eq_mul, finsetSum_coeff,
+    simp only [dOp_C_mul, Polynomial.coeff_smul, smul_eq_mul, finsetSum_coeff,
       coeff_dOp_X_add_C_pow] at heq
     rw [indicialP, hedef]
     simp only [hg]

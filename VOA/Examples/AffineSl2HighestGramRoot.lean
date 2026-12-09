@@ -30,7 +30,7 @@ theorem jointFock_expansion (n : ℕ) (c : ℤ) (P : WakFock) (hP : P∈jointFoc
   classical
   ext e
   rw [coeff_sum]
-  simp only [coeff_smul,coeff_monomial,smul_eq_mul,mul_ite,mul_one,mul_zero]
+  simp only [MvPolynomial.coeff_smul,coeff_monomial,smul_eq_mul,mul_ite,mul_one,mul_zero]
   by_cases he : occupationEnergy e=n ∧ occupationCharge e=c
   · rw [Finset.sum_eq_single (⟨e,he⟩ : JointIndex n c)]
     · simp

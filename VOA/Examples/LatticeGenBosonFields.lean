@@ -178,6 +178,8 @@ theorem zGradeOpGen_comm_rTensor (a : Fin (rank L)) (f : End ℂ (FockN (rank L)
   simp only [zGradeOpGen, Module.End.mul_eq_comp, LinearMap.lTensor_comp_rTensor,
     LinearMap.rTensor_comp_lTensor]
 
+set_option maxHeartbeats 2000000 in
+-- Tensor-map congruence needs a larger elaboration budget with Lean 4.37.
 /-- The two direction momenta commute (both diagonal on `ℂ{L}`). -/
 theorem zGradeOpGen_comm (a b : Fin (rank L)) :
     zGradeOpGen L a * zGradeOpGen L b = zGradeOpGen L b * zGradeOpGen L a := by

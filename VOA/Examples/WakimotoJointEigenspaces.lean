@@ -51,7 +51,7 @@ theorem coeff_Eul (w : Fin 3×ℕ→ℂ) (d : Occupation) (P : WakFock) :
       simp only [map_add,AddMonoidAlgebra.coeff_add,Finsupp.add_apply,hP,hQ,mul_add]
   | monomial e z =>
       have hz : monomial e z=z • (monomial e (1 : ℂ)) := by rw [smul_monomial]; simp only [smul_eq_mul,mul_one]
-      rw [hz,map_smul,Eul_monomial_one,coeff_smul,coeff_smul,coeff_smul]
+      rw [hz,map_smul,Eul_monomial_one,MvPolynomial.coeff_smul,MvPolynomial.coeff_smul,MvPolynomial.coeff_smul]
       by_cases he : d=e
       · subst e; simp [smul_eq_mul]; ring
       · simp [coeff_monomial,he,Ne.symm he]
@@ -86,8 +86,8 @@ theorem mem_jointFockSpace_of_eigen (n : ℕ) (c : ℤ) (P : WakFock)
   have hd' : P.coeff d≠0 := mem_support_iff.mp hd
   have he : (Dwt P).coeff d=((n : ℂ) • P).coeff d := by rw [hE]
   have hc : (Dch P).coeff d=((c : ℂ) • P).coeff d := by rw [hC]
-  rw [Dwt,coeff_Eul,weight_wtFn,coeff_smul] at he
-  rw [Dch,coeff_Eul,weight_chFn,coeff_smul] at hc
+  rw [Dwt,coeff_Eul,weight_wtFn,MvPolynomial.coeff_smul] at he
+  rw [Dch,coeff_Eul,weight_chFn,MvPolynomial.coeff_smul] at hc
   constructor
   · exact_mod_cast (mul_right_cancel₀ hd' he)
   · exact_mod_cast (mul_right_cancel₀ hd' hc)
@@ -99,12 +99,12 @@ theorem jointFockSpace_eigen (n : ℕ) (c : ℤ) (P : WakFock)
   have hs : (P.support : Set Occupation)⊆{d : Occupation | occupationEnergy d=n ∧ occupationCharge d=c} := hP
   constructor
   · ext d
-    rw [Dwt,coeff_Eul,weight_wtFn,coeff_smul]
+    rw [Dwt,coeff_Eul,weight_wtFn,MvPolynomial.coeff_smul]
     by_cases hd : P.coeff d=0
     · simp [hd]
     · rw [(hs (mem_support_iff.mpr hd)).1]; rfl
   · ext d
-    rw [Dch,coeff_Eul,weight_chFn,coeff_smul]
+    rw [Dch,coeff_Eul,weight_chFn,MvPolynomial.coeff_smul]
     by_cases hd : P.coeff d=0
     · simp [hd]
     · rw [(hs (mem_support_iff.mpr hd)).2]; rfl

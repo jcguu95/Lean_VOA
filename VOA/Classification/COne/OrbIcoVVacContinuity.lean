@@ -34,7 +34,7 @@ theorem vacLevelCoefficient_sound (N : ℕ) (a : VermaPartitions N → ℂ)
     (vacFamilyMap s (vermaLevelState (familyCharge s) (vacFamilyWeight s) N a)).coeff d =
       vacLevelCoefficient N a s d := by
   simp only [vermaLevelState, map_sum, map_smul, vacLevelCoefficient,
-    MvPolynomial.coeff_sum, coeff_smul, vacDescData_sound s hs]
+    MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, vacDescData_sound s hs]
   rfl
 
 theorem vacLevelCoefficient_continuousAt (N : ℕ) (a : VermaPartitions N → ℂ)

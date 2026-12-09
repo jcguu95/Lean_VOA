@@ -223,10 +223,10 @@ theorem LowM.add {k : ℕ} {P Q : MPoly TPoly} (hP : LowM k P) (hQ : LowM k Q) :
   fun m => by rw [MvPolynomial.coeff_add]; exact lowDeg_add (hP m) (hQ m)
 
 theorem LowM.sub {k : ℕ} {P Q : MPoly TPoly} (hP : LowM k P) (hQ : LowM k Q) : LowM k (P - Q) :=
-  fun m => by rw [coeff_sub]; exact lowDeg_sub (hP m) (hQ m)
+  fun m => by rw [MvPolynomial.coeff_sub]; exact lowDeg_sub (hP m) (hQ m)
 
 theorem LowM.smul {k : ℕ} {P : MPoly TPoly} (c : ℂ) (hP : LowM k P) : LowM k (c • P) :=
-  fun m => by rw [coeff_smul]; exact lowDeg_smul c (hP m)
+  fun m => by rw [MvPolynomial.coeff_smul]; exact lowDeg_smul c (hP m)
 
 theorem LowM.zero (k : ℕ) : LowM k (0 : MPoly TPoly) := fun m => by
   simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]; exact lowDeg_zero k
@@ -343,7 +343,7 @@ theorem sum_antidiagonal_X01 (G : MvPolynomial (Fin (s + 2)) ℂ) (m : ℕ) (j :
     ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m,
       ((X 0 - X 1) * G).coeff
         (toF (Fin.cons p.1 (Fin.cons p.2 j : Fin (s + 1) → ℕ) : Fin (s + 2) → ℕ)) = 0 := by
-  simp only [sub_mul, coeff_sub, Finset.sum_sub_distrib, coeff_X0_mul, coeff_X1_mul]
+  simp only [sub_mul, MvPolynomial.coeff_sub, Finset.sum_sub_distrib, coeff_X0_mul, coeff_X1_mul]
   cases m with
   | zero => simp
   | succ m =>

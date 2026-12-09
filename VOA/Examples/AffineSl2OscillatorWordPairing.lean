@@ -80,7 +80,7 @@ theorem pureAnnihilationWord_coeff (k : ℂ) (w : List (Fin 3×ℕ))
   | nil => simp [pureAnnihilationWord,derivativeMultiplier,listOccupation]
   | cons v w ih =>
     simp only [pureAnnihilationWord,Module.End.mul_apply,pureAnnihilation,
-      LinearMap.smul_apply,dV_apply,coeff_smul,smul_eq_mul,
+      LinearMap.smul_apply,dV_apply,MvPolynomial.coeff_smul,smul_eq_mul,
       VirasoroScreening.screening_pderiv_coeff,ih,derivativeMultiplier,listOccupation]
     rw [add_assoc]
     ring

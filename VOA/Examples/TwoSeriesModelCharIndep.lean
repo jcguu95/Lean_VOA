@@ -88,7 +88,7 @@ theorem linearIndependent_rename_mul {ι κ : Type*} {g : ι → MvPolynomial (F
   have hμ : ∀ μ : Fin s →₀ ℕ, ∑ p ∈ S, (c p * (f p.2).coeff μ) • g p.1 = 0 := by
     intro μ
     have h := congrArg (fun P => (splitE m s P).coeff μ) hS
-    simp only [map_sum, map_smul, coeff_sum, coeff_smul, coeff_splitE_mul, map_zero,
+    simp only [map_sum, map_smul, coeff_sum, MvPolynomial.coeff_smul, coeff_splitE_mul, map_zero,
       AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h
     rw [← h]
     exact Finset.sum_congr rfl fun p _ => by rw [smul_smul]
@@ -114,7 +114,7 @@ theorem linearIndependent_rename_mul {ι κ : Type*} {g : ι → MvPolynomial (F
   have hrel : ∑ p ∈ S.filter (fun p => p.1 = p0.1), c p • f p.2 = 0 := by
     ext μ
     rw [coeff_sum]
-    simp only [coeff_smul, smul_eq_mul, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    simp only [MvPolynomial.coeff_smul, smul_eq_mul, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
       Pi.zero_apply]
     exact hgrp μ p0.1 hi0
   have hinj : Set.InjOn Prod.snd (S.filter (fun p => p.1 = p0.1) : Set (ι × κ)) := by

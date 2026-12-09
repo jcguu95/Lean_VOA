@@ -392,7 +392,7 @@ theorem reducedTopMinor_certificate (hP : P.Monic) (hr : P.natDegree = r)
       exact Submodule.mem_top
     · have h := hPh.sub (polynomialHomogeneous_X_pow (𝒜 := 𝒜) r) l
       simpa using! h
-    · rw [coeff_sub, coeff_X_pow]
+    · rw [Polynomial.coeff_sub, coeff_X_pow]
       have hl' : r ≤ l := by omega
       rcases eq_or_lt_of_le hl' with he | hlt
       · subst he
@@ -465,19 +465,19 @@ theorem reducedTopMinor_certificate (hP : P.Monic) (hr : P.natDegree = r)
     rw [he]
     ring
   refine ⟨w - Polynomial.C μ * X ^ (r - j), fun l => ?_, fun l => ?_, fun l hl => ?_, ?_⟩
-  · rw [coeff_sub, coeff_C_mul_X_pow]
+  · rw [Polynomial.coeff_sub, coeff_C_mul_X_pow]
     apply Submodule.sub_mem _ (hwG l)
     split_ifs
     · exact hμG
     · exact Submodule.zero_mem _
-  · rw [coeff_sub, coeff_C_mul_X_pow]
+  · rw [Polynomial.coeff_sub, coeff_C_mul_X_pow]
     apply Submodule.sub_mem _ (hwdeg l)
     split_ifs with hl
     · subst hl
       rw [add_sub_cancel_right]
       exact hμdeg
     · exact Submodule.zero_mem _
-  · rw [coeff_sub, coeff_C_mul_X_pow, hw l]
+  · rw [Polynomial.coeff_sub, coeff_C_mul_X_pow, hw l]
     by_cases hlr : l < r
     · let a : Fin j := ⟨l - (r - j), by omega⟩
       have hrowa : (fun c => ((u c) %ₘ P).coeff l) = M a := by

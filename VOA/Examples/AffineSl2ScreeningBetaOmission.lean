@@ -29,7 +29,7 @@ theorem derivative_prod_omissions {r : ℕ} {I : Type*} [DecidableEq I]
       rw [Finset.prod_insert hi,D.leibniz,ih,Finset.sum_insert hi,Finset.erase_insert hi]
       simp only [smul_eq_mul,Finset.mul_sum]
       rw [add_comm]
-      congr 1
+      apply congrArg₂ (fun x y : Auxiliary r => x + y)
       · ring
       · apply Finset.sum_congr rfl
         intro j hj

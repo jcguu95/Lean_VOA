@@ -90,7 +90,7 @@ theorem weight_wT_mod_two {r : ℕ} (m : (ℕ × Fin r) →₀ ℕ) :
 theorem thetaT_of_mem_gradingT {r d : ℕ} {p : FockT r} (hp : p ∈ gradingT r d) :
     thetaT r p = (-1 : ℂ) ^ d • p := by
   ext m
-  rw [coeff_thetaT, coeff_smul, smul_eq_mul]
+  rw [coeff_thetaT, MvPolynomial.coeff_smul, smul_eq_mul]
   by_cases hm : p.coeff m = 0
   · simp [hm]
   · have hw : Finsupp.weight wT m = d := hp hm

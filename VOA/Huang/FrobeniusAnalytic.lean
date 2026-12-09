@@ -96,7 +96,7 @@ theorem LogGood.smul {p : ℕ → ℂ[X]} (hp : LogGood p) (a : ℂ) : LogGood (
     obtain ⟨K, hK⟩ := hp.deg
     exact ⟨K, fun n => le_trans (natDegree_smul_le _ _) (hK n)⟩
   coeff := fun k => Subexponential.of_le (fun n => by
-    simp only [Pi.smul_apply, coeff_smul, smul_eq_mul, norm_mul]; exact le_rfl)
+    simp only [Pi.smul_apply, Polynomial.coeff_smul, smul_eq_mul, norm_mul]; exact le_rfl)
     ((hp.coeff k).const_mul (norm_nonneg a))
 
 theorem LogGood.neg {p : ℕ → ℂ[X]} (hp : LogGood p) : LogGood (-p) := by
@@ -122,7 +122,7 @@ theorem coeff_map_eq_sum (L : ℂ[X] →ₗ[ℂ] ℂ[X]) {K : ℕ} {q : ℂ[X]} 
   conv_lhs => rw [q.as_sum_range' (K + 1) (by omega)]
   simp only [map_sum, finsetSum_coeff]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← smul_X_eq_monomial, map_smul, coeff_smul, smul_eq_mul]
+  rw [← smul_X_eq_monomial, map_smul, Polynomial.coeff_smul, smul_eq_mul]
 
 /-- **A degree-non-increasing linear map preserves goodness** (its matrix on `ℂ[ℓ]_{≤K}` is
 bounded). -/
@@ -163,7 +163,7 @@ theorem LogGood.thetaL {p : ℕ → ℂ[X]} (hp : LogGood p) (lam : ℂ) :
       (hp.coeff k).mul_pow (fun _ => norm_nonneg _) 1
     refine Subexponential.of_le (fun n => ?_)
       ((h1.add ((hp.coeff k).const_mul (norm_nonneg lam))).add h2)
-    simp only [FrobeniusLog.thetaL, dOp_X_add_C_apply, coeff_add, coeff_smul, smul_eq_mul]
+    simp only [FrobeniusLog.thetaL, dOp_X_add_C_apply, coeff_add, Polynomial.coeff_smul, smul_eq_mul]
     refine le_trans (norm_add_le _ _) ?_
     rw [norm_mul, pow_one]
     have : ‖lam + (n : ℂ)‖ ≤ ‖lam‖ + n := by
@@ -187,7 +187,7 @@ theorem LogGood.psMul {p : ℕ → ℂ[X]} (hp : LogGood p) {c : PowerSeries ℂ
     have := subexponential_cauchy (a := fun m => (p m).coeff k)
       (b := fun m => PowerSeries.coeff m c) (hp.coeff k) (mem_subexpPS.mp hc)
     refine Subexponential.of_le (fun n => le_of_eq ?_) this
-    simp only [FrobeniusLog.psMul, finsetSum_coeff, coeff_smul, smul_eq_mul]
+    simp only [FrobeniusLog.psMul, finsetSum_coeff, Polynomial.coeff_smul, smul_eq_mul]
     congr 1
     exact Finset.sum_congr rfl fun m _ => mul_comm _ _
 

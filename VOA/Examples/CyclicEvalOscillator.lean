@@ -170,7 +170,7 @@ theorem constantCoeff_oscD_monomial (α : ℕ →₀ ℕ) (c : ℂ) (P : MvPolyn
   | monomial β d =>
     have hd : monomial β d = d • monomial β (1 : ℂ) := by
       rw [smul_monomial, smul_eq_mul, mul_one]
-    rw [hd, map_smul, constantCoeff_smul', oscD_monomial_monomial, coeff_smul, smul_eq_mul,
+    rw [hd, map_smul, constantCoeff_smul', oscD_monomial_monomial, MvPolynomial.coeff_smul, smul_eq_mul,
       constantCoeff_monomial, coeff_monomial]
     by_cases hαβ : α = β
     · subst hαβ

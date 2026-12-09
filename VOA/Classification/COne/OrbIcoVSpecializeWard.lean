@@ -97,7 +97,7 @@ def finiteWardRowMap (self : Bool) (R : ℕ) (a : FiniteFockPBW self R)
       simp only [map_add,AddMonoidAlgebra.coeff_add,Finsupp.add_apply,Pi.add_apply]
   map_smul' z v := by
     funext row
-    rcases row with ⟨n,d⟩ | ⟨n,d⟩ <;> simp only [map_smul,coeff_smul,Pi.smul_apply,RingHom.id_apply]
+    rcases row with ⟨n,d⟩ | ⟨n,d⟩ <;> simp only [map_smul,MvPolynomial.coeff_smul,Pi.smul_apply,RingHom.id_apply]
 
 def finiteAugmentedWardMap (self : Bool) (R : ℕ) (a : FiniteFockPBW self R)
     (positions : Fin 2 → Fin (R+1)) (s : ℂ) (values : Fin 2 → ℂ) :
@@ -161,7 +161,7 @@ theorem symbolLevel_mode_coeff_continuousAt (self : Bool) (N : ℕ)
         continuousAt_const k hk _ d)
     apply hc.congr_of_eventuallyEq
     filter_upwards [hnear] with z hz
-    simp only [vermaLevelState,map_sum,map_smul,coeff_sum,coeff_smul,
+    simp only [vermaLevelState,map_sum,map_smul,coeff_sum,MvPolynomial.coeff_smul,
       vacDescData_sound z hz,smul_eq_mul]
   · change ContinuousAt (fun z => (sectorVirasoro (familyBackground z)
       (familyMomentum z) k
@@ -176,7 +176,7 @@ theorem symbolLevel_mode_coeff_continuousAt (self : Bool) (N : ℕ)
         (familyMomentum_continuousAt s hs) k hk _ d)
     apply hc.congr_of_eventuallyEq
     filter_upwards [hnear] with z hz
-    simp only [vermaLevelState,map_sum,map_smul,coeff_sum,coeff_smul,
+    simp only [vermaLevelState,map_sum,map_smul,coeff_sum,MvPolynomial.coeff_smul,
       fockDescData_sound z hz,smul_eq_mul]
 
 theorem symbolLevel_coeff_continuousAt (self : Bool) (N : ℕ)
@@ -204,7 +204,7 @@ theorem finiteBlockFock_coeff_continuousAt (self : Bool) (R : ℕ)
     change (symbolFamilyMap self z (finiteBlockVerma self R a z n v)).coeff d = _
     have hm := congrArg (fun p : FF => p.coeff d)
       (map_finiteBlockVerma self R a z n v (symbolFamilyMap self z))
-    simpa only [coeff_sum,coeff_smul,smul_eq_mul] using! hm
+    simpa only [coeff_sum,MvPolynomial.coeff_smul,smul_eq_mul] using! hm
   simp_rw [he]
   apply tendsto_finsetSum
   intro j hj
@@ -227,7 +227,7 @@ theorem finiteBlockFock_mode_coeff_continuousAt (self : Bool) (R : ℕ)
     have hm := congrArg (fun p : FF => p.coeff d) (map_finiteBlockVerma self R a z n v
       ((sectorVirasoro (familyBackground z) (symbolFamilyMomentum self z) k).comp
         (symbolFamilyMap self z)))
-    simpa only [coeff_sum,coeff_smul,smul_eq_mul,LinearMap.comp_apply] using! hm
+    simpa only [coeff_sum,MvPolynomial.coeff_smul,smul_eq_mul,LinearMap.comp_apply] using! hm
   simp_rw [he]
   apply tendsto_finsetSum
   intro j hj
@@ -239,7 +239,7 @@ theorem finiteFirstDefect_coeff_continuousAt (self : Bool) (R : ℕ)
     (s : ℂ) (hs : s≠0) (d : (ℕ × Fin 1) →₀ ℕ) :
     ContinuousAt (fun s => (finiteFirstDefect self R a s n v).coeff d) s := by
   simp only [finiteFirstDefect,LinearMap.sub_apply,LinearMap.comp_apply,
-    LinearMap.smul_apply,coeff_sub,coeff_smul,smul_eq_mul]
+    LinearMap.smul_apply,MvPolynomial.coeff_sub,MvPolynomial.coeff_smul,smul_eq_mul]
   exact (finiteBlockFock_mode_coeff_continuousAt self R a _ v s hs 1 (by norm_num) d).sub
     (((symbolFamilyWeight_continuousAt self s hs).add continuousAt_const).mul
       (finiteBlockFock_coeff_continuousAt self R a _ v s hs d))
@@ -249,7 +249,7 @@ theorem finiteSecondDefect_coeff_continuousAt (self : Bool) (R : ℕ)
     (s : ℂ) (hs : s≠0) (d : (ℕ × Fin 1) →₀ ℕ) :
     ContinuousAt (fun s => (finiteSecondDefect self R a s n v).coeff d) s := by
   simp only [finiteSecondDefect,LinearMap.sub_apply,LinearMap.comp_apply,
-    LinearMap.smul_apply,coeff_sub,coeff_smul,smul_eq_mul]
+    LinearMap.smul_apply,MvPolynomial.coeff_sub,MvPolynomial.coeff_smul,smul_eq_mul]
   exact (finiteBlockFock_mode_coeff_continuousAt self R a _ v s hs 2 (by norm_num) d).sub
     ((((symbolFamilyWeight_continuousAt self s hs).add
       (incomingWeight_square_continuousAt s hs)).add continuousAt_const).mul

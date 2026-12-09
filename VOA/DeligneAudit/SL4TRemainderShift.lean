@@ -56,7 +56,7 @@ theorem alphabetRemainder_shift_of_nilpotent (ys zs : List A) (z : A) (N k c l :
   simp only [mul_assoc, ← pow_add] at hzero
   simp only [← smul_eq_C_mul, map_sum, map_smul] at hzero
   have hc := congrArg (fun p : A[X] => p.coeff l) hzero
-  simp only [finsetSum_coeff, coeff_smul, smul_eq_mul, coeff_zero,
+  simp only [finsetSum_coeff, Polynomial.coeff_smul, smul_eq_mul, coeff_zero,
     modByMonicHom_apply] at hc
   change (∑ e ∈ Finset.range (k + 1),
     z ^ e * alphabetPowerRemainder ys ((ys ++ zs).length - e + c) l) = 0 at hc

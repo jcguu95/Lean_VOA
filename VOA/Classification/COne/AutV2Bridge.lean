@@ -62,7 +62,7 @@ local notation "V1" => latticeVOAGen (latP 1) (latP_even 1) (latP_posDef 1 le_rf
 theorem fock_weight_zero {r : ℕ} {p : FockN r} (hp : p ∈ gradingWN r 0) :
     p = (p.coeff 0) • vacuumN r := by
   ext d
-  rw [vacuumN, coeff_smul, coeff_one, smul_eq_mul]
+  rw [vacuumN, MvPolynomial.coeff_smul, coeff_one, smul_eq_mul]
   by_cases hd : d = 0
   · subst hd; simp
   · rw [if_neg (Ne.symm hd), mul_zero]

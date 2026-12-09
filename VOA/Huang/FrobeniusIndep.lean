@@ -73,7 +73,7 @@ theorem natDegree_taylor_sub_le (a : ℂ) {q : ℂ[X]} {K : ℕ} (hq : q.natDegr
     refine le_trans (natDegree_sub_le _ _) ?_
     rw [natDegree_taylor, max_self]
   have h2 : (taylor a q - q).coeff q.natDegree = 0 := by
-    rw [coeff_sub, coeff_taylor_natDegree, leadingCoeff, sub_self]
+    rw [Polynomial.coeff_sub, coeff_taylor_natDegree, leadingCoeff, sub_self]
   rcases Nat.eq_zero_or_pos q.natDegree with h0 | hpos
   · have : taylor a q - q = 0 := by
       rw [eq_C_of_natDegree_eq_zero h0, taylor_C, sub_self]
@@ -112,8 +112,8 @@ theorem eq_C_of_taylor_eq {a : ℂ} (ha : a ≠ 0) {q : ℂ[X]} (h : taylor a q 
 /-- A twisted difference with distinct eigenvalues is injective. -/
 theorem eq_zero_of_twisted {a μ μ' : ℂ} (hμ : μ' ≠ μ) {q : ℂ[X]}
     (h : μ' • taylor a q - μ • q = 0) : q = 0 := by
-  have hc := congrArg (fun r => Polynomial.coeff r q.natDegree) h
-  simp only [coeff_sub, coeff_smul, coeff_taylor_natDegree, smul_eq_mul, coeff_zero] at hc
+  have hc := congrArg (fun r => AddMonoidAlgebra.coeff r q.natDegree) h
+  simp only [Polynomial.coeff_sub, Polynomial.coeff_smul, coeff_taylor_natDegree, smul_eq_mul, coeff_zero] at hc
   have : (μ' - μ) * q.leadingCoeff = 0 := by rw [leadingCoeff] at hc ⊢; linear_combination hc
   rcases mul_eq_zero.mp this with h0 | h0
   · exact absurd (sub_eq_zero.mp h0) hμ

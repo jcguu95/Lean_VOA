@@ -227,7 +227,7 @@ theorem coeff_det_sum_column_bounds {ι : Type*} [Fintype ι] [DecidableEq ι]
     (fun j _ => h (σ j) j)
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs
   · simpa only [hs, one_smul] using! hc
-  · simpa only [hs, Units.neg_smul, one_smul, coeff_neg] using! congrArg Neg.neg hc
+  · simpa only [hs, Units.neg_smul, one_smul, Polynomial.coeff_neg] using! congrArg Neg.neg hc
 
 /-- The matrix of coefficients at each column's maximal permitted charge
 degree. Its determinant is the candidate top coefficient of the actual Gram

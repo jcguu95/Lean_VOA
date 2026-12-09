@@ -153,7 +153,7 @@ theorem gramPoly_coeff_top {E : ℤ} (i j : EIdx E) (hlen : eLen E i = eLen E j)
     equal_length_pairing_top_contractions _ _ (annihilator_nonneg i.val) hl]
   split_ifs with hij
   · subst hij
-    rw [contractions_vacuum_diagonal _ _ (flipWord_map_opposite _).symm, coeff_smul,
+    rw [contractions_vacuum_diagonal _ _ (flipWord_map_opposite _).symm, Polynomial.coeff_smul,
       diagonalContraction_eq_realDiag]
     have : (flipWord (orderedPBWColorWord i.val)).length = (orderedPBWColorWord i.val).length := by
       simp [flipWord]

@@ -248,7 +248,7 @@ theorem centralPolynomial_coeff_zero_of_weight {d : ℕ} {f : NormalForm}
     · simp
   | zero => simp
   | add f g _ _ hf hg => simp only [map_add, coeff_add, hf, hg, add_zero]
-  | smul a f _ hf => simp only [map_smul, coeff_smul, hf, smul_zero]
+  | smul a f _ hf => simp only [map_smul, Polynomial.coeff_smul, hf, smul_zero]
 
 /-- The top charge coefficient of an equal-length pairing is computed by
 central contractions alone. All noncentral merged-mode terms are proved to
@@ -270,7 +270,7 @@ theorem equal_length_pairing_top_contractions (u : List (Fin 3 × ℤ)) (v : Lis
     have hh := applyNormal_sub_applyContractions_mem u hu hf
     have hz := centralPolynomial_coeff_zero_of_weight hh (i::v).length (by
       simp only [List.length_cons] at hlen ⊢; omega)
-    simpa only [map_sub, coeff_sub, sub_eq_zero] using! hz
+    simpa only [map_sub, Polynomial.coeff_sub, sub_eq_zero] using! hz
 
 
 end VOA.AffineVOA.NormalOrdering

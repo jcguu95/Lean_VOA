@@ -57,7 +57,7 @@ theorem mem_iff {w : σ → ℤ} {d : ℤ} (P : MvPolynomial σ ℂ) :
       · exact hp e h
     | smul c P _ hp =>
       intro e he
-      exact hp e (right_ne_zero_of_mul (by simpa [coeff_smul] using he))
+      exact hp e (right_ne_zero_of_mul (by simpa [MvPolynomial.coeff_smul] using he))
   · intro hp
     rw [MvPolynomial.as_sum P]
     apply Submodule.sum_mem

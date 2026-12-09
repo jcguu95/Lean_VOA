@@ -143,7 +143,7 @@ theorem horizontalTangentRow_normal (k : ℂ) (u : List (Fin 3×ℕ))
     simp [smul_eq_mul,coeff_zero_eq_eval_zero]
   | zero => simp
   | add f g hf hg ihf ihg => simp only [map_add,coeff_add,ihf,ihg]
-  | smul z f hf ih => simp only [map_smul,coeff_smul,ih]
+  | smul z f hf ih => simp only [map_smul,Polynomial.coeff_smul,ih]
 
 /-- The first coefficient of a horizontal pairing depends only on the
 actual right-hand state at weight zero, even for words with positive modes. -/

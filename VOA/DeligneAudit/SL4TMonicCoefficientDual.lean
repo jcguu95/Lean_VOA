@@ -20,7 +20,7 @@ theorem monic_remainder_variable_mul (P p : Polynomial A) (r : ℕ)
     rw [degree_eq_natDegree hP.ne_zero, hr, degree_lt_iff_coeff_zero]
     intro n hn
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
-    rw [coeff_sub, coeff_X_mul, coeff_C_mul]
+    rw [Polynomial.coeff_sub, coeff_X_mul, coeff_C_mul]
     by_cases he : m + 1 = r
     · have hc : P.coeff m.succ = 1 := by
         rw [show m.succ = r by omega, ← hr, coeff_natDegree, hP.leadingCoeff]
@@ -43,7 +43,7 @@ theorem monic_remainder_coefficient_shift (P p : Polynomial A) (r i : ℕ)
     rw [← mul_sub, modByMonic_eq_sub_mul_div, sub_sub_cancel]
     exact dvd_mul_of_dvd_right (dvd_mul_right P _) X
   rw [hm, monic_remainder_variable_mul P (p %ₘ P) r hP hr hrpos]
-  · simp only [coeff_sub, coeff_X_mul, coeff_C_mul, coeff_mul_C, mul_comm]
+  · simp only [Polynomial.coeff_sub, coeff_X_mul, coeff_C_mul, coeff_mul_C, mul_comm]
   · simpa only [degree_eq_natDegree hP.ne_zero, hr] using! degree_modByMonic_lt p hP
 
 /-- Monic polynomials representing the coefficient functionals from highest to lowest. -/
@@ -91,7 +91,7 @@ theorem monicCoefficientDual_pairing (P p : Polynomial A) (r n : ℕ)
           P.coeff (r - 1 - n) * (p %ₘ P).coeff (r - 1) := by
         change (Polynomial.C _ * p %ₘ P).coeff _ = _
         rw [← smul_eq_C_mul, smul_modByMonic]
-        simp only [RingHom.id_apply, coeff_smul, smul_eq_mul]
+        simp only [RingHom.id_apply, Polynomial.coeff_smul, smul_eq_mul]
       rw [hc, show r - 1 - n = (r - 1 - (n + 1)) + 1 by omega,
         monic_remainder_coefficient_shift P p r _ hP hr (by omega), sub_add_cancel]
 

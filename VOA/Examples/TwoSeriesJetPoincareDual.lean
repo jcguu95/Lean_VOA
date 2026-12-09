@@ -79,7 +79,7 @@ theorem dot_sum_left {ι : Type*} (s : Finset ι) (A : ι → XP k) (Z : XP k) :
 theorem dot_smul_right (c : ℂ) (A Z : XP k) : dot A (c • Z) = c * dot A Z := by
   classical
   rw [dot_eq_sum (T := Z.support) (support_smul), dot_eq_sum (subset_refl _), mul_sum]
-  exact sum_congr rfl fun e _ => by rw [coeff_smul, smul_eq_mul]; ring
+  exact sum_congr rfl fun e _ => by rw [MvPolynomial.coeff_smul, smul_eq_mul]; ring
 
 theorem dot_smul_left (c : ℂ) (A Z : XP k) : dot (c • A) Z = c * dot A Z := by
   rw [dot_comm, dot_smul_right, dot_comm]
@@ -193,7 +193,7 @@ theorem dot_key {a b : Fin k} (hab : a ≠ b) (j : ℕ) {P : XP k} (ha : a ∉ P
   refine mul_eq_zero_of_left ?_ _
   have hea := coeff_eq_zero_of_not_mem_vars ha he'
   have heb := coeff_eq_zero_of_not_mem_vars hb he'
-  simp only [sub_mul, coeff_sub, sum_sub_distrib]
+  simp only [sub_mul, MvPolynomial.coeff_sub, sum_sub_distrib]
   have hb' : ∀ p q, (X b * u).coeff (Finsupp.single a p + Finsupp.single b q + e') =
       if q = 0 then 0 else u.coeff (Finsupp.single a p + Finsupp.single b (q - 1) + e') :=
     fun p q => coeff_X_mul_key hab heb p q u
@@ -256,7 +256,7 @@ theorem pol_add (B : Finset (Fin k)) (F G : TPoly) : pol B (F + G) = pol B F + p
   rw [pol, map_add, MvPolynomial.coeff_add]; rfl
 
 theorem pol_smul (B : Finset (Fin k)) (c : ℂ) (F : TPoly) : pol B (c • F) = c • pol B F := by
-  rw [pol, map_smul, coeff_smul]; rfl
+  rw [pol, map_smul, MvPolynomial.coeff_smul]; rfl
 
 theorem pol_zero (B : Finset (Fin k)) : pol B 0 = 0 := by
   rw [pol, map_zero, MvPolynomial.coeff_zero, Finsupp.zero_apply]

@@ -63,7 +63,7 @@ theorem creationTopMatrix_equal_bosons (k : ℂ) (n : ℕ) (c : ℤ) (i j : Join
   have he := boson_coeff_zero (-1) (0-(occupationBosons j.val : ℤ)+1)
     (leadingCreationWord_error k _ (one_mem_bosonAtLeast (-1))) i.val (by
       rw [occupation_bosonWeight,h]; simp)
-  rw [coeff_sub,oscillatorMonomial_eq,listOccupation_toList,mul_one,coeff_monomial] at he
+  rw [MvPolynomial.coeff_sub,oscillatorMonomial_eq,listOccupation_toList,mul_one,coeff_monomial] at he
   have hh : j.val=i.val ↔ i=j := by
     constructor
     · intro hh; exact (Subtype.ext hh).symm
@@ -94,7 +94,7 @@ theorem rowTopMatrix_equal_bosons (k : ℂ) (n : ℕ) (c : ℤ) (i j : JointInde
     simp only [map_zero,bosonCount_reverse]
     change 0<(occupationBosons j.val : ℤ)-(occupationBosons i.val : ℤ)+1
     rw [h]; simp)
-  rw [coeff_sub] at he
+  rw [MvPolynomial.coeff_sub] at he
   have heq := sub_eq_zero.mp he
   change rowTopMatrix k n c i j=constantCoeff (pureAnnihilationWord k _ (monomial j.val 1)) at heq
   rw [heq,pureAnnihilationWord_pair,listOccupation_reverse,listOccupation_toList]

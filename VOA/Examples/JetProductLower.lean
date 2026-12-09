@@ -262,7 +262,7 @@ theorem card_cols (r k : ℕ) : Fintype.card (Cols r k) = (2 * r).choose k := by
     rw [Fin.sum_univ_four]
     simp [gdeg, gtype, tdeg]
     ring
-  have hc := congrArg (fun p => Polynomial.coeff p k) hgen
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p k) hgen
   simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_X_pow, Polynomial.coeff_one_add_X_pow,
     Nat.cast_id] at hc
   rw [← hc, Finset.sum_boole, Fintype.card_subtype]
@@ -327,7 +327,7 @@ theorem block_indep (r k : ℕ) (hk : k ≤ 2 * r) (y : Rows r k → MvPolynomia
       rw [← this]
       apply Finset.sum_congr rfl
       intro s' _
-      rw [coeff_smul, eval_Apol_col s (e s') hk, smul_eq_mul, mul_comm]
+      rw [MvPolynomial.coeff_smul, eval_Apol_col s (e s') hk, smul_eq_mul, mul_comm]
     have hhom : Q.IsHomogeneous k := by
       apply IsHomogeneous.sum
       intro s' _

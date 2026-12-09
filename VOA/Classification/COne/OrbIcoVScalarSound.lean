@@ -47,7 +47,7 @@ theorem polyWidthStage_even_sound (H K t : ℂ) (r N : ℕ) (P : ℂ[X]) (u : �
     cases r with
     | zero => simpa only [polyWidthStage,wardBSAUniform] using! hu n hn
     | succ r =>
-      simp only [polyWidthStage,wardBSAUniform,coeff_smul,finsetSum_coeff,smul_eq_mul]
+      simp only [polyWidthStage,wardBSAUniform,Polynomial.coeff_smul,finsetSum_coeff,smul_eq_mul]
       have he (j : Fin (r+1)) := polyWidthStep_even_sound H K (r+1) j N n j.isLt
         (polyWidthStage H K t j P) (wardBSAUniform K H t H 13 u j)
         (ih j j.isLt) hn

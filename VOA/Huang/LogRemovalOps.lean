@@ -96,7 +96,7 @@ theorem exCoeff_psMul (c : PowerSeries ℂ) (lam : ℂ) (p : ℕ → ℂ[X]) (μ
   · obtain ⟨N, rfl⟩ := h
     rw [exCoeff_of_eq]
     rw [finsum_eq_sum_of_support_subset (s := Finset.range (N + 1))]
-    · simp only [psMul, finsetSum_coeff, coeff_smul, smul_eq_mul]
+    · simp only [psMul, finsetSum_coeff, Polynomial.coeff_smul, smul_eq_mul]
       rw [← Finset.sum_range_reflect]
       refine Finset.sum_congr rfl fun m hm => ?_
       have hm' : m < N + 1 := Finset.mem_range.mp hm
@@ -151,7 +151,7 @@ theorem exCoeff_thetaL (lam : ℂ) (p : ℕ → ℂ[X]) (μ : ℂ) (k : ℕ) :
   by_cases h : ∃ n : ℕ, lam + n = μ
   · obtain ⟨n, rfl⟩ := h
     rw [exCoeff_of_eq, exCoeff_of_eq, exCoeff_of_eq]
-    simp only [thetaL, dOp_X_add_C_apply, coeff_add, coeff_smul, coeff_derivative, smul_eq_mul]
+    simp only [thetaL, dOp_X_add_C_apply, coeff_add, Polynomial.coeff_smul, coeff_derivative, smul_eq_mul]
     ring
   · rw [exCoeff_of_forall_ne (fun n hn => h ⟨n, hn⟩), exCoeff_of_forall_ne (fun n hn => h ⟨n, hn⟩),
       exCoeff_of_forall_ne (fun n hn => h ⟨n, hn⟩)]

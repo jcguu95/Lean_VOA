@@ -419,7 +419,7 @@ theorem garland_corrected_step {w : V} (L : PowerSeries (Module.End ℂ V))
     push_cast
     module
   have h := kills_of_eq hk heq j
-  rw [map_add, coeff_C_mul, coeff_smul, LinearMap.add_apply, LinearMap.smul_apply,
+  rw [map_add, coeff_C_mul, Polynomial.coeff_smul, LinearMap.add_apply, LinearMap.smul_apply,
     Module.End.mul_apply, Dop, coeff_mk, LinearMap.smul_apply, smul_smul] at h
   rw [eq_neg_of_add_eq_zero_left h, ← neg_smul]
   congr 2

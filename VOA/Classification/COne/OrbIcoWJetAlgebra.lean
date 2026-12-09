@@ -45,7 +45,7 @@ theorem coefficients_unique_across_pivot (D F G : ℂ[X]) (P v : ℕ)
   | ind k ih =>
     intro hk
     have hz : (D*(F-G)).coeff (k+v)=0 := by
-      rw [mul_sub,coeff_sub,he (k+v) hk,sub_self]
+      rw [mul_sub,Polynomial.coeff_sub,he (k+v) hk,sub_self]
     rw [coeff_mul,Finset.sum_eq_single (v,k)] at hz
     · exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hpivot)
     · intro ij hij hne
@@ -57,7 +57,7 @@ theorem coefficients_unique_across_pivot (D F G : ℂ[X]) (P v : ℕ)
           have hi : ij.1=v := by omega
           have hj : ij.2=k := by omega
           exact hne (Prod.ext hi hj)
-        rw [coeff_sub,ih ij.2 (by omega) (by omega),sub_self,mul_zero]
+        rw [Polynomial.coeff_sub,ih ij.2 (by omega) (by omega),sub_self,mul_zero]
     · intro hnot
       exact False.elim (hnot (Finset.HasAntidiagonal.mem_antidiagonal.mpr (by omega)))
 

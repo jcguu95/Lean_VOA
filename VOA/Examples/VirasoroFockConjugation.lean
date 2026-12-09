@@ -110,7 +110,6 @@ theorem fockConj_osc (k : ℂ) (n : ℤ) (p : Fock) :
   · rw [osc_apply_pos k hn, osc_apply_pos ((starRingEnd ℂ) k) hn,
       fockConj_smul, fockConj_smul, fockConj_pderiv]
     congr 1
-    simp
 
 /-- Conjugation transports each normal-ordered Sugawara summand. -/
 theorem fockConj_sugTerm (k : ℂ) (m j : ℤ) (p : Fock) :

@@ -24,7 +24,7 @@ theorem fockRawEval_end_coeff_continuousAt (A : Module.End ℂ FF)
       change (A (algebraMap ℚ FF q*evalWord (fockRawVar s) w+
         fockRawEval s P)).coeff d = _
       rw [fock_rat_mul,fockWord_scalar,map_add,map_smul,map_smul,
-        AddMonoidAlgebra.coeff_add,Finsupp.add_apply,coeff_smul,coeff_smul]
+        AddMonoidAlgebra.coeff_add,Finsupp.add_apply,MvPolynomial.coeff_smul,MvPolynomial.coeff_smul]
       simp only [smul_eq_mul]
       ring
     simp_rw [he]
@@ -42,7 +42,7 @@ theorem sector_mode_coefficient_continuousAt (ell p : ℂ → ℂ)
         ((m:ℂ)+1)*ell s*(alphaMode m (fockRawEval s P)).coeff d := by
     simp only [sectorVirasoro,sectorSugawara,sectorBackgroundCurrent,sectorCurrent,
       if_neg hm,zero_smul,add_zero,LinearMap.sub_apply,LinearMap.add_apply,
-      LinearMap.smul_apply,coeff_sub,AddMonoidAlgebra.coeff_add,Finsupp.add_apply,coeff_smul,
+      LinearMap.smul_apply,MvPolynomial.coeff_sub,AddMonoidAlgebra.coeff_add,Finsupp.add_apply,MvPolynomial.coeff_smul,
       smul_eq_mul]
     ring
   simp_rw [hf]

@@ -222,7 +222,7 @@ theorem bIndex_indep {n : ℕ} (hn : 2 ≤ n) {m s N : ℕ} (κ : BIdx m s → �
     intro w
     ext d
     rw [MvPolynomial.coeff_zero, Finsupp.zero_apply, coeff_sum]
-    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul, mul_assoc]
+    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul, mul_assoc]
     by_cases hW : ∑ i, d i + jcount w.1 + (m + s) + 2 * s = N
     · have htot := h w.1 d hW
       rw [sum_bIndex, Finset.sum_eq_single k0] at htot

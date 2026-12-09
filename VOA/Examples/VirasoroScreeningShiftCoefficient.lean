@@ -38,7 +38,7 @@ theorem screeningFockState_shift_coeff (r s t n : ℕ) (β : ℚ) (d : ℕ →�
             (d - Finsupp.single i 1 + Finsupp.single (i+n) 1) 1))) : ℂ) := by
   classical
   rw [fockShiftDerivation_eq_sum n (r*s) _ (screeningFockState_vars_lt r s t β)]
-  simp only [coeff_sum, coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_sum,
+  simp only [coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_sum,
     Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi

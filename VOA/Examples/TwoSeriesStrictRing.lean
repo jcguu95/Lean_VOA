@@ -121,7 +121,7 @@ theorem Φ_C_mul_ι (φ : R →ₗ[ℂ] ℂ) (a : R) (P : JetPoly) :
     Φ R φ (MvPolynomial.C a * ι R P) = φ a • P := by
   apply MvPolynomial.ext
   intro s
-  rw [coeff_Φ, coeff_C_mul, coeff_smul, smul_eq_mul]
+  rw [coeff_Φ, coeff_C_mul, MvPolynomial.coeff_smul, smul_eq_mul]
   simp only [ι, MvPolynomial.mapAlgHom_apply, coeff_map]
   rw [mul_comm]
   change φ (algebraMap ℂ R (P.coeff s) * a) = _

@@ -281,9 +281,9 @@ theorem basis_indep {s : ℕ} (hs : 1 ≤ s) {c : ℕ → PowerSeries ℂ} (hc :
     | _ N ih =>
     intro j₀ hj₀
     set μ := monoEig j₀.exp with hμ
-    have hQN := congrArg (fun q => Polynomial.coeff q (j₀.2 : ℕ))
+    have hQN := congrArg (fun q => AddMonoidAlgebra.coeff q (j₀.2 : ℕ))
       (hQ0 μ (Finset.mem_image_of_mem _ j₀.exp_mem) N)
-    simp only [hQ, Finset.sum_apply, Pi.smul_apply, finsetSum_coeff, coeff_smul, smul_eq_mul,
+    simp only [hQ, Finset.sum_apply, Pi.smul_apply, finsetSum_coeff, Polynomial.coeff_smul, smul_eq_mul,
       coeff_zero] at hQN
     have hmem : j₀ ∈ (Finset.univ : Finset (Idx s c)).filter (fun j => monoEig j.exp = μ) := by
       simp [hμ]

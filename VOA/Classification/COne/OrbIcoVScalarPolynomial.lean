@@ -26,7 +26,7 @@ theorem polyWidthStep_coeff (H K : ℂ) (r j n : ℕ) (P : ℂ[X]) :
     (polyWidthStep H K r j P).coeff n =
       (-1:ℂ)^(r-j)*((((r-j:ℕ):ℂ)+1)*H-K+(j:ℂ)-2*(n:ℂ))*P.coeff n +
         if r-j=2 ∧ 0<n then P.coeff (n-1) else 0 := by
-  simp only [polyWidthStep,coeff_sub,coeff_add,coeff_smul,smul_eq_mul,coeff_euler]
+  simp only [polyWidthStep,Polynomial.coeff_sub,coeff_add,Polynomial.coeff_smul,smul_eq_mul,coeff_euler]
   by_cases hk : r-j=2
   · rw [if_pos hk]
     cases n with

@@ -44,7 +44,7 @@ include hinv pair in
 theorem dual_expand (z : 𝔤) : z = ∑ j, κ z (b j) • d j := by
   apply b.repr.injective
   ext m
-  rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   simp only [map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
   rw [← coord_eq_pair b d pair z m]
   -- κ z (d m) = ∑ⱼ (repr (d m) j) κ z (b j), and repr (d m) j = κ (d m) (d j) = κ (d j) (d m)

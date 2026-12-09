@@ -219,7 +219,7 @@ theorem coeff_sigmaN (m : (ℕ × Fin r) →₀ ℕ) (u : FockN r) :
   | monomial m' c =>
       rw [show (monomial m' c : FockN r) = c • monomial m' 1 by
         rw [smul_monomial, smul_eq_mul, mul_one], map_smul, sigmaN_monomial_length, smul_smul]
-      simp only [coeff_smul, coeff_monomial]
+      simp only [MvPolynomial.coeff_smul, coeff_monomial]
       by_cases h : m' = m
       · subst h; simp only [if_true, smul_eq_mul, mul_one]; ring
       · simp [h]
@@ -231,7 +231,7 @@ theorem length_parity_of_mem {j : ℕ} {u : FockN r}
     ((monoWordN m).length : ℤ) % 2 = (j : ℤ) % 2 := by
   rw [mem_twistedEigenspace_two_iff] at hu
   have h := congrArg (fun p : FockN r => p.coeff m) hu
-  rw [coeff_sigmaN, coeff_smul, smul_eq_mul] at h
+  rw [coeff_sigmaN, MvPolynomial.coeff_smul, smul_eq_mul] at h
   have h' : (-1 : ℂ) ^ (monoWordN m).length = (-1 : ℂ) ^ j := mul_right_cancel₀ hm h
   rcases Nat.even_or_odd (monoWordN m).length with he | ho <;>
     rcases Nat.even_or_odd j with hj | hj

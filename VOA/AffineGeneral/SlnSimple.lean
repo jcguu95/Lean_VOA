@@ -228,9 +228,9 @@ theorem decompose (i0 : n) (v : sl n ℂ) :
   apply Subtype.ext
   ext x y
   change v.val x y = ((∑ a, ∑ b, offE v a b).val + (∑ a, v.val a a • singleSubSingle a i0 (1 : ℂ)).val) x y
-  rw [Matrix.add_apply, AddSubmonoidClass.coe_finset_sum, AddSubmonoidClass.coe_finset_sum,
+  rw [Matrix.add_apply, AddSubmonoidClass.coe_finsetSum, AddSubmonoidClass.coe_finsetSum,
     Matrix.sum_apply, Matrix.sum_apply]
-  simp only [AddSubmonoidClass.coe_finset_sum, Matrix.sum_apply]
+  simp only [AddSubmonoidClass.coe_finsetSum, Matrix.sum_apply]
   rw [sum_offE_apply, sum_diag_apply]
   by_cases hxy : x = y
   · subst hxy; simp

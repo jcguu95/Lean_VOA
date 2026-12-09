@@ -51,7 +51,7 @@ theorem alphabetPowerQuotient_remainder_degree (xs : List A) (m : ℕ)
       (xs.length : WithBot ℕ) := by
   rw [degree_lt_iff_coeff_zero]
   intro n hn
-  rw [coeff_sub, alphabetPowerQuotient_product xs m hm, coeff_reflect]
+  rw [Polynomial.coeff_sub, alphabetPowerQuotient_product xs m hm, coeff_reflect]
   by_cases hnm : n ≤ m
   · rw [revAt_le hnm, inverseSeries_trunc_product_coeff _ _
       (by rw [mul_comm]; exact D4Levi.ksHSeries_mul_EPoly xs) _ _ (by omega), coeff_X_pow]
@@ -108,7 +108,7 @@ theorem alphabetPowerRemainder_coeff_of_large (xs : List A) (m l : ℕ)
     (hm : xs.length ≤ m) (hl : l < xs.length) :
     alphabetPowerRemainder xs m l = ∑ a ∈ Finset.range (xs.length - l),
       (D4Levi.ksEPoly xs).coeff a * PowerSeries.coeff (m - l - a) (D4Levi.ksHSeries xs) := by
-  rw [alphabetPowerRemainder, alphabetPower_division xs m hm, coeff_sub,
+  rw [alphabetPowerRemainder, alphabetPower_division xs m hm, Polynomial.coeff_sub,
     alphabetPowerQuotient_product xs m hm, coeff_reflect, revAt_le (by omega), coeff_X_pow]
   have hle : l ≠ m := by omega
   rw [if_neg hle]

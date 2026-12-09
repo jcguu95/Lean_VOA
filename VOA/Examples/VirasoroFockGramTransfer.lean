@@ -81,7 +81,7 @@ theorem chargedFockMap_mem_level (ell p : ℂ) (N : ℕ)
   rw [chargedFockMap_mode, map_smul] at he
   intro d hd
   have hc := congrArg (fun q => q.coeff d) he
-  rw [chargedFock_zero_coefficient, coeff_smul] at hc
+  rw [chargedFock_zero_coefficient, MvPolynomial.coeff_smul] at hc
   simp only [smul_eq_mul] at hc
   have hh : (Finsupp.weight weightFnN d:ℂ) = (N:ℂ) := by
     apply sub_eq_zero.mp

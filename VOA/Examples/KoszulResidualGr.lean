@@ -373,7 +373,7 @@ theorem ev_mem (i : (ℤ × ℤ) × ℂ) :
   · obtain ⟨t, m, htm⟩ := hi
     rw [← htm] at hu
     have hsupp := PhiU_support_of_mem hu
-    rw [(PhiU u).as_sum, map_sum, AddSubmonoidClass.coe_finset_sum, rTensor_sum_apply]
+    rw [(PhiU u).as_sum, map_sum, AddSubmonoidClass.coe_finsetSum, rTensor_sum_apply]
     refine Submodule.sum_mem _ fun μ hμ => ?_
     obtain ⟨hdeg, hen⟩ := hsupp μ hμ
     rw [show monomial μ ((PhiU u).coeff μ) = (PhiU u).coeff μ • monomial μ 1 by

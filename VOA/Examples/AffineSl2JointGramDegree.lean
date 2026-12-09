@@ -118,7 +118,7 @@ theorem jointTopMatrix_zero_of_shorter_row (n h : ℤ) (i j : JointIndex n h)
           jointColumnLength n h j + (orderedPBWColorWord i.val).length <
             2*jointColumnLength n h j by omega))
   simpa only [jointTopMatrix, jointGramSquare, jointGramPolynomial, wordGramMatrix,
-    wordGramPolynomial, coeff_smul, jointWord, hz, smul_zero, smul_eq_mul, mul_zero] using
+    wordGramPolynomial, Polynomial.coeff_smul, jointWord, hz, smul_zero, smul_eq_mul, mul_zero] using
     congrArg (fun z : ℂ => ((-1:ℂ)^(jointWord n h i).length) * z) hz
 
 /-- At equal row and column lengths, the actual top Gram coefficient is

@@ -379,7 +379,7 @@ theorem vermaPairPolynomial_top_eq_contractions (c : ℂ) (u v : List ℕ)
     have hb := vermaHighestPolynomial_natDegree_le he
     have hz := coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hb
       (show (v.length-1+u.length)/2<v.length by omega))
-    rw [map_sub,coeff_sub] at hz
+    rw [map_sub,Polynomial.coeff_sub] at hz
     rw [vermaPairPolynomial_eq_highest]
     exact sub_eq_zero.mp hz
 

@@ -134,7 +134,7 @@ theorem boson_coeff_zero (s d : ℤ) {P : WakFock} (hP : P∈bosonAtLeast s d)
     rw [coeff_monomial,if_neg (by intro h; subst a; omega)]
   | zero => rfl
   | add P Q _ _ hP hQ => rw [AddMonoidAlgebra.coeff_add,Finsupp.add_apply,hP,hQ,add_zero]
-  | smul z P _ hP => rw [coeff_smul,hP,smul_zero]
+  | smul z P _ hP => rw [MvPolynomial.coeff_smul,hP,smul_zero]
 
 end
 end VOA.Wak.Charged

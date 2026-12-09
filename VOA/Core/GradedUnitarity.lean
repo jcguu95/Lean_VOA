@@ -483,7 +483,7 @@ theorem orthogonal_gradedSesq_eq (B : InvariantForm W) (R : RealStructure W) {n 
     (gradedSesq B R n).orthogonal S = (LiRadical.gradedForm B n).orthogonal S := by
   ext y
   simp only [SesqForm.mem_orthogonal, LinearMap.BilinForm.mem_orthogonal_iff,
-    LinearMap.BilinForm.isOrtho_def, gradedSesq_apply, LiRadical.gradedForm_apply]
+    gradedSesq_apply, LiRadical.gradedForm_apply]
   constructor
   · intro hy x hx
     obtain ⟨z, hz, hzeq⟩ := hS x hx

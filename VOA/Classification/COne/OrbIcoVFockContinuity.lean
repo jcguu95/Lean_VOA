@@ -56,7 +56,7 @@ theorem fockRawEval_coeff_continuousAt (s₀ : ℂ) (hs : s₀ ≠ 0)
         (q : ℂ)*fockWordScalar s w*(evalWord fockBaseVar w).coeff d +
           (fockRawEval s P).coeff d := by
       change (algebraMap ℚ FF q * evalWord (fockRawVar s) w + fockRawEval s P).coeff d = _
-      rw [fock_rat_mul, fockWord_scalar, MvPolynomial.coeff_add, coeff_smul, coeff_smul]
+      rw [fock_rat_mul, fockWord_scalar, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, MvPolynomial.coeff_smul]
       simp only [smul_eq_mul]
       ring
     simp_rw [he]
@@ -89,7 +89,7 @@ theorem familyLevelCoefficient_sound (N : ℕ) (a : VermaPartitions N → ℂ)
     (familyMap s (vermaLevelState (familyCharge s) (familyWeight s) N a)).coeff d =
       familyLevelCoefficient N a s d := by
   simp only [vermaLevelState, map_sum, map_smul, familyLevelCoefficient,
-    MvPolynomial.coeff_sum, coeff_smul, fockDescData_sound s hs]
+    MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, fockDescData_sound s hs]
   rfl
 
 theorem familyLevelCoefficient_continuousAt (N : ℕ) (a : VermaPartitions N → ℂ)

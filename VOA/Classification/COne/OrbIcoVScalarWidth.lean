@@ -34,7 +34,7 @@ theorem polyWidthStage_monomial_below (H K t : ℂ) (r n k : ℕ) (hk : k<n) :
     cases r with
     | zero => simp [polyWidthStage,coeff_monomial,show n≠k by omega]
     | succ r =>
-      simp only [polyWidthStage,coeff_smul,finsetSum_coeff,smul_eq_mul]
+      simp only [polyWidthStage,Polynomial.coeff_smul,finsetSum_coeff,smul_eq_mul]
       rw [Finset.sum_eq_zero]
       · simp
       · intro j hj
@@ -51,7 +51,7 @@ theorem polyWidthStage_monomial_above (H K t : ℂ) (r n k : ℕ)
     cases r with
     | zero => simp [polyWidthStage,coeff_monomial,show n≠k by omega]
     | succ r =>
-      simp only [polyWidthStage,coeff_smul,finsetSum_coeff,smul_eq_mul]
+      simp only [polyWidthStage,Polynomial.coeff_smul,finsetSum_coeff,smul_eq_mul]
       rw [Finset.sum_eq_zero]
       · simp
       · intro j hj
@@ -80,7 +80,7 @@ theorem polyWidthStage_monomial_rows (H K t : ℂ) (r n q : ℕ) (hq : q<7) :
               rfl]
       simp only [Option.map_some,Option.getD_some]
       rw [scalarSource_entry H K n (r+1) q _ hq]
-      simp only [polyWidthStage,coeff_smul,finsetSum_coeff,smul_eq_mul]
+      simp only [polyWidthStage,Polynomial.coeff_smul,finsetSum_coeff,smul_eq_mul]
       simp only [Nat.cast_add,Nat.cast_one]
       congr 1
       apply Finset.sum_congr rfl

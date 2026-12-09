@@ -292,7 +292,7 @@ theorem jetIndex_indep (r N : ℕ) (c : JIdx r → ℂ)
     intro w
     ext d
     rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, coeff_sum]
-    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul]
+    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul]
     by_cases hW : ∑ i, d i + jcount w.1 + r = N
     · have htot := hc (Pga w.1 d) (Pga_mem_jetImage w.1 d) (by
         have := Pga_isWeightedHomogeneous w.1 d

@@ -55,7 +55,7 @@ theorem forall_poly_of_monic_basis {S : ℂ[X] → Prop}
     have hdeg : (P - P.coeff (d + 1) • Q).natDegree ≤ d := by
       rw [natDegree_le_iff_coeff_eq_zero]
       intro n hn
-      rw [coeff_sub, coeff_smul, smul_eq_mul]
+      rw [Polynomial.coeff_sub, Polynomial.coeff_smul, smul_eq_mul]
       rcases (show d + 1 ≤ n from hn).eq_or_lt with h | h
       · rw [← h, hQ1, mul_one, sub_self]
       · have h1 : P.coeff n = 0 := coeff_eq_zero_of_natDegree_lt (hP.trans_lt h)

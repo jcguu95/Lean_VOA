@@ -78,7 +78,7 @@ omit [GradedAlgebra 𝒜] in
 theorem PolynomialHomogeneous.sub {δ : ℤ} {f g : A[X]} (hf : PolynomialHomogeneous 𝒜 δ f)
     (hg : PolynomialHomogeneous 𝒜 δ g) : PolynomialHomogeneous 𝒜 δ (f - g) := by
   intro l
-  rw [coeff_sub]
+  rw [Polynomial.coeff_sub]
   exact Submodule.sub_mem _ (hf l) (hg l)
 
 omit [GradedAlgebra 𝒜] in

@@ -164,7 +164,7 @@ theorem evalA_symDer_X (c : Fin 3) (n : ℕ) (q : LexLetter) :
     (evalA hA (symDer c n (X q)) : Module.End ℂ ASpace) = -posLeadComm hA c n q := by
   rw [symDer_X, posLeadComm]
   split_ifs
-  · rw [map_sum, AddSubmonoidClass.coe_finset_sum, ← Finset.sum_neg_distrib]
+  · rw [map_sum, AddSubmonoidClass.coe_finsetSum, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, Subalgebra.coe_smul, evalA_X, smul_neg]
   · simp
