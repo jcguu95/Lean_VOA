@@ -1,5 +1,6 @@
 # Lean / Lake build artifacts
 /.lake
+/.od-work
 /MoonshineCFSG/.lake
 *.olean
 
