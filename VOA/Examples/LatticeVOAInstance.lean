@@ -636,10 +636,10 @@ theorem Yfull_regularity (u v : LatModule) :
 /-- The lattice Virasoro mode operator `LL n := sugField(-n-2) = mode (Yfull ω)(n+1)`. -/
 noncomputable def LL (n : ℤ) : End ℂ LatModule := sugField (-n - 2)
 
-/-- `sugField(-n-2)` on a basis vector `q ⊗ eᵏ`: the lattice Virasoro mode `Lₙ` is the boson
-Virasoro `LvirN n`, plus the charge cross-term `k·αₙ`, plus the `[n=0]·k²` zero-mode. -/
 set_option maxHeartbeats 2000000 in
 -- This proof needs a larger elaboration budget with Lean 4.37.
+/-- `sugField(-n-2)` on a basis vector `q ⊗ eᵏ`: the lattice Virasoro mode `Lₙ` is the boson
+Virasoro `LvirN n`, plus the charge cross-term `k·αₙ`, plus the `[n=0]·k²` zero-mode. -/
 theorem LL_tmul (n : ℤ) (q : B) (k : ℤ) :
     LL (n) (q ⊗ₜ[ℂ] eVec k)
       = (HeisenbergN.LvirN 1 2 n q) ⊗ₜ[ℂ] eVec k

@@ -991,13 +991,12 @@ theorem omegaBG_eq :
     show (-2 : ℤ) - -1 - 1 = -2 from by norm_num, hb2, hb1, hg1, hg2]
   simp only [mulX_apply, vacBG, mul_one, Acoef]
   push_cast
+  module
 
 /-- `L₀ω = 2ω`. -/
 theorem Lbg_zero_omegaBG : Lbg 0 omegaBG = (2 : ℂ) • omegaBG := by
   rw [omegaBG, Lbg_zero_Lbg_vac (-2)]
   congr 1
-  push_cast
-  ring
 
 /-- `L₁ω = 0`: the conformal vector is quasi-primary. -/
 theorem Lbg_one_omegaBG : Lbg 1 omegaBG = 0 := by

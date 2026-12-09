@@ -127,10 +127,10 @@ theorem exists_matrix_bimodule_map
 
 end Matrices
 
-/-- A finite-dimensional semisimple complex algebra admits a symmetric,
-nondegenerate associative trace pairing. -/
 set_option maxHeartbeats 2000000 in
 -- This proof needs a larger elaboration budget with Lean 4.37.
+/-- A finite-dimensional semisimple complex algebra admits a symmetric,
+nondegenerate associative trace pairing. -/
 theorem exists_trace_pairing [FiniteDimensional ℂ R] [IsSemisimpleRing R] :
     ∃ t : R →ₗ[ℂ] ℂ, (∀ a b, t (a * b) = t (b * a)) ∧
       Function.Bijective (pairing t) := by
@@ -150,8 +150,8 @@ theorem exists_trace_pairing [FiniteDimensional ℂ R] [IsSemisimpleRing R] :
     change matrixTrace d (e (a * b)) = matrixTrace d (e (b * a))
     simp only [map_mul]
     exact matrixTrace_comm d (e a) (e b)
-  · exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      Subspace.dual_finrank_eq.symm).mp hinj
+  · exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := pairing (R := R) t)
+      (Subspace.dual_finrank_eq (K := ℂ) (V := R)).symm).mp hinj
 
 /-- The algebraic realization mechanism holds for every semisimple complex
 algebra and every bimodule; no assumption on the size of the latter. -/
@@ -180,21 +180,21 @@ omit [∀ i, FiniteDimensional ℂ (U i)] in
     endTrace U x = ∑ i, LinearMap.trace ℂ (U i) (x i) := by
   simp [endTrace]
 
-omit [∀ i, FiniteDimensional ℂ (U i)] in
 set_option maxHeartbeats 2000000 in
 -- This proof needs a larger elaboration budget with Lean 4.37.
+omit [∀ i, FiniteDimensional ℂ (U i)] in
 theorem endTrace_comm (a b : ∀ i, Module.End ℂ (U i)) :
     endTrace U (a * b) = endTrace U (b * a) := by
   simp only [endTrace_apply, Pi.mul_apply]
   exact Finset.sum_congr rfl fun i _ => LinearMap.trace_mul_comm ℂ _ _
 
-/-- The sum of the simple-module traces gives a nondegenerate pairing on
- their full product of endomorphism algebras. -/
 set_option maxHeartbeats 2000000 in
 -- This proof needs a larger elaboration budget with Lean 4.37.
-theorem endTrace_pairing_bijective : Function.Bijective (pairing (endTrace U)) := by
+/-- The sum of the simple-module traces gives a nondegenerate pairing on
+ their full product of endomorphism algebras. -/
+theorem endTrace_pairing_bijective : Function.Bijective (pairing (R := ∀ i, Module.End ℂ (U i)) (endTrace U)) := by
   classical
-  have hinj : Function.Injective (pairing (endTrace U)) := by
+  have hinj : Function.Injective (pairing (R := ∀ i, Module.End ℂ (U i)) (endTrace U)) := by
     intro x y h
     funext i
     have hi (c : Module.End ℂ (U i)) :
@@ -215,7 +215,8 @@ theorem endTrace_pairing_bijective : Function.Bijective (pairing (endTrace U)) :
     obtain ⟨c, rfl⟩ := (LinearMap.toMatrix b b).surjective a
     simpa only [LinearMap.trace_eq_matrix_trace ℂ b, LinearMap.toMatrix_mul] using hi c
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    Subspace.dual_finrank_eq.symm).mp hinj⟩
+    (f := pairing (R := ∀ i, Module.End ℂ (U i)) (endTrace U))
+    (Subspace.dual_finrank_eq (K := ℂ) (V := ∀ i, Module.End ℂ (U i))).symm).mp hinj⟩
 
 end Endomorphisms
 

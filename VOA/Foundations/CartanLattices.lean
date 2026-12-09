@@ -145,8 +145,8 @@ theorem eq_zero_of_le_zero_D4 (v : Fin 4 → ℤ)
   ext i
   fin_cases i
   · exact Int.cast_eq_zero.mp e0
-  · exact Int.cast_eq_zero.mp e2
   · exact Int.cast_eq_zero.mp e1
+  · exact Int.cast_eq_zero.mp e2
   · exact Int.cast_eq_zero.mp e3
 
 theorem nonneg_D4 (v : Fin 4 → ℤ) : 0 ≤ Matrix.toBilin' (CartanMatrix.D 4) v v := by

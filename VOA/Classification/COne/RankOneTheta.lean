@@ -209,20 +209,20 @@ theorem rankOneTheta_S_residues (n₀ : ℤ) (r : ℕ) [NeZero r] {t : ℝ} (ht 
     exact ((summable_rankOneThetaTerm (j : ℕ) hr ht' hτ).hasSum).mul_left _
   exact ((hprod.prod_fiberwise hfib).unique (hasSum_fintype _)).trans (by simp)
 
-/-- The lattice case: `θ_{0,1,t}(−1/τ) = (−iτ/(2t))^{1/2} θ_{0,1,1/(4t)}(τ)`. -/
 set_option maxHeartbeats 2000000 in
 -- This proof needs a larger elaboration budget with Lean 4.37.
+/-- The lattice case: `θ_{0,1,t}(−1/τ) = (−iτ/(2t))^{1/2} θ_{0,1,1/(4t)}(τ)`. -/
 theorem rankOneTheta_zero_one_S {t : ℝ} (ht : 0 < t) {τ : ℂ} (hτ : 0 < τ.im) :
     rankOneTheta 0 1 t (-1 / τ) =
       (-I * (τ / (2 * t))) ^ (1 / 2 : ℂ) * rankOneTheta 0 1 (1 / (4 * t)) τ := by
   have h := rankOneTheta_S (0 : ℤ) one_ne_zero ht hτ
   simp only [Int.cast_one, one_pow, mul_one, Int.cast_zero, zero_div] at h
   rw [h, jacobiTheta₂, rankOneTheta]
-  congr 1
+  apply congrArg (fun z : ℂ => (-I * (τ / (2 * t))) ^ (1 / 2 : ℂ) * z)
   refine tsum_congr fun m => ?_
   have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht.ne'
   rw [jacobiTheta₂_term, rankOneThetaTerm]
-  congr 1
+  apply congrArg Complex.exp
   push_cast
   field_simp
   ring
