@@ -38,7 +38,7 @@ theorem trunc_binom_dvd {c : ℂ} (hc : c ≠ 0) (l : ℤ) (s : ℕ) (hsl : 0 �
   rw [Polynomial.X_pow_dvd_iff]
   intro t ht
   rw [Polynomial.coeff_sub, Polynomial.coeff_X_add_C_pow, truncBinom, Finset.mul_sum,
-    Polynomial.finset_sum_coeff, sub_eq_zero]
+    Polynomial.finsetSum_coeff, sub_eq_zero]
   set n₀ : ℕ := ((s : ℤ) + l).toNat
   have hn₀ : (n₀ : ℤ) = s + l := Int.toNat_of_nonneg hsl
   -- coefficient of each summand, in a uniform `zpow` form

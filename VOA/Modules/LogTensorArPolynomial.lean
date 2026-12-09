@@ -23,7 +23,7 @@ def coefficientPolynomial (f : ℕ → ℂ) (K : ℕ) : Polynomial ℂ :=
 theorem coefficientPolynomial_coeff (f : ℕ → ℂ) (K : ℕ)
     (hf : ∀ k, K ≤ k → f k=0) (k : ℕ) : (coefficientPolynomial f K).coeff k = f k := by
   classical
-  simp only [coefficientPolynomial,Polynomial.finset_sum_coeff,Polynomial.coeff_C_mul_X_pow]
+  simp only [coefficientPolynomial,Polynomial.finsetSum_coeff,Polynomial.coeff_C_mul_X_pow]
   by_cases hk : k<K
   · simp [Finset.mem_range.mpr hk]
   · simp [Finset.mem_range,not_lt.mp hk,hf k (not_lt.mp hk)]

@@ -26,7 +26,7 @@ theorem finPoly_natDegree (K : ℕ) (c : ℕ → ℂ) : (finPoly K c).natDegree 
 theorem finPoly_coeff (K : ℕ) (c : ℕ → ℂ) (k : ℕ) :
     (finPoly K c).coeff k=if k<K then c k else 0 := by
   unfold finPoly
-  rw [Polynomial.finset_sum_coeff]
+  rw [Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   simp only [Finset.mem_range]
