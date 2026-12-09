@@ -148,7 +148,8 @@ theorem mdiff_comp_affH {f : ℍ → ℂ} (hf : MDiff f) (a b : ℝ) (ha : 0 < a
   refine (hf.comp ((differentiable_id.const_mul _).add_const _).differentiableOn hmaps).congr
     fun w hw => ?_
   simp only [Function.comp_apply, ofComplex_apply_of_im_pos hw,
-    ofComplex_apply_of_im_pos (hmaps hw)]
+    ofComplex_apply_of_im_pos
+      (show 0 < ((a : ℂ) * w + (b : ℂ)).im from hmaps hw)]
   rfl
 
 theorem mdiff_discriminant : MDiff (Δ : ℍ → ℂ) := by
