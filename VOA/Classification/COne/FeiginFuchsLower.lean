@@ -726,6 +726,7 @@ theorem charge_cont : ContinuousAt vermaBSACharge 1 := by
   exact (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)).sub
     (continuousAt_const.div continuousAt_id one_ne_zero)
 
+set_option maxHeartbeats 2000000 in
 theorem weight_cont (N : ℕ) : ContinuousAt (vermaBSAWeight N) 1 := by
   unfold vermaBSAWeight
   exact (continuousAt_const.div (continuousAt_const.mul continuousAt_id) (by norm_num)).sub
@@ -768,6 +769,7 @@ theorem factorR (μ u v : ℕ) (t : ℂ) (ht : t ≠ 0) :
   · simp only [if_neg h1, if_neg h2]
     ring
 
+set_option maxHeartbeats 2000000 in
 theorem gR_cont (μ u v : ℕ) : ContinuousAt (gR μ u v) 1 := by
   unfold gR
   refine ContinuousAt.div (ContinuousAt.mul ?_ ?_) (continuousAt_const.mul continuousAt_id)
@@ -823,6 +825,7 @@ theorem factorG (μ u v : ℕ) (t : ℂ) (ht : t ≠ 0) :
   · simp only [if_neg h1, if_neg h2]
     ring
 
+set_option maxHeartbeats 2000000 in
 theorem gG_cont (μ u v : ℕ) : ContinuousAt (gG μ u v) 1 := by
   unfold gG
   refine ContinuousAt.div (ContinuousAt.mul ?_ ?_) (continuousAt_const.mul continuousAt_id)
@@ -1265,6 +1268,7 @@ theorem dc_linIndep (t : ℂ) (ht : t ≠ 0) (N m : ℕ) (hN : 0 < N) :
 theorem diag_ne (n : ℕ) : (∏ w : VermaPartitions n, vermaDiagonalContraction w.val) ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun w _ => vermaDiagonalContraction_ne_zero _
 
+set_option maxHeartbeats 2000000 in
 /-- **The Feigin–Fuchs radical bound at `c = 1`.** -/
 theorem radical_bound (μ m : ℕ) :
     Module.finrank ℂ (vermaRadicalLevel 1 ((μ ^ 2 : ℕ) : ℂ) (2 * μ + 1 + m)) ≤ pp m := by

@@ -163,11 +163,13 @@ theorem oddFock_le (w : ℕ) : oddFock r w ≤ gradingWN r w := by
 
 theorem sigmaN_of_mem_evenFock {w : ℕ} {p : FockN r} (hp : p ∈ evenFock r w) :
     sigmaN r p = p := by
-  rw [sigmaN_of_mem_fockSupp r (c := 1) (fun d hd => hd.2.neg_one_pow) hp, one_smul]
+  rw [sigmaN_of_mem_fockSupp r (s := fockSetEven r w) (c := 1)
+    (fun d hd => hd.2.neg_one_pow) hp, one_smul]
 
 theorem sigmaN_of_mem_oddFock {w : ℕ} {p : FockN r} (hp : p ∈ oddFock r w) :
     sigmaN r p = -p := by
-  rw [sigmaN_of_mem_fockSupp r (c := -1) (fun d hd => hd.2.neg_one_pow) hp, neg_one_smul]
+  rw [sigmaN_of_mem_fockSupp r (s := fockSetOdd r w) (c := -1)
+    (fun d hd => hd.2.neg_one_pow) hp, neg_one_smul]
 
 end FockCount
 

@@ -25,7 +25,7 @@ in `φ` by rigidity (`aut_ext_of_agree`), since `h` and `e^α` are combinations 
 `rotC`, `rotZ`, `rotR` realize `(1 2 3)`, `(1 4)(2 3)`, `(0 3)(2 4)` (`isIco_rot*`, by direct
 computation in `ℚ(√5, i)`). The realized even permutations form a subgroup of `A₅` containing
 elements of orders `2, 3, 5`, hence of order `30` or `60`; order `30` would make it normal (index
-two), contradicting simplicity of `A₅` (`alternatingGroup.isSimpleGroup_five`). So every element of
+two), contradicting simplicity of `A₅` (`alternatingGroup.isSimpleGroup`). So every element of
 `A₅` is realized, giving `icoHom : A₅ →* Aut V₂`, injective again by simplicity (`sigR` acts
 nontrivially).
 
@@ -230,6 +230,8 @@ theorem alternatingGroup_le_icoSub : alternatingGroup (Fin 5) ≤ icoSub := by
         rw [h, nat_card_A5] at this
         omega
       haveI := Subgroup.normal_of_index_eq_two hi
+      haveI : IsSimpleGroup (alternatingGroup (Fin 5)) :=
+        alternatingGroup.isSimpleGroup (by simp)
       rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal K with hb | ht
       · rw [hb, Subgroup.card_bot] at h
         omega
@@ -266,6 +268,8 @@ theorem s5_ne_neg_three : s5 ≠ -3 := by
 nontrivially (it moves `v_{01} = (−1,−1,1)` to `v_{31} = (−φ⁻¹, 0, −φ)`). -/
 theorem icoHom_injective : Function.Injective icoHom := by
   rw [← MonoidHom.ker_eq_bot_iff]
+  haveI : IsSimpleGroup (alternatingGroup (Fin 5)) :=
+    alternatingGroup.isSimpleGroup (by simp)
   rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal icoHom.ker with h | h
   · exact h
   · exfalso

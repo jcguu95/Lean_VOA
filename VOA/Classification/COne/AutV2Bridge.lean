@@ -170,9 +170,7 @@ theorem smul_h_vec3 (y₁ y₂ y₃ : ℂ) :
       = (-2 : ℂ) • latChargeGen (latP 1) (-a1 1) := by
     rw [latChargeGen, smul_hSt_zero_latStateGen,
       show (latP 1).form (a1 1) (-a1 1) = 2 * ((1 : ℕ) : ℤ) * 1 * (-1) from latP_form 1 _ _]
-    congr 1
-    change (((2 * ((1 : ℕ) : ℤ) * 1 * (-1) : ℤ)) : ℂ) = -2
-    push_cast; ring
+    norm_num
   simp only [vec3, PreVertexAlgebra.smul_add_right, PreVertexAlgebra.smul_smul_right, h1, h2, h3,
     smul_smul, smul_zero, zero_smul]
   module
@@ -717,7 +715,7 @@ theorem star_mulVec' (A : M3) (x : V3) : star (A *ᵥ x) = A.map star *ᵥ star 
   ext i; simp [mulVec, dotProduct, star_sum]
 
 theorem map_star_mul (A B : M3) : (A * B).map star = A.map star * B.map star := by
-  ext i j; simp [mul_apply]
+  ext i j; simp [Matrix.mul_apply]
 
 theorem map_star_map_star (A : M3) : (A.map star).map star = A := by
   ext i j; simp
@@ -1087,7 +1085,7 @@ def frameMat (v₁ v₂ : V3) : M3 := Matrix.of fun i j => frameVec v₁ v₂ j 
 theorem frame_entry (v₁ v₂ : V3) (M : M3) (i j : Fin 3) :
     ((frameMat v₁ v₂)ᵀ * M * frameMat v₁ v₂) i j
       = frameVec v₁ v₂ i ⬝ᵥ (M *ᵥ frameVec v₁ v₂ j) := by
-  simp only [mul_apply, transpose_apply, frameMat, of_apply, dotProduct, mulVec, Finset.sum_mul,
+  simp only [Matrix.mul_apply, transpose_apply, frameMat, of_apply, dotProduct, mulVec, Finset.sum_mul,
     Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 

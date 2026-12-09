@@ -238,6 +238,7 @@ theorem isRoot_exp {s : ℕ} {c : ℕ → PowerSeries ℂ} (j : Idx s c) :
 
 /-! ## Independence of the basis -/
 
+set_option maxHeartbeats 2000000 in
 /-- **The basis functions are linearly independent on the half-plane.** -/
 theorem basis_indep {s : ℕ} (hs : 1 ≤ s) {c : ℕ → PowerSeries ℂ} (hc : ∀ i < s, c i ∈ SubexpPS)
     (a : Idx s c → ℂ)
