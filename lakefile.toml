@@ -16,4 +16,5 @@ scope = "leanprover-community"
 rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 [[lean_lib]]
+allowNonModules = true
 name = "VOA"
