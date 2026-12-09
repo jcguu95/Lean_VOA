@@ -233,7 +233,7 @@ theorem L_zero_mode_comm {k : ℤ} {a : 𝒱} (ha : a ∈ W.grading k) (v : 𝒱
     · rw [cbz_apply_neg _ hneg, zero_smul]
     · push_neg at hneg
       rw [cbz_eq_zero_of_lt (by norm_num) (by omega), zero_smul]
-  rw [finsum_eq_finset_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)] at h
+  rw [finsum_eq_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)] at h
   have hc0 : cbz 1 0 = 1 := cbz_zero 1
   have hc1 : cbz 1 1 = 1 := by
     rw [cbz_apply_nonneg _ (by norm_num), show ((1 : ℤ)).toNat = 1 from rfl,
