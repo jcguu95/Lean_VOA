@@ -17,7 +17,7 @@ def coefficientPolynomial (f : ℕ → ℂ) (K : ℕ) : Polynomial ℂ :=
 
 @[simp] theorem coefficientPolynomial_eval (f : ℕ → ℂ) (K : ℕ) (z : ℂ) :
     (coefficientPolynomial f K).eval z = ∑ k ∈ Finset.range K, f k*z^k := by
-  simp only [coefficientPolynomial,Polynomial.eval_finset_sum,Polynomial.eval_mul,
+  simp only [coefficientPolynomial,Polynomial.eval_finsetSum,Polynomial.eval_mul,
     Polynomial.eval_C,Polynomial.eval_pow,Polynomial.eval_X]
 
 theorem coefficientPolynomial_coeff (f : ℕ → ℂ) (K : ℕ)

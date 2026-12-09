@@ -114,7 +114,7 @@ theorem evS_pc_mul {F : PowerSeries ℂ} {x : ℂ} (hF : SumAt F x) (P : Polynom
   rw [pc_eq_sum, Finset.sum_mul,
     evS_sum _ fun i _ => by rw [smul_mul_assoc]; exact (hF.X_pow_mul i).smul _]
   conv_rhs => rw [P.as_sum_range_C_mul_X_pow]
-  rw [Polynomial.eval_finset_sum, Finset.sum_mul]
+  rw [Polynomial.eval_finsetSum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_mul_assoc, evS_smul, evS_X_pow_mul hF]
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]

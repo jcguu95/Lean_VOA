@@ -22,7 +22,7 @@ def transPoly (P : Polynomial ℂ) (m : ℕ) : Polynomial ℂ :=
 theorem eval_transPoly (P : Polynomial ℂ) {m : ℕ} (hm : P.natDegree ≤ m) {x : ℂ}
     (hx : 1 + x ≠ 0) :
     (transPoly P m).eval x = P.eval (1 + x)⁻¹ * (1 + x) ^ m := by
-  rw [transPoly, Polynomial.eval_finset_sum, Polynomial.eval_eq_sum_range, Finset.sum_mul]
+  rw [transPoly, Polynomial.eval_finsetSum, Polynomial.eval_eq_sum_range, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [Finset.mem_range] at hi
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_add,

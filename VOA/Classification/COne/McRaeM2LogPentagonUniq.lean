@@ -34,7 +34,7 @@ theorem finPoly_coeff (K : ℕ) (c : ℕ → ℂ) (k : ℕ) :
 theorem finPoly_eval (K : ℕ) (c : ℕ → ℂ) (x : ℂ) :
     (finPoly K c).eval x=∑ k ∈ Finset.range K, c k*x^k := by
   unfold finPoly
-  simp [Polynomial.eval_finset_sum]
+  simp [Polynomial.eval_finsetSum]
 
 theorem exists_ne_zero_of_finPoly_ne_zero {K : ℕ} {c : ℕ → ℂ} (h : finPoly K c≠0) :
     ∃ k<K, c k≠0 := by
