@@ -159,8 +159,7 @@ theorem Wit.mono {a : V} {α : Module.Dual ℂ M} {k k' : ℕ} {N N' : ℤ} (h :
   have hq : T (N + d) * Polynomial.toLaurent (lz z ^ (k + e) * q)
       = T N * Polynomial.toLaurent (lz z ^ k * (Polynomial.X ^ d * lz z ^ e * q)) := by
     rw [T_add_nat, mul_assoc, ← map_mul, pow_add]
-    congr 2
-    ring
+    exact congrArg (fun p : ℂ[X] => T N * Polynomial.toLaurent p) (by ring)
   rw [hq]
   exact h _
 
