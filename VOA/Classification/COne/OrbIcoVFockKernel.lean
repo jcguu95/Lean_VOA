@@ -113,7 +113,7 @@ theorem fockBSASourceData_sound (s : ℂ) (hs : s ≠ 0) (r : ℕ)
 theorem fockBSAData_sound (s : ℂ) (hs : s ≠ 0) (r : ℕ) (hmax : r < 13) :
     fockRawEval s (fockBSAData r) = familyBSAState s r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       rw [familyBSAState_zero]

@@ -199,6 +199,7 @@ theorem map_liftGenerators {n : ℕ} (p : MvPolynomial (Fin n) K)
   | mul_X p i hp =>
     simp only [map_mul, Polynomial.map_mul, hp, MvPolynomial.aeval_X]
     congr 1
+    set_option maxHeartbeats 800000 in
     simp [liftGenerators, generator, eval_binomial, specialize_esymm,
       ← Polynomial.C_mul_X_pow_eq_monomial]
 

@@ -46,7 +46,7 @@ of whether a scalar denominator vanishes. -/
 theorem threeMovingState_level (c t : ℂ) (r : ℕ) :
     threeMovingState c t r∈sortedSpan c 0 r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simpa [threeMovingState,negWord,energyHW] using
         (negWord_mem_sortedSpan_of_sorted c 0 sortedWord_nil rfl)
@@ -100,7 +100,7 @@ theorem threeMovingSequence_below (t : ℂ) (ht : t≠0) (R : ℕ)
 theorem chargeTransport_threeMovingState (c c' t : ℂ) (r : ℕ) :
     chargeTransport c c' 0 (threeMovingState c t r)=threeMovingState c' t r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [threeMovingState]
     | succ r =>
@@ -177,7 +177,7 @@ theorem threeMovingState_coordinate_differentiable (t : ℂ) (ht : t≠0) (r : �
     (ell : Verma 0 0 →ₗ[ℂ] ℂ) :
     DifferentiableAt ℂ (fun z => ell (threeMovingState 0 z r)) t := by
   induction r using Nat.strong_induction_on generalizing ell with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simpa only [threeMovingState] using! differentiableAt_const (ell (highestVector 0 0))
     | succ r =>

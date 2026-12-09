@@ -31,7 +31,7 @@ variable [SetLike.GradedMonoid ℬ]
 theorem powerSumOfCoeff_mem_graded (d : ℕ) (e : ℕ → R) (he : ∀ n : ℕ, e n ∈ ℬ n) (s : ℕ) :
     powerSumOfCoeff d e s ∈ ℬ s := by
   induction s using Nat.strong_induction_on with
-  | h s ih =>
+  | ind s ih =>
       cases s with
       | zero =>
           rw [powerSumOfCoeff]

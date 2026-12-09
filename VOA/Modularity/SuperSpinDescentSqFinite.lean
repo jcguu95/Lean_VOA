@@ -660,7 +660,7 @@ theorem halfGrading_le_span_sup_superSqO₂
     exact T.zero_mem
   obtain ⟨N, rfl⟩ : exists N : Nat, n = (N : Int) := ⟨n.toNat, by omega⟩
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
       have hlower : forall d : Int, d < (N : Int) ->
           W.toSuperNearVOA.halfGrading d <= T := by
         intro d hd
@@ -1066,7 +1066,7 @@ theorem superSqWeightSpace_le_span_sup_superSpinSqCusp
     Submodule.span Complex S ⊔
       superSpinSqCuspRelSpan W hhalf b.spinEigenspace
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       refine le_trans
         (superSqWeightSpace_le_span_sup_superSqO2_inf hhalf b S hShom htop n) ?_
       refine sup_le le_sup_left ?_

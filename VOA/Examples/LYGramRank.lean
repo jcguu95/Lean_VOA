@@ -75,7 +75,7 @@ theorem bsaState_cont0 (N : ℕ) (cf hf : ℂ → ℂ) (a : ℂ) :
       ContinuousAt (fun t => lc (cf t) (hf t) r (vermaBSAState (cf t) (hf t) t N r) i) a := by
   intro r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro i
     rcases Nat.eq_zero_or_pos r with h0 | hpos
     · subst h0

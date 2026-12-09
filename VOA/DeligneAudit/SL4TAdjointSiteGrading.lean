@@ -63,7 +63,7 @@ theorem mixedE_mem_grading (i : Fin 5) (j : ℕ) : mixedE i j ∈ mixedPolyGradi
 
 theorem mixedH_mem_grading (i : Fin 5) (j : ℕ) : mixedH i j ∈ mixedPolyGrading j := by
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
       cases j with
       | zero =>
           simp only [mixedH, complete_zero, map_one, Nat.cast_zero]

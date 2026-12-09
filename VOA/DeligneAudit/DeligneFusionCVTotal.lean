@@ -172,7 +172,7 @@ private theorem cvUniv_bound_all_of_one (hR : SharpRectangularBases)
     ∀ (j : ℕ) (ε ν ϱ : Weight), SmallEpsilon ε → CVBound ε ν ϱ j := by
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
       intro ε ν ϱ hε
       cases j with
       | zero => exact hR ε ν ϱ hε

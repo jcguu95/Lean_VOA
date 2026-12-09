@@ -15,7 +15,7 @@ theorem coreNewtonEnd_mem (H : ℕ → Module.End ℂ V) (T : Submodule ℂ V)
     (hT : ∀ s, 0 < s → ∀ v ∈ T, H s v ∈ T) (n : ℕ) {v : V} (hv : v ∈ T) :
     SL4T.newtonEnd H n v ∈ T := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero => simpa [SL4T.newtonEnd] using! hv
       | succ n =>

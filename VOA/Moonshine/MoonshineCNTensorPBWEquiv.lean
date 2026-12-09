@@ -87,10 +87,10 @@ theorem hypTensorPBWMap_monomial_mem_range (D : ℕ → Module.End ℂ V)
     from h _ _ e rfl rfl v
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ihd =>
+  | ind d ihd =>
     intro w
     induction w using Nat.strong_induction_on with
-    | h w ihw =>
+    | ind w ihw =>
       intro e hed hew v
       let r := hypTensorPBWMap D κ ell (v ⊗ₜ[ℂ] monomial e 1) -
         κ ^ d • (v ⊗ₜ[ℂ] monomial e 1)

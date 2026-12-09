@@ -408,7 +408,7 @@ classes; no experimental product or finite-testing assumption remains. -/
 theorem fourTerminalInteger_ne_zero (p : ℕ) (hp : 3≤p) (ho : Odd p) :
     fourTerminalInteger p≠0 := by
   induction p using Nat.strong_induction_on with
-  | h p ih =>
+  | ind p ih =>
     by_cases h3 : p=3
     · subst p
       norm_num [fourTerminalInteger,fourTerminalIndex,vacuumFourIntegerContinuant]

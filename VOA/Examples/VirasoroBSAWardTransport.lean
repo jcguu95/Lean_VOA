@@ -87,7 +87,7 @@ theorem transportState_L0 {c h : ℂ} (A : System V c h) (t : ℂ) (N r : ℕ) :
     A.mode 0 (transportState A t N r)=
       (h+(r:ℂ)) • transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       simpa using! A.seed_zero
@@ -155,7 +155,7 @@ theorem transportState_L1 (t : ℂ) (N r : ℕ) {c : ℂ} (A : System V c (verma
     A.mode 1 (transportState A t N (r+1))=
       ((r:ℂ)+vermaBSAOffset1 N t) • transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hz : r=0
     · subst r
       rw [transportState_one,map_smul,A.comm 1 (-1) A.seed]
@@ -284,7 +284,7 @@ theorem transportState_L2 (t : ℂ) (N r : ℕ) (A : System V (vermaBSACharge t)
       ((r:ℂ)+vermaBSAOffset2 N t) •
         transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have hs := transportSource_L2_step A t N r
       (vermaBSAOffset1 N t) (vermaBSAOffset2 N t)
       (transportState_L1 t N r A ht (by omega)) (fun j => ih j j.isLt (by omega))

@@ -25,7 +25,7 @@ theorem echelon_span_le (P : Submodule K V) (b : Fin N → V)
   have hb : ∀ r : ℕ, ∀ j : Fin N, N - j.val = r → b j ∈ Q := by
     intro r
     induction r using Nat.strong_induction_on with
-    | h r ih =>
+    | ind r ih =>
       intro j hj
       rcases rows j with ⟨i, hi⟩ | ⟨c, hc, htri, hrow⟩
       · exact (show Submodule.span K (Set.range fun i => b (normal i)) ≤ Q from

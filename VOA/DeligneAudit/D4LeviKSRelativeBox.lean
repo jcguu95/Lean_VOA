@@ -34,7 +34,7 @@ theorem ksRelative_box_span (q n D : ℕ) (hn : n ≤ q)
     U * φ P ∈ ksRelativeBoxSpan q n D φ O ⊔ K := by
   classical
   induction d using Nat.strong_induction_on generalizing e U P with
-  | h d ih =>
+  | ind d ih =>
       let S := ksRelativeBoxSpan q n D φ O ⊔ K
       let L : MvPolynomial (Fin n) ℂ →ₗ[ℂ] A :=
         (LinearMap.mulLeft ℂ U).comp φ.toLinearMap

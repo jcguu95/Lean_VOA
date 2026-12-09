@@ -38,7 +38,7 @@ theorem wardBSAOperator_apply (c h b a t : ℂ) (N r : ℕ)
     wardBSAOperator c h b t N r f=
       BSAWardTransport.transportState (wardTransportSystem c h b a f h0 h1 h2) t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [wardBSAOperator,BSAWardTransport.transportState_zero,wardTransportSystem]
     | succ r =>
@@ -76,7 +76,7 @@ theorem wardBSAOperator_below (c h b t : ℂ) (N n : ℕ)
     (f : ℂ → wardSequenceSpace c h) (r : ℕ) (hf : WardBelow f r) :
     WardBelow (wardBSAOperator c h b t N n f) r := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simpa [wardBSAOperator] using! hf
     | succ n =>

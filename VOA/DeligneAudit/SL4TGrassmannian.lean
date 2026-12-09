@@ -125,7 +125,7 @@ theorem grassIdeal_finite (d T : ℕ) :
   have hh : ∀ j, T < j → complete j ∈ J := by
     intro j
     induction j using Nat.strong_induction_on with
-    | h j ih =>
+    | ind j ih =>
         intro hj
         by_cases htop : j ≤ T + d
         · exact (show Ideal.span _ ≤ J from le_sup_right)

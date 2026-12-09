@@ -166,7 +166,7 @@ private theorem selfState_L2_one : W.L 2 (selfState 1) = 0 := by
 theorem selfState_low (n : ℕ) (hn : n ≤ 4) :
     selfState n = evV W topState (lowWords n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [selfState, lowWords, evV, evW, topState]
     | succ n =>

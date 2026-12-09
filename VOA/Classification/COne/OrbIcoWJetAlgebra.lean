@@ -42,7 +42,7 @@ theorem coefficients_unique_across_pivot (D F G : ℂ[X]) (P v : ℕ)
     ∀ k : ℕ, k+v≤P → F.coeff k=G.coeff k := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro hk
     have hz : (D*(F-G)).coeff (k+v)=0 := by
       rw [mul_sub,coeff_sub,he (k+v) hk,sub_self]

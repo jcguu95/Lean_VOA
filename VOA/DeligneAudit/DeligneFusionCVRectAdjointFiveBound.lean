@@ -51,7 +51,7 @@ theorem five_tail_family_bound (active center : List ℕ) : TailBound active cen
   have hall : ∀ m active center, leafComplexity active = m → TailBound active center := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro active center hm
       by_cases hsmall : ∀ k ∈ active, k ≤ 1
       · exact CVRectAdjointFiveBase.five_tail_small_bound active center hsmall

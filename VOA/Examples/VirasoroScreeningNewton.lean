@@ -34,7 +34,7 @@ theorem exists_weighted_newton (σ : Type*) [Fintype σ] (k : ℕ) :
       powerSumSubstitution σ P = esymm σ ℚ k := by
   classical
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     by_cases hk : k=0
     · subst k
       exact ⟨1,isWeightedHomogeneous_one _ _,by simp [powerSumSubstitution]⟩

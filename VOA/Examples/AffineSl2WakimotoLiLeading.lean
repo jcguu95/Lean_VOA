@@ -72,7 +72,7 @@ theorem linearIndependent_of_lowerLeading (degree : ι → ℕ) (f lead : ι →
   have hvanish : ∀ n : ℕ, ∀ j ∈ s, degree j = n → g j = 0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         have hprojected := congrArg (component n) hsum
         simp only [map_sum, map_smul, map_zero] at hprojected
         have hleadRel : ∑ j ∈ s, (if degree j = n then g j else 0) • lead j = 0 := by

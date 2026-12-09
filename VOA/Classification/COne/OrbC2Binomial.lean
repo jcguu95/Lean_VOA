@@ -144,7 +144,7 @@ theorem binomial_injective (c : ℂ) : Function.Injective (binomial c) := by
   have hz : binomial c f = 0 := hf
   ext n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     have hn := congrFun hz n
     change (∑ j ∈ Finset.range (n + 1), (n.choose j : ℂ) * c ^ j * f (n - j)) = 0 at hn
     rw [Finset.sum_eq_single 0] at hn

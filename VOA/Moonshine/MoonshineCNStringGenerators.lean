@@ -20,7 +20,7 @@ variable {H : Type u} [AddCommGroup H] [Module ℂ H] (M : StringModule H)
 theorem L_positive_vanish_of_one_two (x : H) (h₁ : M.L 1 x = 0)
     (h₂ : M.L 2 x = 0) (n : ℕ) : M.L (n + 1 : ℤ) x = 0 := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n with _ | n
     · simpa using h₁
     rcases n with _ | n
@@ -46,7 +46,7 @@ theorem negative_L_range_le_two (n : ℕ) :
     LinearMap.range (M.L (-(n + 1 : ℤ))) ≤
       LinearMap.range (M.L (-1)) ⊔ LinearMap.range (M.L (-2)) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n with _ | n
     · simpa using (le_sup_left : LinearMap.range (M.L (-1)) ≤
         LinearMap.range (M.L (-1)) ⊔ LinearMap.range (M.L (-2)))

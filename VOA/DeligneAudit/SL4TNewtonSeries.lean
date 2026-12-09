@@ -20,7 +20,7 @@ def positivePowerSumSeries (p : ℕ → R) : PowerSeries R :=
 theorem newtonCoeff_congr_positive (p q : ℕ → R)
     (h : ∀ s, 0 < s → p s = q s) (n : ℕ) : newtonCoeff p n = newtonCoeff q n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp only [newtonCoeff]
     | succ n =>

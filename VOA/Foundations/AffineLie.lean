@@ -1101,7 +1101,7 @@ theorem vacuumRho_ell0_negWord (k : ℂ) (L : List (𝔤 × ℕ)) :
 
 /-- The standard generators of `ĝ`: all loop modes `x ⊗ tⁿ` together with `C` and `ℓ₀`
 (Gannon §3.2). -/
-def gens : Set (AffineLie 𝔤 κ hκ) :=
+noncomputable def gens : Set (AffineLie 𝔤 κ hκ) :=
   (Set.range fun p : 𝔤 × ℤ => ofLoop κ hκ p.1 p.2) ∪ {C κ hκ, ell0 κ hκ}
 
 /-- The generators span `ĝ` as a `ℂ`-vector space (Gannon §3.2): the loop modes span the loop

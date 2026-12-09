@@ -100,7 +100,7 @@ theorem relationLineFlagFrom_layer [FiniteDimensional ℂ R]
     hm _ F hUF hFU rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
       intro F hUF hFU hm
       by_cases hFe : F = U'
       · subst F

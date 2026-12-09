@@ -105,7 +105,7 @@ theorem indexedWord_mem_occupationSpan (k h : ℂ) (w : List (Fin 3×ℕ)) :
   have H : ∀ n : ℕ,∀ w : List (Fin 3×ℕ),w.length=n → indexedWord k h w∈occupationSpan k h := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro w hn
       let d : Occupation := (w : Multiset (Fin 3×ℕ)).toFinsupp
       have hp : w.Perm d.toMultiset.toList := by

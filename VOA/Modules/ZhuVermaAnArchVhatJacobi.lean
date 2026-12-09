@@ -118,7 +118,7 @@ theorem leibnizDefect_smul_x (W : VertexOperatorAlgebra 𝒱) (hD : BracketDesce
 
 /-- The generators `gen a m` of `V̂` (as a plain `Set`, the same one spanning `⊤` in
 `gen_span_top`). -/
-def genSet (W : VertexOperatorAlgebra 𝒱) : Set (VHatCarrier W) :=
+noncomputable def genSet (W : VertexOperatorAlgebra 𝒱) : Set (VHatCarrier W) :=
   Set.range (fun p : 𝒱 × ℤ => gen W p.1 p.2)
 
 theorem genSet_span_top (W : VertexOperatorAlgebra 𝒱) :

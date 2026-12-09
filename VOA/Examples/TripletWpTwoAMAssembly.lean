@@ -646,7 +646,7 @@ private theorem evalAPoly_flatMap {ι : Type*} (l : List ι) (f : ι → APolyTw
 private theorem eval_schurAPoly (n : ℕ) :
     evalAPoly (schurAPoly n) = vSchur Ltwo alphaTwo n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero => simp [schurAPoly, evalAPoly, evalAWord, vSchur]; rw [vacuumN]
       | succ N =>

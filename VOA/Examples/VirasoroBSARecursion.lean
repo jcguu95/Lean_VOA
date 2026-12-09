@@ -66,7 +66,7 @@ including states whose coefficient happens to vanish. -/
 theorem bsaState_mem_grading (c : ℂ) (N r : ℕ) :
     bsaState c N r ∈ gradingVir c (r:ℤ) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simpa [bsaState_zero] using! (virasoroVOA c).vacuum_mem
     | succ r =>
@@ -144,7 +144,7 @@ This is proved uniformly in N and in the charge, by telescoping source sums. -/
 theorem bsaState_L1 (c : ℂ) (N r : ℕ) (hr : r+1 < N) :
     Lop c 1 (bsaState c N (r+1)) = (r:ℂ) • bsaState c N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hz : r=0
     · subst r; simp [bsaState_one]
     have hs := bsaSource_L1_step c N r (fun j => ih j (by omega) (by omega))
@@ -262,7 +262,7 @@ theorem bsaState_L2 (N r : ℕ) (hr : r+2 < N) :
     Lop (bsaCharge N) 2 (bsaState (bsaCharge N) N (r+2)) =
       ((r:ℂ)+2+bsaL2Offset N) • bsaState (bsaCharge N) N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have hs := bsaSource_L2_step (bsaCharge N) N r (bsaL2Offset N)
       (bsaState_L1 _ N r (by omega)) (fun j => ih j j.isLt (by omega))
     rw [bsaState_eq_source _ N (r+2) (by omega), map_smul, hs]

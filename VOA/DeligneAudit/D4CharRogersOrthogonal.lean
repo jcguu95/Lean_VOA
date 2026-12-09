@@ -26,7 +26,7 @@ theorem rsGram_step (k l : ℕ) :
 /-- Every strictly upper triangular Gram entry is zero. -/
 theorem rsGram_lt (k l : ℕ) (hkl : k < l) : rsGram k l = 0 := by
   induction k using Nat.strong_induction_on generalizing l with
-  | h k ih =>
+  | ind k ih =>
       cases k with
       | zero =>
           simp only [rsGram, rsH_zero, one_mul, rsMoment_rsH,

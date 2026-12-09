@@ -106,7 +106,7 @@ theorem vermaBSAState_momentum_above (ell p t : ℂ) (N r k : ℕ) (hk : r<k) :
     vermaMomentumCoefficient ell p k
       (vermaBSAState (3-24*ell^2) (p^2-2*ell*p) t N r)=0 := by
   induction r using Nat.strong_induction_on generalizing k with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       rw [vermaBSAState_zero]

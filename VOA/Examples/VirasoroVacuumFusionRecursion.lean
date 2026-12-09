@@ -138,7 +138,7 @@ theorem wardBSAOperator_vacuum (c b t a : ℂ) (N n : ℕ)
     vermaVacuumSurvival c ((wardBSAOperator c 0 b t N n f (a+(n:ℂ))).val r)=
       wardBSAVacuum b t a N (fun j => vermaVacuumSurvival c ((f a).val j)) n r := by
   induction n using Nat.strong_induction_on generalizing r with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [wardBSAOperator,wardBSAVacuum]
     | succ n =>

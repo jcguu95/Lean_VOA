@@ -42,7 +42,7 @@ theorem powerSumOfCoeff_newtonCoeff (d : ℕ) (p : ℕ → R) :
     ∀ n, 1 ≤ n → powerSumOfCoeff d (newtonCoeff p) n = p n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro hn
       obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
       rw [powerSumOfCoeff, neg_smul, newtonCoeff_rec, neg_neg]

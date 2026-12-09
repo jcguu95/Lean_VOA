@@ -101,7 +101,7 @@ theorem iterativeLog_unique (f a : ℕ → ℂ)
     (h : ∀ n, flowExpCoeff a (n + 1) = f n) : a = iterativeLog f := by
   funext n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     have ha := h n
     have hb := iterativeLog_equation f n
     rw [flowExpCoeff_succ] at ha hb

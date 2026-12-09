@@ -70,8 +70,10 @@ theorem jetSeries_coeff (m : ℕ) (i : σ) (n : ℕ) :
     (jetSeries (R := R) m i).coeff n = jetVariable (R := R) m i n := by
   classical
   by_cases h : n ≤ m
-  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial]
-  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial]
+  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial,
+      Finsupp.single_apply, Nat.lt_succ_iff]
+  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial,
+      Finsupp.single_apply, Nat.lt_succ_iff]
 
 /-- Substitute the truncated jet series for every generator of a multivariable polynomial. -/
 noncomputable def jetSubst (m : ℕ) :

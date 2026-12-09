@@ -105,7 +105,7 @@ actual BSA state constructed above, simultaneously at every charge and every lev
 theorem bsaStateExpression_eval (c : ℂ) (N r : ℕ) :
     wordExpressionEval c (bsaStateExpression N r) = bsaState c N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [bsaStateExpression, wordExpressionEval_single, virWord, bsaState_zero]
     | succ r =>
@@ -141,7 +141,7 @@ not an independently postulated response vector. -/
 theorem bsaResponseExpression_eval (c : ℂ) (N r : ℕ) :
     wordExpressionEval c (bsaResponseExpression N r) = bsaL2Response c N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     rw [bsaResponseExpression, bsaL2Response]
     simp only [map_smul, map_add, map_sum, wordExpressionEval_mode, bsaStateExpression_eval]
     congr 2

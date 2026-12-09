@@ -14,7 +14,7 @@ theorem sl2_lowering_of_nilpotent (E F H : V →ₗ[ℂ] V)
     (u : V) (m N : ℕ) (hE : E u = 0) (hH : H u = (m : ℂ) • u)
     (hN : F^[N] u = 0) (hmN : m + 1 ≤ N) : F^[m + 1] u = 0 := by
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     by_cases heq : N = m + 1
     · simpa [heq] using! hN
     have hlt : m + 1 < N := by omega

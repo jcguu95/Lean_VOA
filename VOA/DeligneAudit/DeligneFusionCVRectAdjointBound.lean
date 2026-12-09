@@ -69,7 +69,7 @@ theorem adjoint_family_bound (left right center : List ℕ) : AdjointBound left 
   have hall : ∀ m left right center, leafComplexity left = m → AdjointBound left right center := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro left right center hm
       by_cases hsmall : ∀ k ∈ left, k ≤ 1
       · exact adjoint_small_bound left right center hsmall

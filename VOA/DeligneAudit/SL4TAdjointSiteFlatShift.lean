@@ -43,7 +43,7 @@ theorem newtonEnd_le_comap (H : ℕ → Module.End ℂ W) (N : Submodule ℂ W)
     (hN : ∀ s, 1 ≤ s → N ≤ N.comap (H s)) : ∀ n, N ≤ N.comap (newtonEnd H n) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro x hx
     cases n with
     | zero => simpa [newtonEnd] using! hx
@@ -60,7 +60,7 @@ theorem newtonEnd_commute (H : ℕ → Module.End ℂ W) (T : Module.End ℂ W)
     (hT : ∀ s, 1 ≤ s → Commute T (H s)) : ∀ n, Commute T (newtonEnd H n) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [newtonEnd]
     | succ n =>
@@ -76,7 +76,7 @@ theorem newtonEnd_intertwine (H : ℕ → Module.End ℂ W) (H' : ℕ → Module
     ∀ n x, qm (newtonEnd H n x) = newtonEnd H' n (qm x) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro x
     cases n with
     | zero => simp [newtonEnd]
@@ -95,7 +95,7 @@ theorem newtonEnd_realizes (H : ℕ → Module.End ℂ W) (qm : W →ₗ[ℂ] M)
     ∀ n ψ y, qm y = π ψ → qm (newtonEnd H n y) = π (newtonCoeff p n * ψ) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ψ y hy
     cases n with
     | zero => simpa only [newtonEnd, newtonCoeff, Module.End.one_apply, one_mul] using! hy

@@ -153,7 +153,7 @@ theorem radicalWord_mem_of_threeColour (m : ℕ)
       keyAlphaGrade m (wordKey q) = κ → keyLeviLevel m (wordKey q) = p →
       radicalWord ρ w q ∈ N := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro q hn hg hl
         by_cases he : 0 < q.countP (fun t => t.1 = 0)
         · rw [radicalWord_zero_of_E ρ w m h q he]

@@ -51,7 +51,7 @@ theorem kSpurious_negative_mem_split (hF : M.LightConeSplit) (N : ℤ)
       ∀ j : ℕ, M.K (-(j + 1 : ℤ)) y ∈ U := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro Q hd y hy j
       by_cases hQ : Q < N₀
       · exact below Q hQ y hy j

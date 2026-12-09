@@ -57,7 +57,7 @@ theorem qDifference_unique (q : R) (hq : QDifferenceUnits q)
     (hzero : constantCoeff G = constantCoeff H) : G = H := by
   ext n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn : n = 0
       · subst n
         simpa only [coeff_zero_eq_constantCoeff_apply] using! hzero

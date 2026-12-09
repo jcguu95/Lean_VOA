@@ -125,7 +125,7 @@ theorem colourPolynomialAverage_monomial_mem_tail (N : ℕ) (hN : 0 < N)
     colourPolynomialAverage colour (monomial d 1) ∈ colourPowerSumTailIdeal colour N := by
   classical
   induction hn : d.support.card using Nat.strong_induction_on generalizing d i with
-  | h n ih =>
+  | ind n ih =>
     let a := d.erase i
     let S := Finset.univ.filter (fun j => colour j = colour i)
     let U := S.filter (fun j => a j = 0)

@@ -207,7 +207,7 @@ theorem minimalThreeNormCoefficient_eq_norm (p : ℕ) (hp : 2≤p) (hcop : Nat.C
       (VirGram4.canB (vermaBSACharge ((3:ℂ)/(p:ℂ)))).form
         (minimalThreeVacuumCoefficient p hp hcop r) (minimalThreeVacuumCoefficient p hp hcop r) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [minimalThreeNormCoefficient,VirGram4.canB_vac]
     | succ r =>

@@ -30,7 +30,7 @@ theorem finite_ward_sequence_unique (P : Submodule ℂ (orbifold ico).carrier)
     (hzero : f 0 = g 0) : ∀ n ≤ R, f n = g n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     by_cases hz : n=0
     · simpa [hz] using! hzero

@@ -389,7 +389,7 @@ theorem evalZhuSparseQ_reifyVirWordSparseQ (parts : List ℕ)
 theorem evalZhuSparseQ_schurSparseQ (n : ℕ) :
     evalZhuSparseQ (schurSparseQ n) = vSchur Ltwo sparseAlphaTwo n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero =>
           rw [schurSparseQ, evalZhuSparseQ_vacuumSparseQ, vSchur_zero, vacuumN]

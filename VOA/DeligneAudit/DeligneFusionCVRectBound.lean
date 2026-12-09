@@ -46,7 +46,7 @@ private theorem bound_of_zero_steps
   have hall : ∀ m two one, complexity two one = m → Bound two one := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro two one hm
       by_cases ht : two = []
       · subst two

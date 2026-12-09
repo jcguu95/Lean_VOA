@@ -72,7 +72,7 @@ theorem primitiveCharge_of_sameSignSMove
       I (-(n : ℤ)) (-l) z = I n l (σ (ModularGroup.S ^ 2) z) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro l hn hcop z
       have hn' : (0 : ℤ) < n := by exact_mod_cast hn
       have hr0 := Int.emod_nonneg l hn'.ne'

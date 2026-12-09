@@ -42,7 +42,7 @@ theorem a2_radical_word_two_boxes (p q : ℕ)
     exact hσ xs.sum xs ys rfl
   intro σ
   induction σ using Nat.strong_induction_on with
-  | h σ ih =>
+  | ind σ ih =>
       intro xs ys hsum
       let C := a2TwoBoxKeySpan ρ w p q xs.length ys.length
         (xs.sum + ys.sum) ⊔

@@ -152,7 +152,7 @@ theorem state_L2 (t : ℂ) (N r : ℕ)
       op A t N (r+2) (A.mode 2 A.seed)+secondError A t N (r+2) (A.mode 1 A.seed)+
       ((r:ℂ)+vermaBSAOffset2 N t) • transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have hs := source_L2_step A t N r (vermaBSAOffset1 N t) (vermaBSAOffset2 N t)
       (state_L1 t N r A ht (by omega)) (fun j => ih j j.isLt (by omega))
     rw [transportState_eq_source A t N (r+2) (by omega),map_smul,hs,
@@ -230,7 +230,7 @@ theorem wardDefectSystem_secondError (c h b a t : ℂ) (N r : ℕ)
     BSAWardDefect.secondError (wardDefectSystem c h b a f h0) t N r=
       wardSecondError c h b t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [BSAWardDefect.secondError,wardSecondError]
     | succ r =>
@@ -269,7 +269,7 @@ theorem wardSecondError_below (c h b t : ℂ) (N n : ℕ)
     (f : ℂ → wardSequenceSpace c h) (r : ℕ) (hf : WardBelow f r) :
     WardBelow (wardSecondError c h b t N n f) r := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => intro a j hj; simp [wardSecondError]
     | succ n =>

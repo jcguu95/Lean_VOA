@@ -23,7 +23,7 @@ theorem esymm_mem_powerSumAlgebra (σ : Type*) [Fintype σ] (k : ℕ) :
     esymm σ ℂ k ∈ powerSumAlgebra σ := by
   let S := powerSumAlgebra σ
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
       by_cases hk : k = 0
       · subst k
         simp [esymm_zero]

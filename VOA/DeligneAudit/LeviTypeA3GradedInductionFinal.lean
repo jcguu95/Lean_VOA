@@ -29,7 +29,7 @@ theorem a3_sorted_word_effective (a b c : ℕ)
     exact hall xs.sum xs ys zs rfl
   intro σ
   induction σ using Nat.strong_induction_on with
-  | h σ ih =>
+  | ind σ ih =>
     intro xs ys zs hsum
     have hbox := a3_first_box_sorted ρ w a b c h xs ys zs
     have hle : a3FirstBoxSortedSpan ρ w a xs ys zs ≤

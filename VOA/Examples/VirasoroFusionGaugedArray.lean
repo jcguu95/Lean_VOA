@@ -219,7 +219,7 @@ vector: the corner is one and all positive stages before N vanish. -/
 theorem fusionKernelArray_initial_column (A N : ℕ) (t : ℂ) (him : t.im≠0) (hN : 2≤N)
     (n : ℕ) (hn : n<N) : fusionKernelArray A N t him hN n 0=if n=0 then 1 else 0 := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp
     | succ n =>

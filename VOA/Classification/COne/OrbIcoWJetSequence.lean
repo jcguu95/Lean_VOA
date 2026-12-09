@@ -81,7 +81,7 @@ theorem widthSequence_jetApprox (self : Bool) (F : ℕ → ℂ → ℂ)
     (n : ℕ) (hn : n≤channelBound self) :
     JetApproxAlongPL l (precisionAfter self n+1) (F n) (valueJets self n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn0 : n=0
     · subst n
       have hp : zp (valueJets self 0)=(1 : ℂ[X]) := by

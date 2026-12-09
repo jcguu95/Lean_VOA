@@ -61,7 +61,7 @@ theorem vermaBSAState_L0 (c h t : ℂ) (N r : ℕ) :
     vermaMode c h 0 (vermaBSAState c h t N r)=
       (h+(r:ℂ)) • vermaBSAState c h t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       simpa [vermaMode] using! verma_zero_acts c h
@@ -143,7 +143,7 @@ theorem vermaBSAState_L1 (c t : ℂ) (N r : ℕ) (ht : t≠0) (hr : r+1<N) :
     vermaMode c (vermaBSAWeight N t) 1 (vermaBSAState c (vermaBSAWeight N t) t N (r+1))=
       ((r:ℂ)+vermaBSAOffset1 N t) • vermaBSAState c (vermaBSAWeight N t) t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hz : r=0
     · subst r
       rw [vermaBSAState_one,map_smul,vermaMode_comm_apply]
@@ -272,7 +272,7 @@ theorem vermaBSAState_L2 (t : ℂ) (N r : ℕ) (ht : t≠0) (hr : r+2<N) :
       ((r:ℂ)+vermaBSAOffset2 N t) •
         vermaBSAState (vermaBSACharge t) (vermaBSAWeight N t) t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have hs := vermaBSASource_L2_step (vermaBSACharge t) (vermaBSAWeight N t) t N r
       (vermaBSAOffset1 N t) (vermaBSAOffset2 N t)
       (vermaBSAState_L1 _ t N r ht (by omega)) (fun j => ih j j.isLt (by omega))
@@ -335,7 +335,7 @@ All summands have the same creation energy, even at the zero terminal scalar. -/
 theorem vermaBSAState_mem_level (c h t : ℂ) (N r : ℕ) :
     vermaBSAState c h t N r∈sortedSpan c h r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       rw [vermaBSAState_zero]

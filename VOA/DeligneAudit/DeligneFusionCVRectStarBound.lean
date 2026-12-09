@@ -38,7 +38,7 @@ private theorem bound_of_zero_step
   have hall : ∀ m left right center, leafComplexity left = m → Bound left right center := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro left right center hm
       by_cases hl : left = []
       · subst left

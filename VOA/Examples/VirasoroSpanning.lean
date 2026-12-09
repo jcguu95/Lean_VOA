@@ -108,7 +108,7 @@ theorem Lop_negWord (m : ℤ) (ws : List ℕ) :
 /-! ## §4  The Virasoro generators span `𝔙𝔦𝔯`; `negSpan` is a `U(𝔙𝔦𝔯)`-submodule. -/
 
 /-- The standard generators of `𝔙𝔦𝔯`: all modes `Lₙ` together with the central `C`. -/
-def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}
+noncomputable def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}
 
 /-- The generators span `𝔙𝔦𝔯` as a `ℂ`-vector space (the modes `Lₙ` span the Witt part, `C` the
 central line). -/

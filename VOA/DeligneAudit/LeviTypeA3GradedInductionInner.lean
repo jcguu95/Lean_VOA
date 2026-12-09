@@ -48,7 +48,7 @@ theorem a3_boxed_first_word_effective (a b c : ℕ)
     exact hall ys.sum ys zs rfl
   intro σ
   induction σ using Nat.strong_induction_on with
-  | h σ ih =>
+  | ind σ ih =>
     intro ys zs hsum
     let k : A3RadicalKey :=
       ⟨d₁, ys.length, zs.length, r + ys.sum + zs.sum⟩

@@ -21,7 +21,7 @@ theorem threeMovingState_at_minimal (p : ℕ) (hp : 2≤p) (hcop : Nat.Coprime p
     (c : ℂ) (r : ℕ) (hr : r<(p-1)*2) :
     threeMovingState c ((3:ℂ)/(p:ℂ)) r=(minimalThreeChargeKernel p hp hcop c).val r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hz : r=0
     · subst r
       simp [threeMovingState,minimalThreeChargeKernel_zero]

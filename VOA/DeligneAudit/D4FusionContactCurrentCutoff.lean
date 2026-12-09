@@ -27,7 +27,7 @@ theorem currentNormal_cutoff_of_center (h : HighestRel R w m) (D : ℕ)
       currentNormal R a n c w ∈ currentPiece R w (D-1) := by
     intro ac
     induction ac using Nat.strong_induction_on with
-    | h ac ihA =>
+    | ind ac ihA =>
       intro a n c ha hp hs
       rcases List.eq_nil_or_concat' a with rfl | ⟨b,x,rfl⟩
       · change (currentCenter R 0 ^ n) (ECalc.Fw (currentCenter R) c w) ∈ _
@@ -45,7 +45,7 @@ theorem currentNormal_cutoff_of_center (h : HighestRel R w m) (D : ℕ)
             currentNormal R (b++[x]) n c w ∈ currentPiece R w (D-1) := by
           intro z
           induction z using Nat.strong_induction_on with
-          | h z ihZ =>
+          | ind z ihZ =>
             intro x n c hc hp hs
             have hN : currentNormal R b (n+1) c w ∈ currentPiece R w (D-1) :=
               ihA b.length hb b (n+1) c rfl hp (by omega)

@@ -71,7 +71,7 @@ theorem jointSubexponential_of_radialRecurrence {c : ℕ → ℕ → ℂ}
   have hall : ∀ l m n : ℕ, m + n = l → ‖c m n‖ ≤ K * R ^ (m + n) := by
     intro l
     induction l using Nat.strong_induction_on with
-    | h l ih =>
+    | ind l ih =>
       intro m n he
       by_cases hmn : m + n < N
       · exact hlow m n hmn

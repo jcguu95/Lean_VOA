@@ -43,7 +43,7 @@ theorem wardBSADiagonal_normalized (h b t a : ℂ) (N r n : ℕ) :
     wardBSADiagonal h b t N r n (a+(n:ℂ))=
       (-1:ℂ)^n*fusionCoeff b t (h+(r:ℂ)-a) N n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [wardBSADiagonal,fusionCoeff]
     | succ n =>

@@ -135,7 +135,7 @@ theorem bsaState_L2_response (c : ℂ) (N r : ℕ) (hr : r+2<N) :
       ((r:ℂ)+2+bsaL2Offset N) • bsaState c N r +
         (c-bsaCharge N) • bsaL2Response c N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have hs := bsaSource_L2_step_with_error c N r (bsaL2Offset N)
       (c-bsaCharge N) (bsaL2Response c N)
       (bsaState_L1 c N r (by omega)) (fun j => ih j j.isLt (by omega))
@@ -191,7 +191,7 @@ All terms in its recursion have that same level. -/
 theorem bsaL2Response_mem_grading (c : ℂ) (N r : ℕ) :
     bsaL2Response c N r ∈ gradingVir c (r:ℤ) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     rw [bsaL2Response_eq_source, bsaL2SourceResponse]
     apply Submodule.smul_mem
     apply Submodule.add_mem
@@ -206,7 +206,7 @@ level. Translation costs no polynomial degree, as in the original recursion. -/
 theorem fockMap_bsaL2Response_mem {c lam : ℂ} (hlam : 1-12*lam^2=c) (N r : ℕ) :
     fockMap hlam (bsaL2Response c N r) ∈ FDeg r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     rw [bsaL2Response_eq_source, bsaL2SourceResponse, map_smul, map_add, map_smul,
       map_sum]
     apply Submodule.smul_mem

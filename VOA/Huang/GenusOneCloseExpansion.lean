@@ -72,7 +72,7 @@ theorem eq_zero_of_qEvalC {χ : FormalQSeries} {b : ℂ} (hχ : χ ∈ QSeriesAt
   have hk : ∀ k : ℕ, χ (b + (k : ℂ)) = 0 := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       have hsubk : Subexponential (fun n : ℕ => ‖χ (b + (k : ℂ) + (n : ℂ))‖) := by
         have := hsub.shift k
         refine (funext fun n => ?_ : (fun n : ℕ => ‖χ (b + ((n + k : ℕ) : ℂ))‖) =

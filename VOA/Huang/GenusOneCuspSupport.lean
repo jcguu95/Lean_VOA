@@ -102,7 +102,7 @@ theorem formal_block_eq_zero_of_no_weights (P : ι → LWModule W)
     (hno : ∀ (n : ℕ) i, (P i).h ≠ (b + (n : ℂ)) + W.centralCharge / 24) : S = 0 := by
   have hz (n : ℕ) : ∀ w, S w (b + (n : ℂ)) = 0 := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro w
       by_contra hn
       have hs : ∀ v, S v ∈ QSeriesAt (b + (n : ℂ)) :=

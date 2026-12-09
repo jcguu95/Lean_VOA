@@ -80,10 +80,10 @@ theorem hypPBWMap_monomial_mem_range (κ ell : ℂ) (hκ : κ ≠ 0)
       monomial e 1 ∈ LinearMap.range (hypPBWMap κ ell) from h _ _ e rfl rfl
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ihd =>
+  | ind d ihd =>
     intro w
     induction w using Nat.strong_induction_on with
-    | h w ihw =>
+    | ind w ihw =>
       intro e hed hew
       let r := hypPBWMap κ ell (monomial e 1) - κ ^ d • monomial e 1
       have hr : r ∈ hypBFiltered d w := by

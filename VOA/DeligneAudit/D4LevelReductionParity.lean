@@ -221,7 +221,7 @@ theorem radicalWord_mem_next_of_odd (m : ℕ)
       keyAlphaGrade m (wordKey q) = κ → keyLeviLevel m (wordKey q) = p →
       radicalWord ρ w q ∈ levelFiltration ρ w m κ (p + 1) := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro q hn hg hl
         have hnonzero : cntUU q ≠ 0 := by
           intro hz

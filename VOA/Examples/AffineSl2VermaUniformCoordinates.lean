@@ -71,7 +71,7 @@ theorem familyWord_mem_span (w : List (Fin 3×ℕ)) :
   have H : ∀ n : ℕ,∀ w : List (Fin 3×ℕ),w.length=n → familyWord w∈familySpan := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro w hn
       let d : Occupation := (w : Multiset (Fin 3×ℕ)).toFinsupp
       have hp : w.Perm d.toMultiset.toList := by

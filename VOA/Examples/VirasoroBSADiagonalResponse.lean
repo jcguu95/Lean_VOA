@@ -191,7 +191,7 @@ index: its second differences vanish and both initial defects are zero. -/
 theorem bsaDiagonalError_zero_of_lt (N r : ℕ) (hN : 4≤N) (hr : r+2<N) :
     bsaDiagonalError N r=0 := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     obtain rfl | hr0 := Nat.eq_zero_or_pos r
     · exact bsaDiagonalError_zero N hN
     by_cases he : r=1
@@ -208,7 +208,7 @@ candidate with the divided ACTUAL diagonal response below the terminal level. -/
 theorem bsaDiagonalCandidate_eq (N r : ℕ) (hN : 4≤N) (hr : r+2<N) :
     bsaDiagonalCandidate N r=bsaDividedDiagonal N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     have he := bsaDiagonalError_zero_of_lt N r hN hr
     have hd := bsaDividedDiagonal_ward N r hr
     have hs : bsaWardSum N (bsaDiagonalCandidate N) r =

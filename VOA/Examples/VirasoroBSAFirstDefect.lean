@@ -79,7 +79,7 @@ theorem transportState_L0 {c h : ℂ} (A : System V c h) (t : ℂ) (N r : ℕ) :
     A.mode 0 (transportState A t N r)=
       (h+(r:ℂ)) • transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       simpa using! A.seed_zero
@@ -103,7 +103,7 @@ noncomputable def sourceOp {c h : ℂ} (A : System V c h) (t : ℂ) (N r : ℕ) 
 theorem op_seed {c h : ℂ} (A : System V c h) (t : ℂ) (N r : ℕ) :
     op A t N r A.seed=transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [op,transportState]
     | succ r =>
@@ -193,7 +193,7 @@ theorem state_L1 (t : ℂ) (N r : ℕ) {c : ℂ} (A : System V c (vermaBSAWeight
       op A t N (r+1) (A.mode 1 A.seed)+
       ((r:ℂ)+vermaBSAOffset1 N t) • transportState A t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hz : r=0
     · subst r
       rw [state_one,op_one,map_smul,A.comm 1 (-1) A.seed]
@@ -265,7 +265,7 @@ theorem wardDefectSystem_op (c h b a t : ℂ) (N r : ℕ)
     (f : ℂ → wardSequenceSpace c h) (h0 : wardWeight c h f=a • f) :
     BSAWardDefect.op (wardDefectSystem c h b a f h0) t N r=wardBSAOperator c h b t N r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [BSAWardDefect.op,wardBSAOperator]
     | succ r =>

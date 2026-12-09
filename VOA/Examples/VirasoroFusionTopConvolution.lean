@@ -67,7 +67,7 @@ projection, with the input field weight entering only through h-a. -/
 theorem wardBSATop_normalized (h b t a : ℂ) (N n : ℕ) (u : ℕ → ℂ) (r : ℕ) :
     wardBSATop h b t a N u n r=(-1:ℂ)^n*fusionTopCoeff b t (h-a) N u n r := by
   induction n using Nat.strong_induction_on generalizing r with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [wardBSATop,fusionTopCoeff]
     | succ n =>

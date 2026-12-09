@@ -22,7 +22,7 @@ theorem gtMixedFiveRecurrence_unique_row (q : R) (h : PochhammerUnits q)
     ∀ s t v, F r s t v = G r s t v := by
   intro s
   induction s using Nat.strong_induction_on with
-  | h s ih =>
+  | ind s ih =>
       intro t v
       by_cases hs : s = 0
       · subst s

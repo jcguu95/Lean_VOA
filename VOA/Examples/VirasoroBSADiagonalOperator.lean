@@ -67,7 +67,7 @@ theorem wardBSAOperator_diagonal (c h b t : ℂ) (N n : ℕ)
     (wardBSAOperator c h b t N n f a).val r=
       wardBSADiagonal h b t N r n a • (f (a-(n:ℂ))).val r := by
   induction n using Nat.strong_induction_on generalizing a with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [wardBSAOperator,wardBSADiagonal]
     | succ n =>

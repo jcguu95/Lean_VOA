@@ -66,7 +66,7 @@ theorem gnLevelOne_generator_word_mem_bounded (W : VertexOperatorAlgebra 𝒱) {
   have hP : ∀ n, P n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       dsimp only [P]
       intro l hlen hOK hover hgrade hallOne
       cases l with

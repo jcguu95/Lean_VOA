@@ -253,7 +253,7 @@ theorem primaryWard_all_of_five
   have hpos : ∀ d : ℕ, PrimaryWardAt h sourceL targetL I (d : ℤ) := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         rcases d with _ | _ | d
         · simpa using hzero
         · simpa using hone
@@ -265,7 +265,7 @@ theorem primaryWard_all_of_five
   have hneg : ∀ d : ℕ, PrimaryWardAt h sourceL targetL I (-(d : ℤ)) := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         rcases d with _ | _ | d
         · simpa using hzero
         · simpa using hnegOne

@@ -28,7 +28,7 @@ theorem weighted_rows_span_le (P : Submodule K V) (b : ι → V)
   have hb : ∀ n : ℕ, ∀ i, weight i = n → b i ∈ Q := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro i hi
       rcases rows i with hnorm | ⟨a, tail, ha, hweight, hrow⟩
       · obtain ⟨a, ha⟩ := hnorm

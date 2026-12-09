@@ -45,7 +45,7 @@ theorem mixedBase_complete_tail (q : MixedParams) (hq : MixedValid q) (i : Fin 3
   have hsum : (mixedBaseSize q i - mixedBaseLength q i).toNat +
       (mixedBaseLength q i).toNat = (mixedBaseSize q i).toNat := by omega
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
       by_cases hu : j ≤ (mixedBaseSize q i).toNat
       · exact mixedBase_complete_window q hq i j hj hu
       · obtain ⟨n, rfl⟩ : ∃ n, j = n + 1 := ⟨j - 1, by omega⟩

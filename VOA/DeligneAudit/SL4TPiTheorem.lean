@@ -223,7 +223,7 @@ theorem newtonCoeff_unique (p e : ℕ → R) (h0 : e 0 = 1)
     ∀ n, newtonCoeff p n = e n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero => simpa only [newtonCoeff] using! h0.symm
       | succ n =>
@@ -242,7 +242,7 @@ theorem newtonEnd_pi (H : ℕ → Module.End ℂ V) (π : R →ₗ[ℂ] V) (p : 
     ∀ n a, newtonEnd H n (π a) = π (newtonCoeff p n * a) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro a
       cases n with
       | zero => simp only [newtonEnd, newtonCoeff, Module.End.one_apply, one_mul]
@@ -260,7 +260,7 @@ theorem newtonCoeff_map {T : Type*} [CommRing T] [Algebra ℂ T]
     ∀ n, newtonCoeff (fun s => f (p s)) n = f (newtonCoeff p n) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero => simp only [newtonCoeff, map_one]
       | succ n =>

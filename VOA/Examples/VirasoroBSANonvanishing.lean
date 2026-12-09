@@ -51,7 +51,7 @@ The translation summand is treated separately because its degree cost is zero. -
 theorem fockMap_bsaState_mem {c lam : ℂ} (hlam : 1-12*lam^2=c) (N r : ℕ) :
     fockMap hlam (bsaState c N r) ∈ FDeg r := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r=0
     · subst r
       simpa [bsaState_zero, vacVec, fockMap_mk] using! one_mem_FDeg 0

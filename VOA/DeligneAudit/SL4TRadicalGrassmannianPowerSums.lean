@@ -16,7 +16,7 @@ theorem powerSumOfCoeff_map {R S : Type*} [CommRing R] [CommRing S]
     [Algebra ℂ R] [Algebra ℂ S] (f : R →ₐ[ℂ] S) (d : ℕ) (e : ℕ → R) (s : ℕ) :
     f (powerSumOfCoeff d e s) = powerSumOfCoeff d (fun k => f (e k)) s := by
   induction s using Nat.strong_induction_on with
-  | h s ih =>
+  | ind s ih =>
     cases s with
     | zero => simp [powerSumOfCoeff]
     | succ s =>

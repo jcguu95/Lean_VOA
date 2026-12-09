@@ -164,7 +164,7 @@ theorem ward_partial_kernel_unique (c h : ℂ)
     ∀ r<R, f.val r=g.val r := by
   intro r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro hr
     by_cases hz : r=0
     · simpa [hz] using! h0

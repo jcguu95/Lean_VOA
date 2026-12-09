@@ -389,7 +389,7 @@ theorem bsaReflectionDifference_right_zero (N r : ℕ) (hr : r<N)
     (x : VirUniv (bsaCharge N)) :
     (VirGram4.canB (bsaCharge N)).form x (bsaReflectionDifference (bsaCharge N) N r)=0 := by
   induction r using Nat.strong_induction_on generalizing x with
-  | h r ih =>
+  | ind r ih =>
     obtain rfl | hr0 := Nat.eq_zero_or_pos r
     · simp
     apply canB_right_zero_of_one_two_mod_radical _ hr0 _ (bsaReflectionDifference_mem _ N r)

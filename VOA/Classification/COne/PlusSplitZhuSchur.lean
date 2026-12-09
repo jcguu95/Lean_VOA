@@ -19,7 +19,7 @@ def schur : ℕ → MvPolynomial ℕ ℚ
 theorem schur_aeval (L : IntegralLattice) (a : L.carrier) (n : ℕ) :
     MvPolynomial.aeval (vVar L a) (schur n) = vSchur L a n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [schur, vSchur_zero]
     | succ n =>

@@ -46,7 +46,7 @@ theorem evRc_schurR (m : ℕ) (β : (latP m).carrier) (n : ℕ) :
     evRc (a0 m) (chargeCoord (latP m) β (a0 m)) (schurR n) =
       vSchur (latP m) β n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [schurR, evRc_cons, evRc_nil, evalWordC_nil, vSchur_zero]
     | succ n =>

@@ -30,7 +30,7 @@ theorem scalarSource_entry (H K : ℂ) (n r q : ℕ) (A : List (List ℂ)) (hq :
 theorem polyWidthStage_monomial_below (H K t : ℂ) (r n k : ℕ) (hk : k<n) :
     (polyWidthStage H K t r (monomial n 1)).coeff k=0 := by
   induction r using Nat.strong_induction_on generalizing k with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [polyWidthStage,coeff_monomial,show n≠k by omega]
     | succ r =>
@@ -47,7 +47,7 @@ theorem polyWidthStage_monomial_above (H K t : ℂ) (r n k : ℕ)
     (hk : 2*n+r<2*k) :
     (polyWidthStage H K t r (monomial n 1)).coeff k=0 := by
   induction r using Nat.strong_induction_on generalizing k with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [polyWidthStage,coeff_monomial,show n≠k by omega]
     | succ r =>
@@ -64,7 +64,7 @@ theorem polyWidthStage_monomial_rows (H K t : ℂ) (r n q : ℕ) (hq : q<7) :
     (polyWidthStage H K t r (monomial n 1)).coeff (n+q)=
       (((((OrbIcoW.scalarRows H K t n r)[r]?).getD [])[q]?).getD 0) := by
   induction r using Nat.strong_induction_on generalizing q with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero =>
       rw [OrbIcoW.scalarRows_zero H K t n q hq]

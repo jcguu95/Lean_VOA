@@ -136,7 +136,7 @@ theorem coeff_invOfUnit_congr (u : Rˣ) (d : ℕ) (f g : PowerSeries R)
     PowerSeries.coeff d (PowerSeries.invOfUnit f u) =
       PowerSeries.coeff d (PowerSeries.invOfUnit g u) := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       rw [PowerSeries.coeff_invOfUnit, PowerSeries.coeff_invOfUnit]
       split_ifs with hd
       · rfl

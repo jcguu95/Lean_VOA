@@ -19,7 +19,7 @@ private theorem highModeShift_of_pairs {n : ℕ}
     HighModeShift f R m := by
   intro c i s j hs x hx
   induction i using Nat.strong_induction_on generalizing c j x with
-  | h i ih =>
+  | ind i ih =>
     cases i with
     | zero => exact shift_zero f R m c s j hs hx
     | succ k =>

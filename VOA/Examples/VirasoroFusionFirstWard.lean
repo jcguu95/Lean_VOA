@@ -74,7 +74,7 @@ theorem ward_zero_of_source_zero (c h : ℂ)
     (hf : ∀ r<R, (T f).val r=0) : ∀ r<R, f.val r=0 := by
   intro r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro hr
     have hh := hdiag r f (fun j hj => ih j hj (by omega))
     rw [hf r hr] at hh

@@ -39,7 +39,7 @@ theorem five_family_bound_of_base
       LeftBound left right center := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro left right center hm
       by_cases hl : left = []
       · subst left

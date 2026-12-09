@@ -59,7 +59,7 @@ theorem polyWidthStep_smul (H K a : ℂ) (r j : ℕ) (P : ℂ[X]) :
 theorem polyWidthStage_add (H K t : ℂ) (r : ℕ) (P Q : ℂ[X]) :
     polyWidthStage H K t r (P+Q)=polyWidthStage H K t r P+polyWidthStage H K t r Q := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp only [polyWidthStage]
     | succ r =>
@@ -70,7 +70,7 @@ theorem polyWidthStage_add (H K t : ℂ) (r : ℕ) (P Q : ℂ[X]) :
 theorem polyWidthStage_smul (H K t a : ℂ) (r : ℕ) (P : ℂ[X]) :
     polyWidthStage H K t r (a • P)=a • polyWidthStage H K t r P := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp only [polyWidthStage]
     | succ r =>

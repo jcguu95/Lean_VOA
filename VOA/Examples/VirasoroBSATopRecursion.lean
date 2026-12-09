@@ -85,7 +85,7 @@ theorem wardBSAOperator_top (c h b t a : ℂ) (N n : ℕ)
     vermaTopCoordinate c h r ((wardBSAOperator c h b t N n f (a+(n:ℂ))).val r)=
       wardBSATop h b t a N (fun j => vermaTopCoordinate c h j ((f a).val j)) n r := by
   induction n using Nat.strong_induction_on generalizing r with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [wardBSAOperator,wardBSATop]
     | succ n =>

@@ -37,7 +37,7 @@ theorem verma_singular_of_nonreal_kac_roots (t : ℂ) (ht : t.im ≠ 0) (N : ℕ
           vermaMode (vermaBSACharge t) (fusionKacWeight r s t) 2 v = 0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn r s hr hs hrs
       have hlower : ∀ k < r*s,
           (vermaGramMatrix (vermaBSACharge t) (fusionKacWeight r s t) k).det ≠ 0 := by

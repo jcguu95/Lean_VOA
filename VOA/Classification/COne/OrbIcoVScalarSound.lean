@@ -42,7 +42,7 @@ theorem polyWidthStage_even_sound (H K t : ℂ) (r N : ℕ) (P : ℂ[X]) (u : �
     ∀ n≤N, (polyWidthStage H K t r P).coeff n =
       (2:ℂ)^n*wardBSAUniform K H t H 13 u r (2*n) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro n hn
     cases r with
     | zero => simpa only [polyWidthStage,wardBSAUniform] using! hu n hn

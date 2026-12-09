@@ -53,7 +53,7 @@ def submoduleStabilizerAlgebra {W : Type} [AddCommGroup W] [Module ℂ W] (N : S
 theorem newtonCoeff_mem_adjoin {R : Type*} [CommRing R] [Algebra ℂ R] (p : ℕ → R) (n : ℕ) :
     newtonCoeff p n ∈ Algebra.adjoin ℂ (Set.range fun s => p (s + 1)) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => rw [newtonCoeff]; exact Subalgebra.one_mem _
     | succ n =>

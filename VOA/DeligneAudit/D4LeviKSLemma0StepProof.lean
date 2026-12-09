@@ -196,7 +196,7 @@ theorem lemmaZero_word
   have H (n : ℕ) : ∀ q : List (Fin 6 × ℕ),
       wordKey q = k → lemmaZeroMeasure k q = n → radicalWord ρ w q ∈ N := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro q hq hn
         by_cases hzero : cntUU q = 0
         · have hu : q.countP (fun p => p.1 = 2) = 0 := by

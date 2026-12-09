@@ -58,7 +58,7 @@ theorem finiteAlphabet_complete_relation (n k : ℕ) (hk : 0 < k) :
 theorem elementarySpecialization_complete (n j : ℕ) :
     elementarySpecialization n (complete j) = hsymm (Fin n) ℂ j := by
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     cases j with
     | zero => simp
     | succ k =>

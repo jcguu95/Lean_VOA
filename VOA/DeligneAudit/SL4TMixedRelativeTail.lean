@@ -28,7 +28,7 @@ theorem mixedConv_relative_tail (φ : MixedPoly →+* R) (f g u : ℕ → MixedP
     (n : ℕ) (hn : m - d < n) : φ (g n) = 0 := by
   revert hn
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro hn
       by_cases hnm : n ≤ m
       · exact hw n hn hnm

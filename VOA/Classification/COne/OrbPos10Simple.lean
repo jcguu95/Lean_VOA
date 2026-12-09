@@ -50,7 +50,7 @@ theorem exists_simple_quotient
   classical
   generalize hd : Module.finrank ℂ (X ⟶ X) = d
   induction d using Nat.strong_induction_on generalizing X with
-  | h d ih =>
+  | ind d ih =>
     by_cases hsimple : ∀ (Y : C) (aY : A ⊗ Y ⟶ Y), IsLeftAct aY →
         ∀ f : Y ⟶ X, IsLinear aY aX f → Mono f → f = 0 ∨ IsIso f
     · exact ⟨⟨X, aX, hX, hne, hsimple⟩, 𝟙 X, isLinear_id aX, inferInstance⟩

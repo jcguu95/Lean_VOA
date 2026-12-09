@@ -124,7 +124,7 @@ theorem bsaNormCoefficient_eq_norm (N r : ℕ) (hr : r<N) :
       (VirGram4.canB (bsaCharge N)).form
         (bsaState (bsaCharge N) N r) (bsaState (bsaCharge N) N r) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     cases r with
     | zero => simp [bsaNormCoefficient, bsaState_zero, VirGram4.canB_vac]
     | succ r =>

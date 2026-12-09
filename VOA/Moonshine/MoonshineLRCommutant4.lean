@@ -742,7 +742,7 @@ theorem commutF_octad_tree (P : (Fin 24 → ZMod 2) → Prop) (h0 : P (B 0))
       P (bvec 24 (commutF_octadMask j)) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro j hj
       have hc := commutF_octadCheck_all j
       simp only [commutF_octadCheck, dif_pos j.isLt] at hc
@@ -1267,7 +1267,7 @@ theorem commutF_pair_tree (P : Fin 24 → Fin 24 → Prop) (h0 : P 0 4)
       P (commutF_pairFirst j) (commutF_pairSecond j) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro j hj
       have hc := commutF_pairCheck_all j
       simp only [commutF_pairCheck, dif_pos j.isLt] at hc

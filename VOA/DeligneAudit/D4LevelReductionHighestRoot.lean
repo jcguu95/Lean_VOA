@@ -23,7 +23,7 @@ theorem highestRoot_radical_mem_leviTail (m N : ℕ) (hm : 1 ≤ m) (hN : m ≤ 
     exact (Submodule.Quotient.mk_eq_zero _).mp (hall _ r rfl hr l)
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro r hd hr l
       by_cases htop : 2 * m ≤ r
       · rw [radical_word_high_zero ρ w m h]
