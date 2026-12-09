@@ -233,7 +233,7 @@ theorem eval_bind₂ (f : Fin 2 → ℂ) (g : Fin 2 → MvPolynomial (Fin 2) ℂ
   induction p using MvPolynomial.induction_on with
   | C a => simp
   | add p r hp hr => simp [hp, hr]
-  | mul_X p i hp => simp [hp, MvPolynomial.bind₁]
+  | mul_X p i hp => simp only [map_mul, MvPolynomial.bind₁_X_right, MvPolynomial.eval_X, hp]
 
 /-- **Ebeling, Theorem 2.7 (MacWilliams).** The weight enumerator of the dual code is obtained
 from that of the code by the substitution `X ↦ X + (q−1)Y`, `Y ↦ X − Y`, divided by `|C|`. -/
