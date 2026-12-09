@@ -212,7 +212,7 @@ theorem radical_eq_zero (E : ℤ) (r : ℕ)
           intro w hw
           rw [GradedFlag.pieceLT_zero] at hw
           rw [(Submodule.mem_bot ℂ).mp hw]
-          exact LinearMap.BilinForm.isOrtho_zero_left _
+          simp
       | succ q =>
           intro w hw
           rw [GradedFlag.pieceLT_succ, GradedFlag.mem_pieceIn] at hw

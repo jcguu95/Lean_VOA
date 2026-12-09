@@ -72,6 +72,7 @@ theorem vermaSimpleLevel_finrank_eq_gramRank (c h : ℂ) (n : ℕ) :
   have hq := (vermaSimpleLevelAssembly c h n).finrank_range_add_finrank_ker
   have hg := (vermaGramMatrix c h n).mulVecLin.finrank_range_add_finrank_ker
   rw [vermaSimpleLevelAssembly_range,vermaSimpleLevelAssembly_ker] at hq
+  rw [Matrix.finrank_range_mulVecLin] at hg
   exact Nat.add_right_cancel (hq.trans hg.symm)
 
 /-- At a nondegenerate Gram level the irreducible quotient loses no states:

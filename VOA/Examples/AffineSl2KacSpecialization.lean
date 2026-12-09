@@ -78,7 +78,7 @@ theorem weightDeterminant_eq_affineKacProduct_all (t : ℂ) (n : ℕ) (c : ℤ) 
       (∏ i : JointIndex n c,derivativeMultiplier (z-2) i.val.toMultiset.toList.reverse 0)*
         (affineKacProduct z n c).eval h) := by
     apply Continuous.mul
-    · apply continuous_finset_prod
+    · apply continuous_finsetProd
       intro i hi
       exact (derivativeMultiplier_continuous _ _).comp (continuous_id.sub continuous_const)
     · exact affineKacProduct_eval_continuous n c h

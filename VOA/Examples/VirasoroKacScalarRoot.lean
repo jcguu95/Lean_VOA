@@ -48,7 +48,7 @@ theorem kacScalarSubproduct_differentiable (n : ℕ)
     DifferentiableAt ℂ (fun z => ∏ i ∈ S,
       (-fusionKacWeight (i.1.val+1) (i.2.val+1) z) ^
         Fintype.card (VermaPartitions (n+1-(i.1.val+1)*(i.2.val+1)))) t := by
-  apply DifferentiableAt.fun_finset_prod
+  apply DifferentiableAt.fun_finsetProd
   intro i hi
   exact ((fusionKacWeight_hasDerivAt _ _ t ht).differentiableAt.neg).pow _
 
