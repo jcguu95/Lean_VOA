@@ -99,7 +99,7 @@ instance a2Lie_isSimple : LieAlgebra.IsSimple ℂ a2Lie :=
   cartan_isSimple _ _ _ _ (by decide) 0 ![0, 1] (by decide)
 
 instance d4Lie_isSimple : LieAlgebra.IsSimple ℂ d4Lie :=
-  cartan_isSimple _ _ _ _ (by decide) 1 ![1, 0, 1, 1] (by decide)
+  cartan_isSimple _ _ _ _ (by decide) 2 ![1, 1, 0, 1] (by decide +kernel)
 
 instance e6Lie_isSimple : LieAlgebra.IsSimple ℂ e6Lie :=
   cartan_isSimple _ _ _ _ (by decide) 3 ![2, 1, 1, 0, 1, 2] (by decide)
