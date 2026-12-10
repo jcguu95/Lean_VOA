@@ -185,9 +185,7 @@ def ChargeConjugationInput : Prop :=
 
 /-- `S · S = −1` in `SL₂(ℤ)`. -/
 theorem modularS_mul_S : ModularGroup.S * ModularGroup.S = -1 := by
-  ext i j
-  have h := congrFun (congrFun ModularGroup.S_mul_S_eq i) j
-  simpa using! h
+  exact ModularGroup.S_mul_S_eq
 
 /-- The right unit row of the family's fusion rules, `N_{a v0}^y = δ_ay` (from the left unit row
 `famFusion_vac` and skew-symmetry `fusionRule_swap`). -/
