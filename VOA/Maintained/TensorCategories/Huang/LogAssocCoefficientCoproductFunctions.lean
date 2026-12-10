@@ -72,8 +72,8 @@ theorem fullCoset_assoc_right (u : V) (p : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
       (fun i => hconv _ _ _ _ _ _ k) (fun i => hconv _ _ _ _ _ _ k)
       (fun i => hconv _ _ _ _ _ _ k)]
     simp only [Int.cast_natCast,mul_sub,Finset.mul_sum]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
       · refine Finset.sum_congr rfl fun i _ => ?_
         rw [show a+b+(i : ℂ)=a+(b+i) by push_cast; ring]
         ring
@@ -132,33 +132,36 @@ theorem spectrum_assoc_right (u : V) (d p : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
     rw [eLa,eLb] at eL
     rw [eL,fullCoset_assoc_right hC2 N₁ N₂ N₃ N₄ N₅ hfg₁ hfg₂ hfg₃ hfg₄ hfg₅
       Y₁ Y₂ u p f x y z hA hX hZ (A+δ) B ht]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
       · refine Finset.sum_congr rfl fun i _ => ?_
-        congr 1
+        refine congrArg (fun s : ℂ => negOnePow i * cbz p i * s) ?_
         have e := fullCoset_shift Y₁.1 Y₂.1 (f ∘ₗ mode (N₄.YM u) (p-i)) x y z
           (A+δ+i) B (i : ℤ) t
         simp only [Int.cast_natCast] at e
         rw [show A+(δ : ℂ)+(i : ℂ)-i=A+δ by ring] at e
         rw [e]
-        congr 1
+        refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+          (f ∘ₗ mode (N₄.YM u) (p-i)) x y z s B t) ?_
         dsimp [A,δ]
         push_cast
         ring
-      · congr 1
+      · refine congrArg (fun s : ℂ => negOnePow p * s) ?_
         refine Finset.sum_congr rfl fun i _ => ?_
-        congr 1
+        refine congrArg (fun s : ℂ => negOnePow i * cbz p i * s) ?_
         have e := fullCoset_shift Y₁.1 Y₂.1 f x y (mode (N₃.YM u) i z)
           (A+δ) (B+(p-i : ℤ)) δ t
         rw [show A+(δ : ℂ)-δ=A by ring] at e
         rw [← e]
-        congr 1
+        refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+          f x y (mode (N₃.YM u) i z) A s t) ?_
         dsimp [A,B,δ]
         push_cast
         ring
     · refine Finset.sum_congr rfl fun r _ => ?_
-      congr 1
-      congr 1
+      refine congrArg (fun s : ℂ => cbz p r * Complex.exp (((p-r : ℤ) : ℂ)*t) * s) ?_
+      refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+        f (mode (N₁.YM u) r x) y z s B t) ?_
       dsimp [A,δ]
       push_cast
       ring

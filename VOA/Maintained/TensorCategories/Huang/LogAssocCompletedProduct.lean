@@ -156,7 +156,6 @@ theorem completedLogProduct_eq_spectrum (hC2 : C2Cofinite W)
   simp only [tsum_mul_left,logProductIntegerCosetFun,VOA.Huang.AssocCoeffRules.prodFunZ,prodValueZ]
   refine Finset.sum_congr rfl fun k _ => ?_
   dsimp only [ell,z₁]
-  congr 2
   have he : α₁+α₂+α₃-β-2=
       (α₁+spectrumCosetRep hC2 N₅ hfg₅ mu-β-1)+
       (α₂+α₃-spectrumCosetRep hC2 N₅ hfg₅ mu-1) := by ring
