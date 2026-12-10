@@ -48,18 +48,13 @@ theorem IsInsertionAnalyticBlock.translate {F : M → ℂ → ℂ} (hF : IsInser
     exact congrFun (hF.vanish ka hka a ha v) (z + 1)
   negTwo := fun ka hka a ha v z hz => by
     have h := hF.negTwo ka hka a ha v (z + 1) (mem_imGT_add_one' hz)
-    refine Eq.trans ?_ h
-    congr 1
-    refine finsum_congr (fun m => ?_)
-    rw [zhuGC_add_one]
+    simpa only [zhuGC_add_one] using h
   omega := fun v z hz => by
     have h := hF.omega v (z + 1) (mem_imGT_add_one' hz)
     have hd : _root_.deriv (fun z => F v (z + 1)) z = _root_.deriv (F v) (z + 1) :=
       deriv_comp_add_const (f := F v) (a := 1) (x := z)
     rw [h, hd]
-    congr 1
-    refine finsum_congr (fun m => ?_)
-    rw [zhuGC_add_one]
+    simp only [zhuGC_add_one]
 
 theorem coe_one_vadd (τ : UpperHalfPlane) :
     (((1 : ℝ) +ᵥ τ : UpperHalfPlane) : ℂ) = (τ : ℂ) + 1 := by

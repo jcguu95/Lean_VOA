@@ -134,12 +134,19 @@ theorem span_GL : Submodule.span ℂ (Set.range (AutG.val ω)) = ⊤ := by
 
 /-- The action of `G` on the fiber `ω X`. -/
 def fiberAction (X : D) : AutG ω →* End (ω.obj X) where
-  toFun u := extMor ω (AutG.val ω u) X
-  map_one' := by rw [AutG.val_one, extMor_one]; rfl
-  map_mul' u v := by rw [AutG.val_mul, extMor_mul, End.mul_def]
+  toFun u := End.of (extMor ω (AutG.val ω u) X)
+  map_one' := by
+    apply End.ext
+    change extMor ω (AutG.val ω 1) X = 𝟙 (ω.obj X)
+    rw [AutG.val_one, extMor_one]
+  map_mul' u v := by
+    apply End.ext
+    change extMor ω (AutG.val ω (u * v)) X = _
+    rw [AutG.val_mul]
+    exact extMor_mul ω (AutG.val ω u) (AutG.val ω v) X
 
 @[simp] theorem fiberAction_apply (X : D) (u : AutG ω) :
-    fiberAction ω X u = extMor ω (AutG.val ω u) X := rfl
+    (fiberAction ω X u).asHom = extMor ω (AutG.val ω u) X := rfl
 
 /-- The **reconstruction functor** `D ⥤ FDRep ℂ (Aut⊗ ω)`. -/
 def fiberRep : D ⥤ FDRep ℂ (AutG ω) where

@@ -254,10 +254,11 @@ theorem fuchsian_halfPlane_continuation {lam : ℂ} {s₀ b : ℕ} {c : ℕ → 
     have hre : (((s * η : ℝ) : ℂ) * Complex.I).re = 0 := by simp
     refine ⟨?_, ?_⟩
     · rw [Et_eq s t hs]
-      change _ - t * (s * _) < 1
+      change (((s * η : ℝ) : ℂ) * Complex.I).re -
+        t * (s * (((s * η : ℝ) : ℂ) * Complex.I).im) < 1
       rw [him, hre, ← mul_assoc s s, hs, one_mul]
       nlinarith
-    · change 0 < s * _
+    · change 0 < s * (((s * η : ℝ) : ℂ) * Complex.I).im
       rw [him, ← mul_assoc, hs, one_mul]; exact hη
   have hnorm : ∀ η : ℝ, 0 < η → ‖(((s * η : ℝ) : ℂ) * Complex.I)‖ = η := by
     intro η hη
@@ -279,8 +280,8 @@ theorem fuchsian_halfPlane_continuation {lam : ℂ} {s₀ b : ℕ} {c : ℕ → 
     have hU : IsOpen (Et s t ∩ Et s t' ∩ Lhs s) :=
       ((isOpen_Et s t).inter (isOpen_Et s t')).inter (isOpen_Lhs s)
     refine eqOn_of_convex' (((convex_Et s t hs).inter (convex_Et s t' hs)).inter (convex_Lhs s))
-      (((hΨd t ht).mono (fun x hx => ⟨hx.1.1, hx.2⟩)).analyticOnNhd hU)
-      (((hΨd t' ht').mono (fun x hx => ⟨hx.1.2, hx.2⟩)).analyticOnNhd hU)
+      (((hΨd t ht).mono (fun (x : ℂ) (hx : x ∈ Et s t ∩ Et s t' ∩ Lhs s) => ⟨hx.1.1, hx.2⟩)).analyticOnNhd hU)
+      (((hΨd t' ht').mono (fun (x : ℂ) (hx : x ∈ Et s t ∩ Et s t' ∩ Lhs s) => ⟨hx.1.2, hx.2⟩)).analyticOnNhd hU)
       (O := Et s t ∩ Et s t' ∩ Lhs s ∩ Metric.ball 0 η) (hU.inter Metric.isOpen_ball)
       Set.inter_subset_left (z₀ := (((s * (η / 2) : ℝ) : ℂ) * Complex.I)) ⟨⟨⟨(hpt _ (by
         positivity) t ht).1, (hpt _ (by positivity) t' ht').1⟩, (hpt _ (by positivity) t ht).2⟩,

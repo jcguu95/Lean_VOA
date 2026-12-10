@@ -169,6 +169,8 @@ theorem threeMovingDiagonal_differentiable (t : ℂ) (ht : t≠0) (r : ℕ) :
   unfold threeMovingDiagonal threeStateDiagonal
   fun_prop
 
+set_option maxHeartbeats 4000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- Every scalar linear coordinate of a preterminal state is differentiable
 where the finitely many used denominators are nonzero. No topology on the
 infinite-dimensional Verma module is postulated. -/
@@ -181,14 +183,31 @@ theorem threeMovingState_coordinate_differentiable (t : ℂ) (ht : t≠0) (r : �
     cases r with
     | zero => simpa only [threeMovingState] using! differentiableAt_const (ell (highestVector 0 0))
     | succ r =>
-      simp only [threeMovingState,map_smul,map_sum,smul_eq_mul]
-      apply DifferentiableAt.mul
-      · exact ((threeMovingDiagonal_differentiable t ht (r+1)).inv (hd _ (by omega) le_rfl)).neg
-      · apply DifferentiableAt.fun_sum
+      have hrec (z : ℂ) : ell (threeMovingState 0 z (r+1)) =
+          -(threeMovingDiagonal z (r+1))⁻¹ * ∑ j : Fin (r+1),
+            threeMovingCoefficient z (r+1) j *
+              ell (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ)) (threeMovingState 0 z j)) := by
+        rw [threeMovingState]
+        simp only [map_smul,map_sum,smul_eq_mul]
+      rw [show (fun z : ℂ => ell (threeMovingState 0 z (r+1))) =
+          (fun z : ℂ => -(threeMovingDiagonal z (r+1))⁻¹ * ∑ j : Fin (r+1),
+            threeMovingCoefficient z (r+1) j *
+              ell (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ)) (threeMovingState 0 z j))) from funext hrec]
+      have hInv : DifferentiableAt ℂ (fun z : ℂ => -(threeMovingDiagonal z (r+1))⁻¹) t :=
+        ((threeMovingDiagonal_differentiable t ht (r+1)).inv (hd _ (by omega) le_rfl)).neg
+      have hSum : DifferentiableAt ℂ (fun z : ℂ => ∑ j : Fin (r+1),
+          threeMovingCoefficient z (r+1) j *
+            ell (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ)) (threeMovingState 0 z j))) t := by
+        apply DifferentiableAt.fun_sum
         intro j hj
-        apply DifferentiableAt.mul (threeMovingCoefficient_differentiable t ht _ _)
-        exact ih j j.isLt (fun k hk hkj => hd k hk (by omega))
-          (ell.comp (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ))))
+        have hC : DifferentiableAt ℂ (fun z : ℂ => threeMovingCoefficient z (r+1) j) t :=
+          threeMovingCoefficient_differentiable t ht (r+1) j
+        have hState : DifferentiableAt ℂ (fun z : ℂ =>
+            ell (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ)) (threeMovingState 0 z j))) t :=
+          ih j j.isLt (fun k hk hkj => hd k hk (by omega))
+            (ell.comp (vermaMode 0 0 ((j:ℤ)-((r+1:ℕ):ℤ))))
+        exact hC.mul hState
+      exact hInv.mul hSum
 
 /-- The source uses only earlier denominators; every linear coordinate is
 therefore differentiable even at a terminal diagonal zero. -/
