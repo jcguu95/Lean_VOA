@@ -204,7 +204,7 @@ theorem perp_mode_mem (S : WeakModule.Submodule' (contragredientModule A).toWeak
   exact fun φ hφ => perp_mode_mem_homog A S P ha k hx φ hφ
 
 /-- The annihilator as a weak submodule of `M`. -/
-def perpSub (S : WeakModule.Submodule' (contragredientModule A).toWeakModule) :
+noncomputable def perpSub (S : WeakModule.Submodule' (contragredientModule A).toWeakModule) :
     WeakModule.Submodule' A.toWeakModule where
   carrier := perp A S.carrier
   act_mem u k _ hx := by rw [WeakModule.act_def]; exact perp_mode_mem A S u k hx
