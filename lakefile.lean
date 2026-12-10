@@ -6,6 +6,8 @@ package VOA where
   keywords := #["math"]
   -- The VOA sources use the legacy format alongside module-based Mathlib imports.
   allowNonModules := true
+  -- Resource limits are weak arguments: previously checked artifacts stay valid.
+  weakLeanArgs := #["-DmaxHeartbeats=2000000"]
   leanOptions := #[
     ⟨`pp.unicode.fun, true⟩,
     ⟨`relaxedAutoImplicit, false⟩,
