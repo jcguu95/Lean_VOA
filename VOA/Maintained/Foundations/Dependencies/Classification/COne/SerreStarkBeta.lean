@@ -704,7 +704,6 @@ theorem exists_bad_of_not_inBoxK {j : S.ι → ℕ} (hj : ¬ S.InBoxK j) :
     have hqp := Nat.prime_of_mem_primeFactors hq
     rw [Nat.factorization_def _ hqp, Nat.factorization_def _ hqp]
     simp only [Nat.padicValNat_def] at this
-    simp only [dif_pos hq]
     omega
   · -- `q ∤ N`, so `q ∤ 4 t r²`
     rw [add_zero]
