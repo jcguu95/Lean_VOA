@@ -908,8 +908,8 @@ theorem exists_charge_generator (hW : StronglyRational W) (hh : IsHeisVector W h
   have hC0 : IsCharge W h c₀ := ⟨x₀, hx₀0, hx₀⟩
   set Λ := chargeGroup hW hh hω
   let G : AddSubgroup ℤ := (Λ.map (AddMonoidHom.mulRight c₀)).comap (Int.castAddHom ℂ)
-  obtain ⟨d, hd⟩ := Int.subgroup_cyclic G
-  have hdG : d ∈ G := by rw [hd]; exact AddSubgroup.subset_closure rfl
+  obtain ⟨d, hd⟩ := (Int.subgroup_cyclic G).exists_zsmul_surjective
+  have hdG : (d : ℤ) ∈ G := d.property
   obtain ⟨a₀, ha₀, hda⟩ := AddSubgroup.mem_map.mp (AddSubgroup.mem_comap.mp hdG)
   simp only [AddMonoidHom.coe_mulRight, Int.coe_castAddHom] at hda
   have hall : ∀ c, IsCharge W h c → ∃ k : ℤ, c = k * a₀ := by
@@ -917,8 +917,8 @@ theorem exists_charge_generator (hW : StronglyRational W) (hh : IsHeisVector W h
     obtain ⟨N, hN⟩ := isCharge_mul hW hω hc hC0
     have hNG : N ∈ G := AddSubgroup.mem_comap.mpr (AddSubgroup.mem_map.mpr ⟨c, hc, by
       simp only [AddMonoidHom.coe_mulRight, Int.coe_castAddHom]; exact hN⟩)
-    rw [hd, AddSubgroup.mem_closure_singleton] at hNG
-    obtain ⟨k, hk⟩ := hNG
+    obtain ⟨k, hkG⟩ := hd ⟨N, hNG⟩
+    have hk : k • (d : ℤ) = N := congrArg Subtype.val hkG
     refine ⟨k, mul_right_cancel₀ hc₀ ?_⟩
     rw [hN, ← hk, smul_eq_mul, mul_assoc, hda]
     push_cast; ring
