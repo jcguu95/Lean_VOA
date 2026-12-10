@@ -348,9 +348,10 @@ theorem glue_AB {s : ℝ} (hs : s = 1 ∨ s = -1) (K : IterateSpace F Y Z X T)
       rw [mul_sub, ← mul_assoc, sign_cases hs, one_mul]
     refine abs_lt_of_sign_mul hs ?_ ?_ <;> rw [e] <;> linarith only [ha, hb]
   simp only [fA, fB]
-  congr 1
+  apply congrArg (fun z : ℂ => EA s d r * z)
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [iterL_eq_prodL F hV K G hK (d.lowerK j) hstrip]
+  exact congrArg (fun z : ℂ => sc j * z)
+    (iterL_eq_prodL F hV K G hK (d.lowerK j) hstrip)
 
 omit hV in
 /-- Step 2: `fB = PhiT` on `{Re r < -1/2, s Im r > 0}` (the half-plane continuation). -/

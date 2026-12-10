@@ -120,8 +120,7 @@ theorem fockForm_chargeOsc (γ : L.carrier) (n : ℤ) (p q : FockN (rank L)) :
   apply Finset.sum_congr rfl
   intro a _
   rw [map_smul, LinearMap.smul_apply, LinearMap.map_smulₛₗ, fockForm_oscN]
-  congr 1
-  simp [chargeCoord, Complex.conj_ofReal]
+  congr 1 <;> simp [chargeCoord, Complex.conj_ofReal]
 
 theorem fockForm_latOp (γ : L.carrier) (n : ℤ) (p q : FockN (rank L)) :
     fockForm (latOp L γ n p) q = fockForm p (latOp L γ (-n) q) := by

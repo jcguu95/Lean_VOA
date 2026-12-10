@@ -120,8 +120,6 @@ theorem tw_iter_vac (u : V) (hu : u ∈ g.twistedEigenspace 2 1) (v : V) (x : M)
           map_zero, map_zero, smul_zero, sub_zero, smul_zero])] at J
   rw [J]
   refine finsum_congr (fun i => ?_)
-  congr 2
-  · push_cast; ring
-  · push_cast; ring
+  congr 2 <;> push_cast <;> ring
 
 end VOA.Classification.COne.PlusRat6

@@ -22,8 +22,8 @@ def JcSt : St := [(0, liftR JR)]
 /-- Executable description of `U₍₈₎ J`. -/
 def UJ : St := [(-2, []), (-1, [(-10800, [])]), (0, []), (1, [(-10800, [])]), (2, [])]
 
-set_option maxHeartbeats 40000 in
--- memory guard (about 4 GB above the import baseline)
+set_option maxHeartbeats 80000 in
+-- Finite budget for the exact evaluator; the certificate remains checked with decide +kernel.
 theorem cert_UJ : bucket [-2, -1, 0, 1, 2] (actU 8 8 JcSt) = UJ := by decide +kernel
 
 end VOA.Classification.COne.OrbRat5
