@@ -24,7 +24,8 @@ theorem tendstoUniformlyOn_fullQTerm (χ : FormalQSeries) (b : ℂ)
     {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ imGT 0) :
     TendstoUniformlyOn (fun m z => ∑ n ∈ Finset.range m, fullQTerm χ b n z)
       (qEvalC χ b) Filter.atTop K := by
-  obtain ⟨c, hc, hcz⟩ := hK.exists_forall_le' Complex.continuous_im.continuousOn hKU
+  obtain ⟨c, hc, hcz⟩ := hK.exists_forall_le' Complex.continuous_im.continuousOn
+    (show ∀ z ∈ K, (0 : ℝ) < z.im from fun z hz => hKU hz)
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn
     (show ContinuousOn (fun z : ℂ =>
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * z * b)) K by fun_prop)
@@ -40,7 +41,7 @@ theorem tendstoUniformlyOn_fullQTerm (χ : FormalQSeries) (b : ℂ)
   intro n z hz
   rw [fullQTerm, norm_mul, qTerm, norm_mul]
   have hq := norm_qexp_le (show z ∈ imGT (c / 2) from
-    lt_of_lt_of_le (by linarith) (hcz z hz)) n
+    lt_of_lt_of_le (half_lt_self hc) (hcz z hz)) n
   exact mul_le_mul (le_trans (hC z hz) (le_max_left _ _))
     (mul_le_mul_of_nonneg_left hq (norm_nonneg _)) (by positivity) (le_max_right _ _)
 

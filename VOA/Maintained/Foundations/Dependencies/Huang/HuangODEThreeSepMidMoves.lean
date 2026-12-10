@@ -360,6 +360,8 @@ theorem c2_monomial_mul (a b : ℕ) (R : PS2) (m n : ℕ) :
   · exact absurd h2.1 h1
   · simp
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **First inner slot move** of the middle chart (`u₋₁ w₃`): two-dimensional
 coefficients `(xy)^{k+1} (1 - x(1+y))^{-k-1}` appear. -/
 theorem midSeries_three

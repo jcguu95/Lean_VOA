@@ -119,6 +119,8 @@ theorem sum_range_extend_of_zero {m N : ℕ} (hN : m + 1 ≤ N) (e : ℕ → ℂ
   rw [Finset.mem_range] at hl hl'
   rw [hez l (by omega), zero_mul]
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **Anderson–Moore spanning**: if `n` solutions `g_j` of a Serre-form linear ODE
 `B · ϑ^n y = Σ_{r<n} A_r · ϑ^r y` (holomorphic coefficients on the upper half-plane) have nonzero
 Serre–Wronskian at a point `z₀` with `B z₀ ≠ 0`, every holomorphic solution is a constant linear

@@ -135,7 +135,7 @@ theorem coeff_FilF {e : ℤ} {R : FockN (rank (latP m))} (hR : R ∈ FilF (latP 
     · rw [h, zero_add] at ht; exact hy t ht
     · exact hx t h
   · intro c x _ hx t ht
-    rw [coeff_smul, smul_eq_mul] at ht
+    rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at ht
     exact hx t (right_ne_zero_of_mul ht)
 
 theorem coeff_gradingWN {w : ℕ} {R : FockN (rank (latP m))} (hR : R ∈ gradingWN (rank (latP m)) w)

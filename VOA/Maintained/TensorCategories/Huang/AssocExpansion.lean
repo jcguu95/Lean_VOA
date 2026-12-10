@@ -270,6 +270,8 @@ theorem prodFun_eq (Y₁ : IntertwiningModes M₁ M₅ M₄) (Y₂ : Intertwinin
   rw [e]
   ring
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **The product is holomorphic on the overlap domain** (for any product whose series has
 subexponential coefficients, e.g. every product among irreducible modules of a strongly rational
 `V`: `differentiableOn_prodFun_of_stronglyRational`). -/

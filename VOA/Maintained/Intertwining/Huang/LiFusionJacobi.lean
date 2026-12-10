@@ -112,6 +112,8 @@ theorem defect_rec {F G H : ℤ → ℤ → E}
   rw [prod_rec hF, iter_rec hH, negOnePow_succ, hg]
   module
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- Finite Pascal propagation: the two coordinate boundaries determine Jacobi. -/
 theorem defect_eq_zero_of_boundaries {F G H : ℤ → ℤ → E}
     (hF : TruncSecond F) (hG : TruncSecond G)
