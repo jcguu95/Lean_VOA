@@ -81,7 +81,8 @@ theorem simpleJointPiece_finrank_eq_gramRank (k : ℂ) (hk : k + 2 ≠ 0)
   rw [hker, hrange] at hq
   have hd : Module.finrank ℂ (simpleJointPiece k hk n (2 * c)) =
       Module.finrank ℂ (actualJointGram k n c).vecMulLinear.range := by omega
-  rw [hd, ← Matrix.mulVecLin_transpose, ← Matrix.rank, Matrix.rank_transpose]
+  rw [hd, ← Matrix.mulVecLin_transpose, Matrix.finrank_range_mulVecLin,
+    Matrix.rank_transpose]
 
 end
 end VOA.AffineSl2GeneralRigidity
