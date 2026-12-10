@@ -139,7 +139,7 @@ variable {H : Subgroup SL(2, ℤ)} {n N : ℕ}
 theorem T_zpow_mem (hT : ModularGroup.T ^ (n : ℤ) ∈ H) {x : ℤ} (hx : (n : ℤ) ∣ x) :
     ModularGroup.T ^ x ∈ H := by
   obtain ⟨k, rfl⟩ := hx
-  rw [zpow_mul]
+  rw [_root_.zpow_mul]
   exact Subgroup.zpow_mem _ hT k
 
 theorem lower_mem (hH : H.Normal) (hT : ModularGroup.T ^ (n : ℤ) ∈ H) {y : ℤ}
@@ -245,7 +245,7 @@ theorem gamma_le_of_normal (hH : H.Normal) (hN : N ≠ 0)
       (ModularGroup.T⁻¹) i j = (!![1, -1; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) i j := by
     intro i j
     have := T_zpow_apply (-1) i j
-    rwa [zpow_neg, zpow_one] at this
+    rwa [_root_.zpow_neg, _root_.zpow_one] at this
   have f00 : g 0 0 = γ₁ 0 0 := by
     simp only [hg, mul_apply', hT1, hTi, lower_apply]; simp
   have f01 : g 0 1 = -(γ₁ 0 0 - 1) := by
