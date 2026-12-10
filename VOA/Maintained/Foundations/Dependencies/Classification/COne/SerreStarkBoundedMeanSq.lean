@@ -75,7 +75,8 @@ theorem fourierCoeffOn_horizontal {N : ℕ} {f : ℂ → ℂ} (hf : IsThetaTypeF
     (hy : 0 < y) (n : ℕ) :
     fourierCoeffOn zero_lt_one (fun x : ℝ => f ((x : ℂ) + (y : ℂ) * I)) n =
       thetaTypeCoeff f n * Real.exp (-(2 * Real.pi * n * y)) := by
-  rw [fourierCoeffOn_eq_integral _ _ zero_lt_one]
+  simp only [fourierCoeffOn]
+  rw [AddCircle.fourierCoeffOn_eq_integral _ _ zero_lt_one]
   unfold thetaTypeCoeff
   rw [UpperHalfPlane.qExpansion_coeff_eq_intervalIntegral one_pos hf.periodic hf.mdiff hf.bdd n hy]
   simp only [sub_zero, one_mul, one_smul, Complex.ofReal_one, div_one]
