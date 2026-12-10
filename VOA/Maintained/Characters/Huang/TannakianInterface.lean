@@ -132,8 +132,8 @@ as graded spaces. -/
 def HKLExtensionProperty (H : HuangRibbonRealization.{u, v, w} V D) : Prop :=
   ∀ (A : H.C) [MonObj A], IsCommMonObj A → (H.R.twist A).hom = 𝟙 A →
     finrank ℂ (𝟙_ H.C ⟶ A) = 1 →
-    ∀ (G : Type) [Group G] [Fintype G] (ρ : G →* CategoryTheory.Aut A), (∀ g, IsMonHom (ρ g).hom) →
-    (∃ q : A ⟶ 𝟙_ H.C, ∑ g, (ρ g).hom = q ≫ MonObj.one) →
+    ∀ (G : Type) [Group G] [Fintype G] (ρ : G →* CategoryTheory.Aut A), (∀ g, IsMonHom (ρ g).asIso.hom) →
+    (∃ q : A ⟶ 𝟙_ H.C, ∑ g, (ρ g).asIso.hom = q ≫ MonObj.one) →
     ∃ (𝒲 : Type u) (_ : AddCommGroup 𝒲) (_ : Module ℂ 𝒲) (W : VertexOperatorAlgebra 𝒲)
       (Γ : Subgroup (Aut W)), Nice W ∧ Finite Γ ∧ W.centralCharge = V.centralCharge ∧
       VOAIsomorphic V (orbifoldVOA Γ) ∧
@@ -252,16 +252,23 @@ theorem leftTranslHom_one : leftTranslHom (1 : G) = 𝟙 _ := by
 
 /-- Left translation as an automorphism of `Fun(G)` in `Rep(G)`. -/
 def leftTranslAut (g : G) : CategoryTheory.Aut (rightFDRep : FDRep ℂ G) where
-  hom := leftTranslHom g
-  inv := leftTranslHom g⁻¹
-  hom_inv_id := by rw [← leftTranslHom_mul, inv_mul_cancel, leftTranslHom_one]
-  inv_hom_id := by rw [← leftTranslHom_mul, mul_inv_cancel, leftTranslHom_one]
+  asIso :=
+    { hom := leftTranslHom g
+      inv := leftTranslHom g⁻¹
+      hom_inv_id := by rw [← leftTranslHom_mul, inv_mul_cancel, leftTranslHom_one]
+      inv_hom_id := by rw [← leftTranslHom_mul, mul_inv_cancel, leftTranslHom_one] }
 
 /-- The **left-translation action** `G →* Aut(Fun G)`. -/
 def leftTransl : G →* CategoryTheory.Aut (rightFDRep : FDRep ℂ G) where
   toFun := leftTranslAut
-  map_one' := by ext1; exact leftTranslHom_one
-  map_mul' g g' := by ext1; exact leftTranslHom_mul g g'
+  map_one' := by
+    apply CategoryTheory.Aut.isoEquiv.injective
+    apply CategoryTheory.Iso.ext
+    exact leftTranslHom_one
+  map_mul' g g' := by
+    apply CategoryTheory.Aut.isoEquiv.injective
+    apply CategoryTheory.Iso.ext
+    exact leftTranslHom_mul g g'
 
 /-- Left translations are **algebra automorphisms** of `Fun(G)`. -/
 instance isMonHom_leftTranslHom (g : G) : IsMonHom (leftTranslHom g) where
@@ -382,10 +389,10 @@ theorem iTannakian_of_inputs (hDel : DeligneTannakian.{v, w})
     rfl
   -- the group action
   let ρ : G →* CategoryTheory.Aut (Ψ.obj Fun) := (Ψ.mapAut Fun).comp leftTransl
-  have hρ : ∀ g, IsMonHom (ρ g).hom := fun g => by
+  have hρ : ∀ g, IsMonHom (ρ g).asIso.hom := fun g => by
     change IsMonHom (Ψ.map (leftTranslHom g))
     infer_instance
-  have havg : ∃ q : Ψ.obj Fun ⟶ 𝟙_ H.C, ∑ g, (ρ g).hom = q ≫ MonObj.one := by
+  have havg : ∃ q : Ψ.obj Fun ⟶ 𝟙_ H.C, ∑ g, (ρ g).asIso.hom = q ≫ MonObj.one := by
     refine ⟨Ψ.map funSum ≫ (Functor.Monoidal.εIso Ψ).inv, ?_⟩
     change ∑ g, Ψ.map (leftTranslHom g) = _
     rw [← Functor.map_sum, sum_leftTranslHom, Functor.map_comp]
