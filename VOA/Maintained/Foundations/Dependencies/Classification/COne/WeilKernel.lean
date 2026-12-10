@@ -265,12 +265,11 @@ theorem chi12_weilPhase (j : Fin (2 * 6)) : chi12 j * weilPhase 6 ((j : ℕ) : �
     rw [this, show 2 * (Real.pi : ℂ) * I * (24 * m + 1) / (4 * ((6 : ℕ) : ℂ)) +
         -(2 * Real.pi * I / 24) = m * (2 * Real.pi * I) by push_cast; ring,
       Complex.exp_int_mul_two_pi_mul_I]
-  fin_cases j <;> simp only [chi12] <;> norm_num <;>
-    first
-    | exact e 1 0 (by norm_num)
-    | exact e 5 1 (by norm_num)
-    | exact e 7 2 (by norm_num)
-    | exact e 11 5 (by norm_num)
+  have h1 : weilPhase 6 (1 : ℤ) = 1 := e 1 0 (by norm_num)
+  have h5 : weilPhase 6 (5 : ℤ) = 1 := e 5 1 (by norm_num)
+  have h7 : weilPhase 6 (7 : ℤ) = 1 := e 7 2 (by norm_num)
+  have h11 : weilPhase 6 (11 : ℤ) = 1 := e 11 5 (by norm_num)
+  fin_cases j <;> simp [chi12, h1, h5, h7, h11]
 
 theorem chi12_diag (d : Fin (2 * 6) → ℂ) (hd : ∀ j : Fin (2 * 6), chi12 j * d j = chi12 j)
     (j : Fin (2 * 6)) :

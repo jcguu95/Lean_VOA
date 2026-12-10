@@ -236,7 +236,8 @@ theorem coeff_eq_zero_of_decay {k' : ℤ} (G : ModularForm 𝒮ℒ k') (B : ℕ)
       have e : L * Real.exp (-(2 * Real.pi * B * ((u : ℂ) + t * (UpperHalfPlane.I : ℂ)).im)) =
           L * Real.exp (-(2 * Real.pi * B * t)) := by rw [hzim]
       replace hGt := hGt.trans_eq e
-      rw [norm_mul, norm_div, norm_one, norm_pow, Function.Periodic.norm_qParam, hzim]
+      have hzimC : ((u : ℂ) + t * Complex.I).im = t := by simp
+      rw [norm_mul, norm_div, norm_one, norm_pow, Function.Periodic.norm_qParam, hzimC]
       refine (mul_le_mul_of_nonneg_left hGt (by positivity)).trans ?_
       rw [div_one, ← Real.exp_nat_mul, one_div, ← Real.exp_neg, mul_left_comm, ← Real.exp_add]
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hL
