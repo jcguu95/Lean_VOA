@@ -27,8 +27,7 @@ theorem simpleJointPiece_finrank_add_rootOrder_ge (k : ℂ) (hk : k+2 ≠ 0)
   change Module.finrank ℂ (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).mulVecLin.range +
       Module.finrank ℂ (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).mulVecLin.ker =
       Fintype.card (JointIndex n (2*c)) at he
-  change (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).rank +
-      Module.finrank ℂ (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).mulVecLin.ker = _ at he
+  rw [Matrix.finrank_range_mulVecLin] at he
   change Fintype.card (JointIndex n (2*c)) ≤
       (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).rank + _
   omega
