@@ -28,7 +28,7 @@ theorem hasLogExp_monomial_psEval_halfPlane {G : PowerSeries ℂ} (hG : G∈Sube
     intro l
     by_cases hl : l=k
     · subst l
-      simpa only [p,Polynomial.coeff_monomial,ite_true] using! (mem_subexpPS.mp hG)
+      simpa only [p,Polynomial.coeff_monomial,Finsupp.single_apply,ite_true] using! (mem_subexpPS.mp hG)
     · have he : (fun n => ‖(p n).coeff l‖)=(fun _ => (0 : ℝ)) := by
         funext n
         simp [p,Polynomial.coeff_monomial,hl,Ne.symm hl]

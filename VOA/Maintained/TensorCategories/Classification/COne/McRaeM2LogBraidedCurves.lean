@@ -52,7 +52,7 @@ theorem differentiableAt_completedLogIterate_comp (hC2 : C2Cofinite W)
     have hc : ContinuousAt (fun v => (ℓ₂ v).re - (ℓ₀ v).re) u :=
       (Complex.continuous_re.continuousAt.comp h₂.continuousAt).sub
         (Complex.continuous_re.continuousAt.comp h₀.continuousAt)
-    have := hc.eventually (isOpen_Ioi.mem_nhds (show (0:ℝ) < (ℓ₂ u).re - (ℓ₀ u).re by linarith))
+    have := hc.eventually (isOpen_Ioi.mem_nhds (show (ℓ₂ u).re - (ℓ₀ u).re ∈ Set.Ioi (0:ℝ) from sub_pos.mpr hlt))
     exact this.mono fun v hv => by have hv : (0:ℝ) < _ := hv; linarith
   filter_upwards [hev] with v hv
   exact (completedLogIterate_eq_iterValue hC2 N₁ N₂ N₃ N₄ N₅ hfg₁ hfg₂ hfg₃ hfg₄ hfg₅ Y₃ Y₄
@@ -87,7 +87,7 @@ theorem differentiableAt_completedLogProduct_comp (hC2 : C2Cofinite W)
     have hc : ContinuousAt (fun v => (m₁ v).re - (m₂ v).re) u :=
       (Complex.continuous_re.continuousAt.comp h₁.continuousAt).sub
         (Complex.continuous_re.continuousAt.comp h₂.continuousAt)
-    have := hc.eventually (isOpen_Ioi.mem_nhds (show (0:ℝ) < (m₁ u).re - (m₂ u).re by linarith))
+    have := hc.eventually (isOpen_Ioi.mem_nhds (show (m₁ u).re - (m₂ u).re ∈ Set.Ioi (0:ℝ) from sub_pos.mpr hlt))
     exact this.mono fun v hv => by have hv : (0:ℝ) < _ := hv; linarith
   filter_upwards [hev] with v hv
   exact (completedLogProduct_eq_prodValue hC2 N₁ N₂ N₃ N₄ N₅ hfg₁ hfg₂ hfg₃ hfg₄ hfg₅ Y₁ Y₂

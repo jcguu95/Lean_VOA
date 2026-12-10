@@ -29,7 +29,7 @@ theorem logCoeff_monomial_psEval {G : PowerSeries ℂ} (hG : G∈SubexpPS) (lam 
     intro j
     by_cases hj : j=l
     · subst j
-      simpa only [p,Polynomial.coeff_monomial,ite_true] using! (mem_subexpPS.mp hG)
+      simpa only [p,Polynomial.coeff_monomial,Finsupp.single_apply,ite_true] using! (mem_subexpPS.mp hG)
     · have he : (fun n => ‖(p n).coeff j‖)=(fun _ => (0 : ℝ)) := by
         funext n
         simp [p,Polynomial.coeff_monomial,hj,Ne.symm hj]
@@ -82,7 +82,7 @@ theorem logCoeff_lowerIterate (hC2 : C2Cofinite W)
     rw [if_pos ⟨n,hn⟩]
     have hμ : γ-a-b=(r-a-b)+(n : ℂ) := by linear_combination -hn
     rw [hμ]
-    simp_rw [exCoeff_of_eq,Polynomial.coeff_monomial]
+    simp_rw [exCoeff_of_eq,Polynomial.coeff_monomial,Finsupp.single_apply]
     have hc (l : ℕ) : PowerSeries.coeff n (H l)=
         f (Y₃.1 (γ+c-β-1) 0 (Y₄.1 (a+b-γ-1) l x y) z) := by
       simp only [H,logIterateLowerCosetSeries,PowerSeries.coeff_mk]

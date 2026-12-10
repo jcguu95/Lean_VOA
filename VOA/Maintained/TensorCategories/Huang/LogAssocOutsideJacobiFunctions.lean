@@ -59,8 +59,8 @@ theorem fullCoset_commutator (u : V) (m : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
       (hconv _ _ _ _ _ _ k) (fun i hi => hconv _ _ _ _ _ _ k)
       (fun i hi => hconv _ _ _ _ _ _ k)]
     simp only [mul_add,Finset.mul_sum,Complex.one_cpow,mul_one]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x + y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x + y) rfl ?_
       refine Finset.sum_congr rfl fun i hi => ?_
       rw [show a+b+((m-i : ℤ) : ℂ)=a+(m-i : ℤ)+b by ring]
       ring
@@ -106,28 +106,32 @@ theorem spectrum_commutator (u : V) (d m : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
     rw [show a+h-(β-d+m+1)-1=A+δ by dsimp [A,δ]; push_cast; ring]
     rw [fullCoset_commutator hC2 N₁ N₂ N₃ N₄ N₅ hfg₁ hfg₂ hfg₃ hfg₄ hfg₅
       Y₁ Y₂ u m f x y z hX hY (A+δ) B ht]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x + y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x + y) ?_ ?_
       · have he := LogAssocCoefficientCoproduct.fullCoset_shift Y₁.1 Y₂.1 f x y
           (mode (N₃.YM u) m z) (A+δ) B δ t
         rw [show A+(δ : ℂ)-δ=A by ring] at he
         rw [← he]
-        congr 1
+        refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+          f x y (mode (N₃.YM u) m z) A s t) ?_
         dsimp [A,B,δ]
         push_cast
         ring
       · refine Finset.sum_congr rfl fun i hi => ?_
-        congr 2
+        refine congrArg (fun s : ℂ => cbz m i * (1+Complex.exp t)^((m-i : ℤ) : ℂ) * s) ?_
+        refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+          f (mode (N₁.YM u) i x) y z s B t) ?_
         dsimp [A,δ]
         push_cast
         ring
     · refine Finset.sum_congr rfl fun i hi => ?_
-      congr 1
+      refine congrArg (fun s : ℂ => cbz m i * s) ?_
       have he := LogAssocCoefficientCoproduct.fullCoset_shift Y₁.1 Y₂.1 f x
         (mode (N₂.YM u) i y) z (A+δ) (B+(m-i : ℤ)) δ t
       rw [show A+(δ : ℂ)-δ=A by ring] at he
       rw [← he]
-      congr 1
+      refine congrArg (fun s : ℂ => logProductFullCosetFun Y₁.1 Y₂.1
+        f x (mode (N₂.YM u) i y) z A s t) ?_
       dsimp [A,B,δ]
       push_cast
       ring
