@@ -64,8 +64,8 @@ theorem fullCoset_assoc_left (u : V) (ell : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
       (fun i => hconv _ _ _ _ _ _ k) (fun i => hconv _ _ _ _ _ _ k)
       (fun i => hconv _ _ _ _ _ _ k)]
     simp only [Int.cast_natCast,mul_sub,Finset.mul_sum]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
       · refine Finset.sum_congr rfl fun i _ => ?_
         rw [show a+b+(i : ℂ)=a+i+b by ring]
         ring
@@ -122,18 +122,17 @@ theorem spectrum_assoc_left (u : V) (d ell : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
     rw [fullCoset_assoc_left hC2 N₁ N₂ N₃ N₄ N₅ hfg₁ hfg₂ hfg₃ hfg₄ hfg₅
       Y₁ Y₂ u ell f x y z hA hY hZ _ _ ht]
     simp only [ep]
-    congr 1
-    · congr 1
+    refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
+    · refine congrArg₂ (fun x y : ℂ => x - y) ?_ ?_
       · refine Finset.sum_congr rfl fun i _ => ?_
         rw [mul_assoc]
-        congr 2
-        push_cast
-        ring
-      · congr 1
+        rw [show ((a+d-ell-1)+h-β-1)+(i : ℂ)=
+          a+h-(β-d+((ell-i : ℤ) : ℂ)+1)-1 by push_cast; ring]
+      · refine congrArg (fun s : ℂ => negOnePow ell * s) ?_
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [mul_assoc]
-        congr 1
-        congr 1
+        refine congrArg (fun s : ℂ => negOnePow i * cbz ell i *
+          (FrobeniusLog.psEval (binPS (ell-i)) (Complex.exp t) * s)) ?_
         have e := fullCoset_shift Y₁.1 Y₂.1 f x y (mode (N₃.YM u) i z)
           (((a+d-ell-1)+h-β-1)+(ell-i : ℤ)) (b+c-h-1) (d-i-1) t
         have e1 : ((a+d-ell-1)+h-β-1)+((ell-i : ℤ) : ℂ)-((d-i-1 : ℤ) : ℂ)=a+h-β-1 := by
@@ -142,9 +141,10 @@ theorem spectrum_assoc_left (u : V) (d ell : ℤ) (f : M₄ →ₗ[ℂ] ℂ)
           push_cast; ring
         rw [e1,e2] at e
         exact e.symm
-    · congr 1
+    · refine congrArg (fun s : ℂ => negOnePow ell * s) ?_
       refine Finset.sum_congr rfl fun j _ => ?_
-      congr 1
+      refine congrArg (fun s : ℂ => negOnePow j * cbz ell j *
+        Complex.exp (((ell-j : ℤ) : ℂ)*t) * s) ?_
       have e := fullCoset_shift Y₁.1 Y₂.1 f x (mode (N₂.YM u) j y) z
         (((a+d-ell-1)+h-β-1)+ell) ((b+c-h-1)-j) (d-1) t
       have e1 : ((a+d-ell-1)+h-β-1)+(ell : ℂ)-((d-1 : ℤ) : ℂ)=a+h-β-1 := by
