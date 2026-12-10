@@ -1,20 +1,3 @@
-/-
-Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Leonardo Rastelli
--/
-import VOA.AffineGeneral.F4Table
+import VOA.Maintained.Examples.AffineGeneral.F4Symm1
 
-set_option linter.style.longLine false
-
-/-!
-# Symmetry of the root graph of `𝔣₄`, `16 ≤ α < 32`
--/
-
-set_option maxRecDepth 100000
-
-namespace VOA.AffineGeneral.SCLie
-
-theorem f4RC_symm1 : ∀ α : Fin f4Data.nr, 16 ≤ α.val → α.val < 32 → ∀ β, f4Data.pairT α β ≠ 0 → f4Data.pairT β α ≠ 0 := by decide +kernel
-
-end VOA.AffineGeneral.SCLie
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

@@ -15,7 +15,47 @@ package VOA where
 
 require "leanprover-community" / "mathlib" @ git "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
-@[default_target]
 lean_lib VOA where
+  allowNonModules := true
+
+@[default_target]
+lean_lib VOAMaintained where
+  roots := #[`VOA.Maintained]
+  allowNonModules := true
+
+lean_lib VOAFoundations where
+  roots := #[`VOA.Maintained.Foundations]
+  allowNonModules := true
+
+lean_lib VOAModules where
+  roots := #[`VOA.Maintained.Modules]
+  allowNonModules := true
+
+lean_lib VOAZhu where
+  roots := #[`VOA.Maintained.Zhu]
+  allowNonModules := true
+
+lean_lib VOAContragredient where
+  roots := #[`VOA.Maintained.Contragredient]
+  allowNonModules := true
+
+lean_lib VOAIntertwining where
+  roots := #[`VOA.Maintained.Intertwining]
+  allowNonModules := true
+
+lean_lib VOALogarithmic where
+  roots := #[`VOA.Maintained.Logarithmic]
+  allowNonModules := true
+
+lean_lib VOATensorCategories where
+  roots := #[`VOA.Maintained.TensorCategories]
+  allowNonModules := true
+
+lean_lib VOACharacters where
+  roots := #[`VOA.Maintained.Characters]
+  allowNonModules := true
+
+lean_lib VOAExamples where
+  roots := #[`VOA.Maintained.Examples]
   allowNonModules := true
 

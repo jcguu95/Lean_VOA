@@ -13,7 +13,7 @@ import unicodedata
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 UMBRELLA = REPOSITORY_ROOT / "VOA.lean"
 SOURCE_ROOT = REPOSITORY_ROOT / "VOA"
-ALLOWED_AXIOM_FILE = SOURCE_ROOT / "Foundations" / "AffineLie.lean"
+ALLOWED_AXIOM_FILE = SOURCE_ROOT / "Maintained" / "Foundations" / "Foundations" / "AffineLie.lean"
 FORBIDDEN_TOKENS = frozenset(
     {"sorry", "admit", "native_decide", "stop", "implemented_by"}
 )

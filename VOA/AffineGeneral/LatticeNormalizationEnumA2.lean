@@ -1,12 +1,3 @@
-import VOA.AffineGeneral.LatticeNormalizationData
+import VOA.Maintained.Examples.AffineGeneral.LatticeNormalizationEnumA2
 
-namespace VOA.AffineGeneral.Normalization.Certificate
-
-set_option maxRecDepth 100000
-
-theorem a2_enumRoots : enumRoots a2RowsData = a2Roots := by
-  decide +kernel
-
-end VOA.AffineGeneral.Normalization.Certificate
-
-#print axioms VOA.AffineGeneral.Normalization.Certificate.a2_enumRoots
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

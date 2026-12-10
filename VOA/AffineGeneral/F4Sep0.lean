@@ -1,20 +1,3 @@
-/-
-Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Leonardo Rastelli
--/
-import VOA.AffineGeneral.F4Table
+import VOA.Maintained.Examples.AffineGeneral.F4Sep0
 
-set_option linter.style.longLine false
-
-/-!
-# Root separation for `𝔣₄`, `0 ≤ α < 16`
--/
-
-set_option maxRecDepth 100000
-
-namespace VOA.AffineGeneral.SCLie
-
-theorem f4RC_sep0 : ∀ α : Fin f4Data.nr, 0 ≤ α.val → α.val < 16 → ∀ β, α ≠ β → ∃ γ, f4Data.pairT γ α ≠ f4Data.pairT γ β := by decide +kernel
-
-end VOA.AffineGeneral.SCLie
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

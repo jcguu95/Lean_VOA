@@ -1,20 +1,3 @@
-/-
-Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Leonardo Rastelli
--/
-import VOA.AffineGeneral.G2Table
+import VOA.Maintained.Examples.AffineGeneral.G2Hbe1
 
-set_option linter.style.longLine false
-
-/-!
-# Coroot action on root vectors of `𝔤₂`, `4 ≤ α < 8`
--/
-
-set_option maxRecDepth 100000
-
-namespace VOA.AffineGeneral.SCLie
-
-theorem g2RC_hbe1 : ∀ α : Fin g2Data.nr, 4 ≤ α.val → α.val < 8 → ∀ β, zeroL (brL g2T (hL g2T g2Data α) (eL g2Data β) ++ scale (-(g2Data.pairT α β)) (eL g2Data β)) = true := by decide +kernel
-
-end VOA.AffineGeneral.SCLie
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/
