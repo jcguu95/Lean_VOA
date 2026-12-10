@@ -90,9 +90,12 @@ theorem exp_mul_prodLift (x : P₁.carrier) (y : P₂.carrier) (α₁ α₂ ℓ�
 /-- The open strip `{0 < Re u < 2π Im τ}`. -/
 def strip (τ : UpperHalfPlane) : Set ℂ := {u | 0 < u.re ∧ u.re < 2 * Real.pi * τ.im}
 
-theorem isOpen_strip (τ : UpperHalfPlane) : IsOpen (strip τ) :=
-  (isOpen_lt continuous_const Complex.continuous_re).inter
-    (isOpen_lt Complex.continuous_re continuous_const)
+theorem isOpen_strip (τ : UpperHalfPlane) : IsOpen (strip τ) := by
+  change IsOpen {u : ℂ | 0 < u.re ∧ u.re < 2 * Real.pi * τ.im}
+  exact (isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := fun u : ℂ => u.re)
+    continuous_const Complex.continuous_re).inter
+    (isOpen_lt (f := fun u : ℂ => u.re) (g := fun _ : ℂ => 2 * Real.pi * τ.im)
+      Complex.continuous_re continuous_const)
 
 theorem convex_strip (τ : UpperHalfPlane) : Convex ℝ (strip τ) :=
   (convex_halfSpace_re_gt 0).inter (convex_halfSpace_re_lt _)
@@ -274,7 +277,7 @@ theorem cell_eqOn {G G' : ℂ → ℂ} {τ : UpperHalfPlane} (c : ℂ)
   have h1 : DifferentiableOn ℂ (fun u => G' (u / τ)) (cell τ) :=
     hG'.comp (differentiable_id.div_const _).differentiableOn fun u hu => hu.2
   have h2 : DifferentiableOn ℂ (fun u => c * G u) (cell τ) :=
-    (hG.mono fun u hu => hu.1).const_mul c
+    (hG.mono (show cell τ ⊆ strip τ from fun u hu => hu.1)).const_mul c
   obtain ⟨u₀, hu₀⟩ := hUne
   have hev : (fun u => G' (u / τ)) =ᶠ[𝓝 u₀] fun u => c * G u :=
     Filter.eventually_of_mem (hU.mem_nhds hu₀) heq

@@ -373,7 +373,9 @@ theorem bracketCoeff_shift (α n : ℂ) {i t : ℕ} (hit : i ≤ t) :
     bracketCoeff α n (t - i) =
       coeff (t - i) (expA α * exponentialUnitPower (-n - t - 1) * exponentialUnit ^ i) := by
   rw [bracketCoeff, mul_assoc, ← unitPower_add_nat, ← expA]
-  congr 3
+  apply congrArg (fun F : PowerSeries ℂ => coeff (t - i) F)
+  apply congrArg (fun F : PowerSeries ℂ => expA α * F)
+  apply congrArg exponentialUnitPower
   push_cast [Nat.cast_sub hit]
   ring
 

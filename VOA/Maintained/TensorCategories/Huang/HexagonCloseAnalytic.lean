@@ -170,8 +170,12 @@ theorem prodCoef_eq_zero_of_bot (J : ProductSpace F X Y Z T) (d : FourPointTest 
 /-- The right half of the unit disc. -/
 def halfDisc : Set ℂ := {z | ‖z‖ < 1 ∧ 0 < z.re}
 
-theorem isOpen_halfDisc : IsOpen halfDisc :=
-  (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_re)
+theorem isOpen_halfDisc : IsOpen halfDisc := by
+  change IsOpen {z : ℂ | ‖z‖ < 1 ∧ 0 < z.re}
+  exact (isOpen_lt (f := fun z : ℂ => ‖z‖) (g := fun _ : ℂ => (1 : ℝ))
+    continuous_norm continuous_const).inter
+    (isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := fun z : ℂ => z.re)
+      continuous_const continuous_re)
 
 theorem convex_halfDisc : Convex ℝ halfDisc := by
   have h : halfDisc = Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 < z.re} := by
@@ -218,10 +222,14 @@ theorem differentiableOn_iterC (I : IterateSpace F X Y Z T) (d : FourPointTest X
   have hεR : ε < R := by rw [hε, hR]; linarith
   have hR1 : R < 1 := by rw [hR]; linarith [hz₀.1]
   set U : Set ℂ := {z | ε < ‖z‖ ∧ ‖z‖ < R ∧ 0 < z.re} with hU
-  have hUo : IsOpen U :=
-    ((isOpen_lt continuous_const continuous_norm).inter
-      ((isOpen_lt continuous_norm continuous_const).inter
-        (isOpen_lt continuous_const continuous_re)))
+  have hUo : IsOpen U := by
+    change IsOpen {z : ℂ | ε < ‖z‖ ∧ ‖z‖ < R ∧ 0 < z.re}
+    exact (isOpen_lt (f := fun _ : ℂ => ε) (g := fun z : ℂ => ‖z‖)
+      continuous_const continuous_norm).inter
+      ((isOpen_lt (f := fun z : ℂ => ‖z‖) (g := fun _ : ℂ => R)
+        continuous_norm continuous_const).inter
+        (isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := fun z : ℂ => z.re)
+          continuous_const continuous_re))
   have hz₀U : z₀ ∈ U := ⟨by rw [hε]; linarith, by rw [hR]; linarith [hz₀.1], hz₀.2⟩
   have hsum : Summable fun w => ‖iterCoef F I d w‖ *
       (ε ^ (w - d.α - d.β).re + R ^ (w - d.α - d.β).re) * C := by
@@ -277,9 +285,14 @@ theorem differentiableOn_prodC (J : ProductSpace F X Y Z T) (d : FourPointTest X
   have hb1 : b < 1 := by rw [hb]; linarith
   set U : Set ℂ := {z | 1 + a < ‖1 + z‖ ∧ ‖1 + z‖ < 1 + b ∧ 0 < z.re} with hU
   have hc1 : Continuous fun z : ℂ => ‖1 + z‖ := (continuous_const.add continuous_id).norm
-  have hUo : IsOpen U :=
-    ((isOpen_lt continuous_const hc1).inter
-      ((isOpen_lt hc1 continuous_const).inter (isOpen_lt continuous_const continuous_re)))
+  have hUo : IsOpen U := by
+    change IsOpen {z : ℂ | 1 + a < ‖1 + z‖ ∧ ‖1 + z‖ < 1 + b ∧ 0 < z.re}
+    exact (isOpen_lt (f := fun _ : ℂ => 1 + a) (g := fun z : ℂ => ‖1 + z‖)
+      continuous_const hc1).inter
+      ((isOpen_lt (f := fun z : ℂ => ‖1 + z‖) (g := fun _ : ℂ => 1 + b)
+        hc1 continuous_const).inter
+        (isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := fun z : ℂ => z.re)
+          continuous_const continuous_re))
   have hz₀U : z₀ ∈ U := ⟨by rw [ha]; linarith, by rw [hb]; linarith, hz₀.2⟩
   have hsum : Summable fun w => ‖prodCoef F J d w‖ *
       ((1 + a) ^ (d.δ - d.α - w).re + (1 + b) ^ (d.δ - d.α - w).re) * C := by

@@ -136,7 +136,7 @@ theorem eis_mem_RatSub (j : ℕ) : eis j ∈ RatSub := by
     ext k
     rw [coeff_pc, Polynomial.coeff_monomial]
     change c2 (eis j) p k = _
-    simp only [eis, c2_mk2]
+    simp only [eis, c2_mk2, Finsupp.single_apply]
 
 /-! ## The spatial kernels -/
 
