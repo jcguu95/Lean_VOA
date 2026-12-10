@@ -192,6 +192,8 @@ theorem cpow_shift {z : ℂ} (hz : z ≠ 0) (a : ℂ) (d : ℤ) :
     z ^ (-(a + d) - 1) * z ^ (d : ℂ) = z ^ (-a - 1) := by
   rw [← Complex.cpow_add _ _ hz]; congr 1; ring
 
+set_option maxHeartbeats 4000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- The commutator identity term by term. -/
 theorem prodTermZ_commutator {Y₁ : IntertwiningModes M₁ M₅ M₄}
     {Y₂ : IntertwiningModes M₂ M₃ M₅} (hY₁ : IsIntertwiningOperator A₁ A₅ A₄ Y₁)
@@ -207,18 +209,23 @@ theorem prodTermZ_commutator {Y₁ : IntertwiningModes M₁ M₅ M₄}
             * prodTermZ Y₁ Y₂ f w₁ (mode (A₂.YM v) i w₂) w₃ (S + (m - i : ℤ))
                 (ν + (m - i : ℤ)) z₁ z₂ k := by
   unfold prodTermZ
-  rw [prodCoeff_commutator hY₁ hY₂ v m f w₁ w₂ w₃ hN₁ hN₂, add_mul, add_mul, add_mul, add_mul,
-    Finset.sum_mul, Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
-  congr 1
-  · congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have e1 : (m : ℂ) + (S - ν + k) - i = S + ((m - i : ℤ) : ℂ) - ν + k := by push_cast; ring
-    rw [e1]
-    have hp := cpow_shift hz₁ (S - ν + k) (m - i)
-    have e2 : S + ((m - i : ℤ) : ℂ) - ν + k = S - ν + k + ((m - i : ℤ) : ℂ) := by ring
-    rw [e2] at ⊢
-    rw [← hp]
-    ring
+  conv_lhs =>
+    arg 1
+    arg 1
+    rw [prodCoeff_commutator (Y₁ := Y₁) (Y₂ := Y₂)
+      hY₁ hY₂ v m f w₁ w₂ w₃ hN₁ hN₂ (S - ν + k) (ν - k)]
+  simp only [add_mul, Finset.sum_mul]
+  apply congrArg₂ (fun (a b : ℂ) => a + b)
+  · apply congrArg₂ (fun (a b : ℂ) => a + b)
+    · rfl
+    · refine Finset.sum_congr rfl fun i _ => ?_
+      have e1 : (m : ℂ) + (S - ν + k) - i = S + ((m - i : ℤ) : ℂ) - ν + k := by push_cast; ring
+      rw [e1]
+      have hp := cpow_shift hz₁ (S - ν + k) (m - i)
+      have e2 : S + ((m - i : ℤ) : ℂ) - ν + k = S - ν + k + ((m - i : ℤ) : ℂ) := by ring
+      rw [e2] at ⊢
+      rw [← hp]
+      ring
   · refine Finset.sum_congr rfl fun i _ => ?_
     have e1 : (m : ℂ) + (ν - k) - i = ν + ((m - i : ℤ) : ℂ) - k := by push_cast; ring
     have e3 : S + ((m - i : ℤ) : ℂ) - (ν + ((m - i : ℤ) : ℂ)) + k = S - ν + k := by ring
