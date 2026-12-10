@@ -178,8 +178,7 @@ instance : (homG (D := D)).Linear ℂ where
   map_smul {Y Y'} f c := by
     apply ModuleCat.hom_ext; apply LinearMap.ext; intro (h : hS Y)
     simp only [ModuleCat.hom_smul, LinearMap.smul_apply, homG_map_apply, Linear.comp_smul, map_smul]
-    change (hL Y').symm (c • ((hL Y) h ≫ f)) = c • (hL Y').symm ((hL Y) h ≫ f)
-    exact map_smul _ _ _
+    rfl
 
 end HomG
 
