@@ -157,10 +157,12 @@ theorem countable_cpow_eq (p : ℕ) (hp : 1 < p) (x : ℂ) :
     rw [← Complex.ofReal_natCast, ← Complex.ofReal_log (Nat.cast_nonneg _)]
     exact Complex.ofReal_ne_zero.2 (Real.log_pos (by exact_mod_cast hp)).ne'
   by_cases hx : x = 0
-  · convert Set.countable_empty
-    ext s
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, hx]
-    exact (cpow_ne_zero_iff.2 (Or.inl hp0))
+  · have hempty : {s : ℂ | (p : ℂ) ^ (-(2 * s)) = x} = ∅ := by
+      ext s
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, hx]
+      exact (cpow_ne_zero_iff.2 (Or.inl hp0))
+    rw [hempty]
+    exact Set.countable_empty
   · refine (Set.countable_range fun k : ℤ =>
       -(Complex.log x + k * (2 * Real.pi * I)) / (2 * Complex.log p)).mono ?_
     intro s hs
