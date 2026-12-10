@@ -729,8 +729,7 @@ theorem charge_cont : ContinuousAt vermaBSACharge 1 := by
 set_option maxHeartbeats 2000000 in
 theorem weight_cont (N : ℕ) : ContinuousAt (vermaBSAWeight N) 1 := by
   unfold vermaBSAWeight
-  exact (continuousAt_const.div (continuousAt_const.mul continuousAt_id) (by norm_num)).sub
-    continuousAt_const
+  fun_prop (disch := norm_num)
 
 end Cont
 
