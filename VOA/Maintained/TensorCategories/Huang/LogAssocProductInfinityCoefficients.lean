@@ -70,7 +70,7 @@ theorem logCoeff_productInfinityRow (r γ : ℂ) (k : ℕ) :
     rw [if_pos ⟨n,hn⟩]
     have hμ : a+γ-β=(a+r-β)+(n:ℂ) := by linear_combination -hn
     conv_lhs => rw [hμ]
-    simp_rw [exCoeff_of_eq,Polynomial.coeff_monomial]
+    simp_rw [exCoeff_of_eq,Polynomial.coeff_monomial,Finsupp.single_apply]
     have hc (l : ℕ) : PowerSeries.coeff n (H l)=
         f (Y₁.1 (a+γ-β-1) l x (Y₂.1 (b+c-γ-1) 0 y z)) := by
       simp only [H,productInfinitySeries,PowerSeries.coeff_mk]

@@ -9,6 +9,9 @@ namespace VOA.Huang.LogAssocExpansion
 open VOA.Huang.FrobeniusLog VOA.Huang.AssocExpansion VOA.Huang.LogRemovalCoeff
 open scoped Topology
 
+private theorem eventuallyEq_zero_map (f g : ℂ → ℂ) (l : Filter ℂ)
+    (h : (fun t => f (g t)) =ᶠ[l] 0) : f =ᶠ[Filter.map g l] 0 := h
+
 /-- The literal branch chart from the product overlap to infinity coordinates. -/
 noncomputable def productInfinityChart (t : ℂ) : ℂ := -Complex.log (1+Complex.exp t)
 
@@ -45,18 +48,18 @@ theorem infinity_zero_of_chart_zero {F : ℂ → ℂ} (hF : HasLogExp halfPlane 
   obtain ⟨t₀,ht₀⟩ := overlapDomain_nonempty
   have hev : (fun t => E.eval (productInfinityChart t)) =ᶠ[𝓝 t₀] 0 :=
     Filter.eventually_of_mem (isOpen_overlapDomain.mem_nhds ht₀) fun t ht => by
-      dsimp only
-      rw [← hE (productInfinityChart t) (productInfinityChart_mem_halfPlane ht)]
-      exact hzero t ht
-  have hev' : E.eval =ᶠ[𝓝 (productInfinityChart t₀)] 0 := by
-    rw [← productInfinityChart_map_nhds ht₀]
-    exact hev
+      change E.eval (productInfinityChart t)=0
+      exact (hE (productInfinityChart t) (productInfinityChart_mem_halfPlane ht)).symm.trans
+        (hzero t ht)
+  have hev' : E.eval =ᶠ[𝓝 (productInfinityChart t₀)] 0 :=
+    (congrArg (fun l : Filter ℂ => E.eval =ᶠ[l] 0)
+      (productInfinityChart_map_nhds ht₀)).mp
+      (eventuallyEq_zero_map E.eval productInfinityChart (𝓝 t₀) hev)
   have hd : DifferentiableOn ℂ E.eval halfPlane := fun σ hσ =>
     (E.hasDerivAt_eval hσ).differentiableAt.differentiableWithinAt
   have hez := (hd.analyticOnNhd isOpen_halfPlane).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     isPreconnected_halfPlane (productInfinityChart_mem_halfPlane ht₀) hev'
   intro σ hσ
-  rw [hE σ hσ]
-  exact hez hσ
+  exact (hE σ hσ).trans (hez hσ)
 
 end VOA.Huang.LogAssocExpansion
