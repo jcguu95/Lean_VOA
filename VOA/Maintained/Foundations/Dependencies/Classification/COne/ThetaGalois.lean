@@ -277,6 +277,8 @@ theorem weilIdx_modEq {N : ℕ} (hN : 0 < N) (μ : ℤ) :
   simp only [weilIdx, Int.toNat_of_nonneg h1]
   exact Int.mod_modEq _ _
 
+set_option maxHeartbeats 4000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **G3 reduction**: the theta Galois law follows from the finite Weil Galois law. -/
 theorem thetaGaloisLaw_of_weilGaloisLaw (hW : WeilGaloisLaw) : ThetaGaloisLaw := by
   intro n₀ r t M hr ht hdiv h24 ℓ hℓ ℓ' hℓ' γ h00 h11 h01 h10 τ hτ
@@ -296,9 +298,16 @@ theorem thetaGaloisLaw_of_weilGaloisLaw (hW : WeilGaloisLaw) : ThetaGaloisLaw :=
   -- the Galois law for `F`
   have hF : weilVec N μ (mobius γ τ) =
       (jacobiSym (2 * (N : ℤ)) ℓ : ℂ) * weilVec N (ℓ * μ) τ := by
-    rw [← weilVec_congr N (weilIdx_modEq hN μ), hT, hR]
-    congr 1
-    exact weilVec_congr N ((weilIdx_modEq hN μ).mul_left _) τ
+    calc
+      weilVec N μ (mobius γ τ)
+          = weilVec N (weilIdx hN μ : ℕ) (mobius γ τ) :=
+        (weilVec_congr N (weilIdx_modEq hN μ) (mobius γ τ)).symm
+      _ = ∑ j : Fin (2 * N), A (weilIdx hN μ) j * weilVec N (j : ℕ) τ := hT
+      _ = (jacobiSym (2 * (N : ℤ)) ℓ : ℂ) *
+          weilVec N ((ℓ : ℤ) * ((weilIdx hN μ : ℕ) : ℤ)) τ := hR
+      _ = (jacobiSym (2 * (N : ℤ)) ℓ : ℂ) * weilVec N (ℓ * μ) τ :=
+        congrArg (fun x : ℂ => (jacobiSym (2 * (N : ℤ)) ℓ : ℂ) * x)
+          (weilVec_congr N ((weilIdx_modEq hN μ).mul_left (ℓ : ℤ)) τ)
   -- the Jacobi symbol
   have hJ : jacobiSym (2 * (N : ℤ)) ℓ = jacobiSym (2 * (t : ℤ)) ℓ := by
     have hrℓ : (r : ℤ).gcd ℓ = 1 := by

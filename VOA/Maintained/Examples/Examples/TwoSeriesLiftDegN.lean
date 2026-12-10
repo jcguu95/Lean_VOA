@@ -552,7 +552,7 @@ theorem decomp_monomial (n N : ℕ) (hn : 1 ≤ n) (i : ℕ) (c : ℂ) (j : ℕ)
   rcases Nat.lt_or_ge N i with hi | hi
   · refine ⟨0, Submodule.zero_mem _, Polynomial.monomial (i - (N + 1))
       (c • PowerSeries.coeff j (tSer ^ n)), fun l => ?_, ?_⟩
-    · rw [Polynomial.coeff_monomial]
+    · rw [Polynomial.coeff_monomial, Finsupp.single_apply]
       split_ifs
       · exact Submodule.smul_mem _ c (Submodule.subset_span ⟨j, rfl⟩)
       · exact Submodule.zero_mem _
