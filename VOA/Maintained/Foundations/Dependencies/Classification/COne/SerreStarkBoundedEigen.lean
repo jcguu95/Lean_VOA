@@ -147,6 +147,7 @@ theorem norm_sq_lt_of_upOp_eigen {N r t : ℕ} {ψ : DirichletCharacter ℂ r} (
         have := (Nat.dvd_add_right this).1 (by rwa [add_comm] at h)
         exact hp.one_lt.ne' (Nat.dvd_one.1 this)
       have hu0 : 1 + j * N ≠ 0 := by omega
+      simp only [padicValNat]
       rw [padicValNat.mul (Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hn₀.ne')
         (pow_ne_zero _ hu0), padicValNat.mul (pow_ne_zero _ hp.ne_zero) hn₀.ne',
         padicValNat.prime_pow, padicValNat.pow _ _, padicValNat.eq_zero_of_not_dvd hu]
