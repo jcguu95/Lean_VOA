@@ -142,7 +142,8 @@ theorem WM_mem_gensM : WM m hm ∈ gensM m hm := Or.inr rfl
 
 theorem omW_mem (j : ℤ) (hj : 0 ≤ j) : (M1P m hm).smul (ωM m hm) j (WM m hm) ∈ TM m hm := by
   have hWT : WM m hm ∈ TM m hm := by
-    have := Submodule.subset_span (R := ℂ) (IsIterProd.step (W := M1P m hm) _ (WM_mem_gensM m hm) 1
+    have := Submodule.subset_span (R := ℂ)
+      (s := {x | IsIterProd (M1P m hm) (gensM m hm) x}) (IsIterProd.step (W := M1P m hm) _ (WM_mem_gensM m hm) 1
       le_rfl _ IsIterProd.vacuum)
     rwa [show (-(1 : ℤ)) = -1 from rfl, (M1P m hm).smul_vacuum_neg_one] at this
   rcases (show j = 0 ∨ j = 1 ∨ (2 ≤ j ∧ j ≤ 5) ∨ 6 ≤ j by omega) with rfl | rfl | ⟨h2, h5⟩ | h6
