@@ -144,9 +144,12 @@ theorem ψ_injective (α : ℂ) : Function.Injective (F.ψ α) := by
   | add z z' _ _ h h' => rw [map_add, h, h', add_zero]
 
 theorem ψ_surjective (α : ℂ) : Function.Surjective (F.ψ α) := by
-  haveI := N.finrank α
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (Subspace.dual_finrank_eq).symm).mp (F.ψ_injective α)
+  letI : FiniteDimensional ℂ (N.weight α) := N.finrank α
+  have hdim : Module.finrank ℂ (N.weight α) =
+      Module.finrank ℂ (Dual ℂ (N.weight α)) :=
+    Subspace.dual_finrank_eq.symm
+  have hinj : Function.Injective (F.ψ α) := F.ψ_injective α
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj
 
 theorem Φ_surjective : Function.Surjective F.Φ := by
   intro f
