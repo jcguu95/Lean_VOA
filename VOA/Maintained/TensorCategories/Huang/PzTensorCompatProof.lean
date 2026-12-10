@@ -369,23 +369,29 @@ theorem coefFun_assoc_left_holds (hV : StronglyRational W)
   have l2 : n - (x.α₁ + (β : ℂ) - ((ℓ : ℤ) : ℂ) - 1) - x.α₂
       = n - x.α₁ - x.α₂ - β + ℓ + 1 := by ring
   rw [l1, l2, key]
-  congr 1
-  · congr 1
+  apply congrArg₂ (fun (a b : ℂ) => a - b)
+  · apply congrArg₂ (fun (a b : ℂ) => a - b)
     · refine Finset.sum_congr rfl fun i _ => ?_
-      congr 1
+      apply congrArg (fun a : ℂ => negOnePow i * cbz ℓ i * a)
       refine finsum_congr fun s => ?_
-      congr 2
-      ring
-    · congr 1
+      apply congrArg (fun a : ℂ => coeff s (binPS (i : ℤ)) * a)
+      apply congrArg₂ (fun (F : ℂ → ℂ) (μ : ℂ) => logCoeff overlapDomain F μ k)
+      · with_reducible rfl
+      · ring
+    · apply congrArg (fun a : ℂ => negOnePow ℓ * a)
       refine Finset.sum_congr rfl fun i _ => ?_
-      congr 1
+      apply congrArg (fun a : ℂ => negOnePow i * cbz ℓ i * a)
       refine finsum_congr fun s => ?_
-      congr 2
-      ring
-  · congr 1
+      apply congrArg (fun a : ℂ => coeff s (binPS (ℓ - i)) * a)
+      apply congrArg₂ (fun (F : ℂ → ℂ) (μ : ℂ) => logCoeff overlapDomain F μ k)
+      · with_reducible rfl
+      · ring
+  · apply congrArg (fun a : ℂ => negOnePow ℓ * a)
     refine Finset.sum_congr rfl fun j _ => ?_
-    congr 2
-    push_cast; ring
+    apply congrArg (fun a : ℂ => negOnePow j * cbz ℓ j * a)
+    apply congrArg₂ (fun (F : ℂ → ℂ) (μ : ℂ) => logCoeff overlapDomain F μ k)
+    · simp only [Int.cast_natCast]
+    · push_cast; ring
 
 /-! ## Sign and summation helpers -/
 
