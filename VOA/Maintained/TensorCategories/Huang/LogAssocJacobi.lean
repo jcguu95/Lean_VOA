@@ -62,8 +62,8 @@ theorem prodTermZ_commutator {Y₁ : IntertwiningModes M₁ M₅ M₄}
   unfold prodTermZ
   rw [prodCoeff_commutator hY₁ hY₂ v m f w₁ w₂ w₃ hN₁ hN₂, add_mul, add_mul, add_mul, add_mul,
     Finset.sum_mul, Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
-  congr 1
-  · congr 1
+  refine congrArg₂ (fun x y : ℂ => x + y) ?_ ?_
+  · refine congrArg₂ (fun x y : ℂ => x + y) rfl ?_
     refine Finset.sum_congr rfl fun i _ => ?_
     have e1 : (m : ℂ) + (S - ν + k) - i = S + ((m - i : ℤ) : ℂ) - ν + k := by push_cast; ring
     rw [e1]

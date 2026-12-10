@@ -107,10 +107,13 @@ theorem formPiece_injective (B : W.InvariantForm) (hB : B.leftRadical = ⊥) (a 
 /-- Finite adjoint weights make the nondegenerate weight pairing an equivalence. -/
 def formPieceEquiv (B : W.InvariantForm) (hB : B.leftRadical = ⊥) (a : ℂ) :
     (unitLog W).weight a ≃ₗ[ℂ] Dual ℂ ((unitLog W).weight a) := by
-  letI := (unitLog W).finrank a
-  exact LinearEquiv.ofBijective (formPiece B a) ⟨formPiece_injective B hB a,
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      (Subspace.dual_finrank_eq.symm)).mp (formPiece_injective B hB a)⟩
+  letI : FiniteDimensional ℂ ((unitLog W).weight a) := (unitLog W).finrank a
+  have hdim : Module.finrank ℂ ((unitLog W).weight a) =
+      Module.finrank ℂ (Dual ℂ ((unitLog W).weight a)) := Subspace.dual_finrank_eq.symm
+  have hsurj : Function.Surjective (formPiece B a) :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp
+      (formPiece_injective B hB a)
+  exact LinearEquiv.ofBijective (formPiece B a) ⟨formPiece_injective B hB a, hsurj⟩
 
 /-- The genuine restricted-dual linear equivalence defined by the invariant form. -/
 def formEquiv (B : W.InvariantForm) (hB : B.leftRadical = ⊥) :
