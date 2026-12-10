@@ -57,7 +57,7 @@ def export(output,mode):
  paths={r["path"] for r in records}|{mpath(a["entry_module"]).as_posix() for a in m["areas"]}|{"VOA/Maintained.lean"}
  if mode=="closure":
   paths|={r["original_path"] for r in records}|{"VOA/Compatibility.lean"}
- paths|={"maintenance/nine-areas.json","maintenance/nine-areas-boundaries.json","lean-toolchain","lake-manifest.json","lakefile.lean","scripts/check_repository.py","scripts/maintenance/nine_areas.py","docs/refactor/nine-areas.zh-TW.md"}
+ paths|={"LICENSE","maintenance/nine-areas.json","maintenance/nine-areas-boundaries.json","lean-toolchain","lake-manifest.json","lakefile.lean","scripts/check_repository.py","scripts/maintenance/nine_areas.py","docs/refactor/nine-areas.zh-TW.md"}
  bodies={p:(ROOT/p).read_bytes() for p in sorted(paths)}
  umbrella="import VOA.Maintained"+chr(10)
  if mode=="closure":umbrella+="import VOA.Compatibility"+chr(10)
