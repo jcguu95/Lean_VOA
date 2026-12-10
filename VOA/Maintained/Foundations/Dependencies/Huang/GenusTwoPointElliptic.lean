@@ -34,6 +34,7 @@ theorem lambertTerm_bound (c : ℕ → ℂ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r <
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hq _) (norm_nonneg _))
     (by linarith) hden
 
+set_option maxHeartbeats 1000000 in
 theorem analyticAt_lambertTail_zero (c : ℕ → ℂ) {r : ℝ}
     (hr0 : 0 < r) (hr1 : r < 1)
     (hc : Summable (fun n => ‖c n‖ * r ^ (n + 1))) :
