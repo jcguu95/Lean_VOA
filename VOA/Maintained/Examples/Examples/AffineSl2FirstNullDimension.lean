@@ -66,7 +66,8 @@ theorem rank_add_one_of_simple_root {ι K : Type*} [Fintype ι] [DecidableEq ι]
     (hd : M.det.derivative.eval z ≠ 0) :
     (evaluate M z).rank + 1 = Fintype.card ι := by
   have h := (evaluate M z).mulVecLin.finrank_range_add_finrank_ker
-  rw [finrank_ker_of_simple_root M z hz hd, Module.finrank_pi] at h
+  rw [finrank_ker_of_simple_root M z hz hd, Module.finrank_pi,
+    Matrix.finrank_range_mulVecLin] at h
   exact h
 
 end
