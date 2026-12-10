@@ -371,7 +371,7 @@ theorem integral_fareySum_le {y : ℝ} (hy0 : 0 < y) (hy : y ≤ 1 / 4) :
   rw [← hQdef]
   have hint : ∀ c ∈ Finset.Icc 1 Q, IntervalIntegrable
       (fun x => ∑ a ∈ Finset.Icc (0 : ℤ) c, fareyPiece Q y c a x) MeasureTheory.volume 0 1 :=
-    fun c hc => (integrable_finset_sum _ fun a _ =>
+    fun c hc => (integrable_finsetSum _ fun a _ =>
       integrable_fareyPiece Q hy0 (Finset.mem_Icc.1 hc).1 a).intervalIntegrable
   rw [intervalIntegral.integral_finsetSum hint]
   have hterm : ∀ c ∈ Finset.Icc 1 Q, ∫ x in (0 : ℝ)..1, ∑ a ∈ Finset.Icc (0 : ℤ) c,
