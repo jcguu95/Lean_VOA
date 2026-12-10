@@ -132,8 +132,8 @@ theorem phiE_psum_gen (σ : Perm (Fin 4)) (k : ℕ) :
   rw [psum, map_sum]
   simp only [map_pow, phiE_ell_gen, _root_.smul_pow]
   rw [← Finset.smul_sum]
-  congr 1
-  exact Equiv.sum_comp σ (fun i => ell i ^ k)
+  exact congrArg (fun p : P3 => sgnC σ ^ k • p)
+    (Equiv.sum_comp σ (fun i => ell i ^ k))
 
 theorem phiE_rot2_I3 : phiE (octHom transposition) I3 = -I3 := by
   have hI3 : I3 = (24 : ℂ)⁻¹ • psum 3 := by
