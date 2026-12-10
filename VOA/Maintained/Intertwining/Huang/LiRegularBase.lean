@@ -1,4 +1,4 @@
-import VOA.Huang.LiConverseResidue
+import VOA.Maintained.Foundations.Dependencies.Huang.LiConverseResidue
 
 /-! # Opposite mode systems and the full-dual action `Y*` (Li's regular representation, I)
 

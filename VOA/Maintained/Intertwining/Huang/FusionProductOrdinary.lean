@@ -1,5 +1,5 @@
 import VOA.Maintained.Intertwining.Huang.FusionProductDecomposition
-import VOA.Classification.COne.AssociativityFinal
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.AssociativityFinal
 
 /-! # Finite decomposition of ordinary targets
 

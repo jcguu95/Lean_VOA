@@ -1,7 +1,7 @@
 import VOA.Maintained.Characters.Huang.VerlindeEigen
 import VOA.Maintained.Characters.Huang.VerlindeRhoTrace
-import VOA.Huang.HuangODEContra
-import VOA.Huang.LWBottomRecovery
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEContra
+import VOA.Maintained.Foundations.Dependencies.Huang.LWBottomRecovery
 
 /-!
 # The central modular matrix from contragredient trace parity

@@ -1,5 +1,5 @@
 import VOA.Maintained.Intertwining.Huang.LiRegularComm
-import VOA.Huang.LiConverseZhuLaws
+import VOA.Maintained.Foundations.Dependencies.Huang.LiConverseZhuLaws
 
 /-! # Functionals vanishing on `O(M)` are lowest-weight vectors of the regular representation
 

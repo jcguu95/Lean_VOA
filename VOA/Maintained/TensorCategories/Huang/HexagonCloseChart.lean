@@ -1,4 +1,4 @@
-import VOA.Huang.HuangODEIterPoint
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterPoint
 import VOA.Maintained.Characters.Huang.FrobeniusFundamental
 
 /-! # Hexagon closure: Möbius charts for Fuchsian equations (VOA-free), part 1

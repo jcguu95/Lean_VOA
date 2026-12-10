@@ -6,7 +6,7 @@ Authors: Fedor K. Popov
 import VOA.Maintained.TensorCategories.Huang.AssocConverseFinite
 import VOA.Maintained.TensorCategories.Huang.PzTensorDecomp
 import VOA.Maintained.Modules.Classification.COne.ABDWeakAdmissibleComplete
-import VOA.Classification.COne.AdmissibleOrdinaryBridge
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.AdmissibleOrdinaryBridge
 
 /-!
 # Converse associativity reduced to product-channel independence

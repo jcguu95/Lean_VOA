@@ -1,5 +1,5 @@
 import VOA.Maintained.Modules.Modules.C2RigidContraClose
-import VOA.Classification.COne.PlusRat2DualPerp
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.PlusRat2DualPerp
 
 /-!
 # McRae's route: annihilators between a graded weak module and its contragredient

@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocFivePointDual
-import VOA.Huang.HuangODEThreeSepRing
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeSepRing
 
 /-!
 # Coefficients of ring elements times normalized three-intertwiner series

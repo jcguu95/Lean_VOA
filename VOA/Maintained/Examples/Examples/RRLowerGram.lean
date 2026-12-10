@@ -7,7 +7,7 @@ import VOA.Maintained.Examples.Examples.RRLowerPartition
 import VOA.Maintained.Examples.Examples.LeeYangSingular
 import VOA.Maintained.Examples.Examples.VirasoroSimple
 import VOA.Maintained.Examples.Examples.VirasoroVermaQuotientDimensions
-import VOA.Classification.COne.VirComposition
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.VirComposition
 
 /-!
 # The residual as a Gram-rank statement for the Verma module `M(-22/5, 0)`

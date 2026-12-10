@@ -1,6 +1,6 @@
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEIterPointMain
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEProductMain
-import VOA.Huang.HuangODEIterPoint
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterPoint
 
 /-! Actual logarithmic coset coefficients have convergent collision-point
 Frobenius expansions. All scalar coefficients come from true logarithmic

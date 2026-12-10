@@ -1,5 +1,5 @@
 import VOA.Maintained.Intertwining.Huang.LiFusionInduced
-import VOA.Huang.GenusOneLiTopFull
+import VOA.Maintained.Foundations.Dependencies.Huang.GenusOneLiTopFull
 
 /-! # Faithfulness of a complete family of simple Zhu modules
 

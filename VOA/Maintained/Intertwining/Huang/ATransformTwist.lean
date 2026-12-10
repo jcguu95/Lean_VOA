@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Intertwining.Huang.ATransformComul
-import VOA.Huang.LiConverseExtract
+import VOA.Maintained.Foundations.Dependencies.Huang.LiConverseExtract
 
 /-!
 # The opposite intertwining operator and its opposite Jacobi identity (A-transform, part 2)

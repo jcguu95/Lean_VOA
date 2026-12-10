@@ -1,4 +1,4 @@
-import VOA.Huang.HuangODEIterPointAlg
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterPointAlg
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEProductAlgebra
 
 /-! Collision differentiation retains the next logarithmic coefficient.

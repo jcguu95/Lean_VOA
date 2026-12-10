@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.MatrixCoeff
-import VOA.Huang.FuchsianODE
+import VOA.Maintained.Foundations.Dependencies.Huang.FuchsianODE
 import VOA.Maintained.Intertwining.Huang.FusionC2
 
 /-!

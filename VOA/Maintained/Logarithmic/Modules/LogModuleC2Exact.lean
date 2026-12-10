@@ -1,4 +1,4 @@
-import VOA.Huang.BuhlSpanningMain
+import VOA.Maintained.Foundations.Dependencies.Huang.BuhlSpanningMain
 import Mathlib.RingTheory.Finiteness.Finsupp
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 

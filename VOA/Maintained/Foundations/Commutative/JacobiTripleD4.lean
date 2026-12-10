@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Foundations.Commutative.JacobiTriple
-import VOA.DeligneAudit.DeligneCharacterD4Theta
+import VOA.Maintained.Foundations.Dependencies.DeligneAudit.DeligneCharacterD4Theta
 
 /-!
 # The two-variable Jacobi triple product for the D₄ theta measure

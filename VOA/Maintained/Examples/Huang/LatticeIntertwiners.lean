@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Intertwining.Huang.Intertwining
-import VOA.Classification.COne.LatticeModulesIrred
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.LatticeModulesIrred
 
 /-!
 # Lattice intertwining operators among the `V_{L+λ}`

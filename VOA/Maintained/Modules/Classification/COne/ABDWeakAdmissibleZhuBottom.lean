@@ -1,5 +1,5 @@
 import VOA.Maintained.Modules.Classification.COne.ABDWeakAdmissibleNormal
-import VOA.Classification.COne.C2WindowDetectsZhuSpectrum
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.C2WindowDetectsZhuSpectrum
 import Mathlib.Data.Int.LeastGreatest
 
 /-! Uniform Zhu bounds for ordinary modules supported in one integral coset. -/

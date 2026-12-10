@@ -1,6 +1,6 @@
 import VOA.Maintained.Logarithmic.Modules.LogModuleC1Parts
 import VOA.Maintained.TensorCategories.Modules.LogTensorPzSimpleHomFinite
-import VOA.Huang.HuangODEDual
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEDual
 
 /-! Actual generalized dual-C1 weight reduction.
 The genuine contragredient's C1 cutoff gives a finite positive-mode reduction

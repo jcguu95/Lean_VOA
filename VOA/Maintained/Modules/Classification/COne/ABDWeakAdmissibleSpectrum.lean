@@ -1,5 +1,5 @@
-import VOA.Classification.COne.PlusSplittingLocalFinite
-import VOA.Classification.COne.AdmissibleOrdinaryBridge
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.PlusSplittingLocalFinite
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.AdmissibleOrdinaryBridge
 import Mathlib.Algebra.Order.Floor.Ring
 
 /-!

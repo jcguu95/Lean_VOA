@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Examples.Huang.LatticeFusion
-import VOA.Huang.LWBottomRecovery
+import VOA.Maintained.Foundations.Dependencies.Huang.LWBottomRecovery
 import VOA.Maintained.Modules.Modules.FZBimodule
 
 /-!

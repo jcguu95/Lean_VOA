@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.RepPackagingAbelian
-import VOA.Huang.BraidRibbonRealization
+import VOA.Maintained.Foundations.Dependencies.Huang.BraidRibbonRealization
 
 /-! Finite semisimplicity and the precise modular-data label dictionary. -/
 set_option linter.style.longLine false

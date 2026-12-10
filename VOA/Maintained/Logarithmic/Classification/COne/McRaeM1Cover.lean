@@ -1,4 +1,4 @@
-import VOA.Classification.COne.OrbMcRaeMain
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.OrbMcRaeMain
 
 /-!
 # McRae's route: projective covers from finite-length projectives

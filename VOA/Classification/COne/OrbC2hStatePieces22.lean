@@ -1,23 +1,3 @@
-import VOA.Classification.COne.OrbC2hAssemble
-import VOA.Classification.COne.OrbC2hStateBatch22_2
-import VOA.Classification.COne.OrbC2hStateBatch22_3
-import VOA.Classification.COne.OrbC2hStateNode18
-import VOA.Classification.COne.OrbC2hBounded
-set_option maxSynthPendingDepth 3
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option Elab.async false
-set_option linter.style.longLine false
-namespace VOA.Classification.COne.OrbC2h
-open VOA VOA.LatGen VOA.LatGen.Triplet VOA.SparseRational PlusC2Eval PlusUnitary
-  PlusC2 OrbC2c OrbC2e OrbC2f OrbC2g LatMod
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.OrbC2hStatePieces22
 
-def node22Pieces : List (SectorVector × SectorVector) := [(node22Piece0Input, node22Piece0Output), (node22Piece1Input, node22Piece1Output), (node22Piece2Input, node22Piece2Output), (node22Piece3Input, node22Piece3Output), (node22Piece4Input, node22Piece4Output), (node22Piece5Input, node22Piece5Output), (node22Piece6Input, node22Piece6Output), (node22Piece7Input, node22Piece7Output), (node22Piece8Input, node22Piece8Output), (node22Piece9Input, node22Piece9Output), (node22Piece10Input, node22Piece10Output), (node22Piece11Input, node22Piece11Output), (node22Piece12Input, node22Piece12Output), (node22Piece13Input, node22Piece13Output), (node22Piece14Input, node22Piece14Output), (node22Piece15Input, node22Piece15Output), (node22Piece16Input, node22Piece16Output), (node22Piece17Input, node22Piece17Output), (node22Piece18Input, node22Piece18Output), (node22Piece19Input, node22Piece19Output), (node22Piece20Input, node22Piece20Output), (node22Piece21Input, node22Piece21Output), (node22Piece22Input, node22Piece22Output), (node22Piece23Input, node22Piece23Output), (node22Piece24Input, node22Piece24Output), (node22Piece25Input, node22Piece25Output), (node22Piece26Input, node22Piece26Output), (node22Piece27Input, node22Piece27Output), (node22Piece28Input, node22Piece28Output), (node22Piece29Input, node22Piece29Output), (node22Piece30Input, node22Piece30Output), (node22Piece31Input, node22Piece31Output), (node22Piece32Input, node22Piece32Output), (node22Piece33Input, node22Piece33Output), (node22Piece34Input, node22Piece34Output), (node22Piece35Input, node22Piece35Output), (node22Piece36Input, node22Piece36Output), (node22Piece37Input, node22Piece37Output), (node22Piece38Input, node22Piece38Output), (node22Piece39Input, node22Piece39Output), (node22Piece40Input, node22Piece40Output), (node22Piece41Input, node22Piece41Output), (node22Piece42Input, node22Piece42Output), (node22Piece43Input, node22Piece43Output), (node22Piece44Input, node22Piece44Output), (node22Piece45Input, node22Piece45Output), (node22Piece46Input, node22Piece46Output), (node22Piece47Input, node22Piece47Output), (node22Piece48Input, node22Piece48Output), (node22Piece49Input, node22Piece49Output), (node22Piece50Input, node22Piece50Output), (node22Piece51Input, node22Piece51Output), (node22Piece52Input, node22Piece52Output), (node22Piece53Input, node22Piece53Output), (node22Piece54Input, node22Piece54Output), (node22Piece55Input, node22Piece55Output), (node22Piece56Input, node22Piece56Output), (node22Piece57Input, node22Piece57Output), (node22Piece58Input, node22Piece58Output), (node22Piece59Input, node22Piece59Output)]
-
-theorem node22Pieces_input : VectorCertificate (node22Pieces.flatMap Prod.fst) node18 := by decide +kernel
-
-theorem node22Pieces_each : ∀ p ∈ node22Pieces,
-    (V2m 4 four_ge_one).smul (EP 4 four_ge_one) (-4) (evaluate p.1) = evaluate p.2 := by
-  simp only [node22Pieces, List.mem_cons, List.mem_singleton, forall_eq_or_imp, forall_eq]
-  exact ⟨node22Piece0_value, node22Piece1_value, node22Piece2_value, node22Piece3_value, node22Piece4_value, node22Piece5_value, node22Piece6_value, node22Piece7_value, node22Piece8_value, node22Piece9_value, node22Piece10_value, node22Piece11_value, node22Piece12_value, node22Piece13_value, node22Piece14_value, node22Piece15_value, node22Piece16_value, node22Piece17_value, node22Piece18_value, node22Piece19_value, node22Piece20_value, node22Piece21_value, node22Piece22_value, node22Piece23_value, node22Piece24_value, node22Piece25_value, node22Piece26_value, node22Piece27_value, node22Piece28_value, node22Piece29_value, node22Piece30_value, node22Piece31_value, node22Piece32_value, node22Piece33_value, node22Piece34_value, node22Piece35_value, node22Piece36_value, node22Piece37_value, node22Piece38_value, node22Piece39_value, node22Piece40_value, node22Piece41_value, node22Piece42_value, node22Piece43_value, node22Piece44_value, node22Piece45_value, node22Piece46_value, node22Piece47_value, node22Piece48_value, node22Piece49_value, node22Piece50_value, node22Piece51_value, node22Piece52_value, node22Piece53_value, node22Piece54_value, node22Piece55_value, node22Piece56_value, node22Piece57_value, node22Piece58_value, node22Piece59_value, by simp⟩
-end VOA.Classification.COne.OrbC2h
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

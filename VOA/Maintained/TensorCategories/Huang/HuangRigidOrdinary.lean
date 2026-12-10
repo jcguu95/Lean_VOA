@@ -1,7 +1,7 @@
 import VOA.Maintained.TensorCategories.Huang.HuangRigidG1
 import VOA.Maintained.TensorCategories.Huang.HuangRigidAbstract
 import VOA.Maintained.TensorCategories.Huang.RepPackagingAssembly
-import VOA.Huang.ZhuModData
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuModData
 
 /-!
 # Huang's rigidity theorem for the category of ordinary modules

@@ -1,5 +1,5 @@
 import VOA.Maintained.Intertwining.Huang.LiFusionTopFaithful
-import VOA.Huang.GenusOneLiSeparation
+import VOA.Maintained.Foundations.Dependencies.Huang.GenusOneLiSeparation
 
 /-! # Reducing top separation to the classical module Zhu identities
 

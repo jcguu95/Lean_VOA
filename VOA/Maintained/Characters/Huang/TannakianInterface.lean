@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.TannakianAlgebra
-import VOA.Classification.COne.Inputs
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.Inputs
 
 /-!
 # The VOA-side inputs of `ITannakian`, and the assembly

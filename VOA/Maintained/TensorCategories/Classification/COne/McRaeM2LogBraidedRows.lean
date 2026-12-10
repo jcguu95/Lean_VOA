@@ -1,7 +1,7 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocCompletedIterate
 import VOA.Maintained.TensorCategories.Huang.LogAssocCompletedProduct
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEProductMain
-import VOA.Huang.CommutativityAnalytic
+import VOA.Maintained.Foundations.Dependencies.Huang.CommutativityAnalytic
 
 /-! # Completed logarithmic iterates and products at two free branches
 

@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Intertwining.Huang.FusionTop
-import VOA.Classification.COne.Statement
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.Statement
 
 /-!
 # `C₂`-cofinite modules have finite-dimensional `M/O(M)`; finiteness of fusion rules

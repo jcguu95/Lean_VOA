@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.TensorCategories.Huang.PzTensorHatBridge
-import VOA.Huang.HuangODEContra
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEContra
 
 /-!
 # The first iterate intertwiner `𝒴₄` from a `τ`-module of compatible functions

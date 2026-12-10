@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.VerlindeEigenMatrix
-import VOA.Huang.PentagonCloseEdges
+import VOA.Maintained.Foundations.Dependencies.Huang.PentagonCloseEdges
 
 /-!
 # Splitting Huang's Cor. 4.7 into a genus-one and a genus-zero input

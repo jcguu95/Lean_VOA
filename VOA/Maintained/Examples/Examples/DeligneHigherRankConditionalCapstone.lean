@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Examples.Examples.DeligneWeightwiseHilbertCapstone
-import VOA.DeligneAudit.C2PresentationOfFreeness
+import VOA.Maintained.Foundations.Dependencies.DeligneAudit.C2PresentationOfFreeness
 
 /-!
 # Conditional classical freeness for the higher-rank Deligne series

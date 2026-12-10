@@ -3,7 +3,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
-import VOA.Huang.SPinning
+import VOA.Maintained.Foundations.Dependencies.Huang.SPinning
 import VOA.Maintained.TensorCategories.Huang.HuangRigidG1
 import VOA.Maintained.Characters.Huang.HuangModularityAlgebra
 import VOA.Maintained.Characters.Modularity.GNProp8PBW

@@ -1,6 +1,6 @@
 import VOA.Maintained.Logarithmic.Classification.COne.McRaeM1Cover
 import VOA.Maintained.Modules.Classification.COne.ABDWeakAdmissibleComplete
-import VOA.Classification.COne.PlusSplittingLocalFinite
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.PlusSplittingLocalFinite
 import VOA.Maintained.Logarithmic.Classification.COne.PlusFiniteLengthCyclic
 
 /-!

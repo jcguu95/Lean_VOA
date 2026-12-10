@@ -1,4 +1,4 @@
-import VOA.Huang.HuangODEProduct
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEProduct
 import VOA.Maintained.Characters.Modularity.SubexpClosure
 
 /-! A genuinely coupled logarithmic derivative chain lies in one finite

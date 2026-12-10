@@ -1,4 +1,4 @@
-import VOA.Huang.GenusOneG1fSeparation
+import VOA.Maintained.Foundations.Dependencies.Huang.GenusOneG1fSeparation
 
 /-!
 # (G1) and Huang's Prop. 5.1 (zig-zag nonvanishing)

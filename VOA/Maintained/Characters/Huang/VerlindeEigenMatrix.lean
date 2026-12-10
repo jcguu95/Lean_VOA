@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.VerlindeVacuumFusion
-import VOA.Huang.ModuleC2Main
+import VOA.Maintained.Foundations.Dependencies.Huang.ModuleC2Main
 
 /-!
 # Huang's §4.5–§5.2: the endgame of "S diagonalises the fusion matrices"

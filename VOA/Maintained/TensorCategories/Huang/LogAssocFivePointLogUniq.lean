@@ -1,4 +1,4 @@
-import VOA.Huang.PentagonCloseUniq
+import VOA.Maintained.Foundations.Dependencies.Huang.PentagonCloseUniq
 
 /-! Genuine generalized power-log series have unique coefficients on a
 positive real interval. Every logarithmic polynomial is retained; overlapping

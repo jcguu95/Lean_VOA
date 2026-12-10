@@ -2,7 +2,7 @@ import VOA.Maintained.TensorCategories.Classification.COne.McRaeM2SimpleRepresen
 import VOA.Maintained.TensorCategories.Classification.COne.McRaeM2EnoughInjectives
 import VOA.Maintained.TensorCategories.Classification.COne.McRaeM2RestrictedLength
 import VOA.Maintained.TensorCategories.Modules.LogTensorPzSimpleHomFinite
-import VOA.Classification.COne.McRaeO1FinitePhi
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.McRaeO1FinitePhi
 
 /-! # Finite length of the actual maximal compatible tensor-dual module
 

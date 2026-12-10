@@ -1,4 +1,4 @@
-import VOA.Classification.COne.C2LevelFinite
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.C2LevelFinite
 
 /-!
 # Buhl spanning for arbitrary weak cyclic modules

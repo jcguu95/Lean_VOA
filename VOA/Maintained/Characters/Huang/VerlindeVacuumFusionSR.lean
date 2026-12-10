@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Characters.Huang.VerlindeVacuumFusion
-import VOA.Huang.GenusOneG1fSkew
+import VOA.Maintained.Foundations.Dependencies.Huang.GenusOneG1fSkew
 import VOA.Maintained.Characters.Huang.VerlindeRhoPairing
 import VOA.Maintained.Contragredient.Modules.SelfDualContragredient
 

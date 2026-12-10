@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Foundations.Commutative.FourTriangular
-import VOA.DeligneAudit.A2CharacterStarChain
+import VOA.Maintained.Foundations.Dependencies.DeligneAudit.A2CharacterStarChain
 
 /-!
 # `FourTriangular` for the A₂ star chain

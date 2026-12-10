@@ -1,2 +1,3 @@
-import VOA.Classification.COne.OrbC2hVirSeedCache0
-import VOA.Classification.COne.OrbC2hVirSeedPart7
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.OrbC2hVirSeedCache1
+
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

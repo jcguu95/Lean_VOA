@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.HexagonCloseChart3
-import VOA.Huang.CommutativityAnalytic
+import VOA.Maintained.Foundations.Dependencies.Huang.CommutativityAnalytic
 
 /-! # Hexagon closure: Möbius charts for Fuchsian equations (VOA-free), part 4
 

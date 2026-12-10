@@ -1,4 +1,4 @@
-import VOA.Classification.COne.PlusFiniteLengthTransfer
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.PlusFiniteLengthTransfer
 
 /-!
 # Finite length for cyclic weak modules over C₂-cofinite VOAs

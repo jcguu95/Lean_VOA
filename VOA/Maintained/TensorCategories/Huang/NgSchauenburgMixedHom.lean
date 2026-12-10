@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.NgSchauenburgMixedIndicators
-import VOA.Huang.ReconstructionPairing
+import VOA.Maintained.Foundations.Dependencies.Huang.ReconstructionPairing
 
 /-! # Hom spaces between mixed central objects
 

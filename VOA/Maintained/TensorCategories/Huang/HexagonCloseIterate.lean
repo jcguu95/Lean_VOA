@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.HexagonCloseProduct
-import VOA.Huang.BraidingTranslate
+import VOA.Maintained.Foundations.Dependencies.Huang.BraidingTranslate
 
 /-! # Hexagon closure: the iterate side `It(M ∘ (c_{X,Y} × 1))` as a continued iterate of `M`
 

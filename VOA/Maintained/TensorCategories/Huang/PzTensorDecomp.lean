@@ -6,7 +6,7 @@ Authors: Fedor K. Popov
 import VOA.Maintained.TensorCategories.Huang.PzTensorHL6
 import VOA.Maintained.TensorCategories.Huang.PzTensorSemisimple
 import VOA.Maintained.TensorCategories.Huang.PzTensorCommutator
-import VOA.Huang.ModuleC2Main
+import VOA.Maintained.Foundations.Dependencies.Huang.ModuleC2Main
 import VOA.Maintained.Characters.Modularity.LowestWeightExistence
 
 /-!

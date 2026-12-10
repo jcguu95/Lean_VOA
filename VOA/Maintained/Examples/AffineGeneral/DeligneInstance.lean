@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Examples.AffineGeneral.SimpleQuotient
-import VOA.DeligneAudit.A2CurrentJetSurjectivity
+import VOA.Maintained.Foundations.Dependencies.DeligneAudit.A2CurrentJetSurjectivity
 import VOA.Maintained.Foundations.Filtered.GeneratorCurrentLiSpanning
 
 /-!

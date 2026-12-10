@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Classification.COne.McRaeM2FiniteHomSocle
-import VOA.Classification.COne.AdmissibleOrdinaryFinite
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.AdmissibleOrdinaryFinite
 import VOA.Maintained.Characters.Modularity.StronglyRationalFamily
 import VOA.Maintained.TensorCategories.Modules.LogTensorFinLength
 

@@ -5,7 +5,7 @@ Authors: Fedor K. Popov
 -/
 import VOA.Maintained.TensorCategories.Huang.ZhuRepRibbonPivotal
 import VOA.Maintained.TensorCategories.Huang.ZhuRepSConj
-import VOA.Huang.DLNBridgeGalois
+import VOA.Maintained.TensorCategories.Dependencies.Huang.DLNBridgeGalois
 import VOA.Maintained.Characters.Huang.HuangModularityQDim
 
 /-!

@@ -4,8 +4,8 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.TensorCategories.Huang.PzTensorDecomp
-import VOA.Huang.ZhuFiniteIrr
-import VOA.Huang.ZhuSemisimple
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuFiniteIrr
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuSemisimple
 import VOA.Maintained.Zhu.Modules.ZhuVermaAnArchDLM3PBWAxiom
 
 /-!

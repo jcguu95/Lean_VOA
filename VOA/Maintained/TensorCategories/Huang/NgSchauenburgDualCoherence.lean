@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.NgSchauenburgRotation
-import VOA.Huang.DeligneTrace
+import VOA.Maintained.Foundations.Dependencies.Huang.DeligneTrace
 
 /-! # Uniqueness of dual comparisons
 

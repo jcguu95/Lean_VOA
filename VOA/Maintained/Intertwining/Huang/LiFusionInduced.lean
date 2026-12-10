@@ -1,4 +1,4 @@
-import VOA.Huang.ZhuSemisimple
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuSemisimple
 import VOA.Maintained.Zhu.Modules.ZhuVermaAnArchHL0
 
 /-! # The rational descent step in Li's converse

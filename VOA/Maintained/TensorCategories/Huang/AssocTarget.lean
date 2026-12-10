@@ -3,7 +3,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
-import VOA.Huang.ModuleC2Main
+import VOA.Maintained.Foundations.Dependencies.Huang.ModuleC2Main
 
 /-!
 # The associativity target (statement only)

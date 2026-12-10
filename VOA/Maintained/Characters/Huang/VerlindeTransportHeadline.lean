@@ -5,7 +5,7 @@ Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.VerlindeTransportGenusZero
 import VOA.Maintained.Characters.Huang.VerlindeRhoComplete
-import VOA.Classification.COne.MainVerlindeEigen
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.MainVerlindeEigen
 
 /-!
 # Huang's Thm 5.2 from the genus-one transport input alone

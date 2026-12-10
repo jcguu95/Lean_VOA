@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.VerlindeTransportSplit
-import VOA.Huang.PentagonCloseMain
+import VOA.Maintained.Foundations.Dependencies.Huang.PentagonCloseMain
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-!

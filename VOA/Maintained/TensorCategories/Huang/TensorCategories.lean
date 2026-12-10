@@ -10,7 +10,7 @@ import Mathlib.CategoryTheory.Preadditive.Schur
 import Mathlib.CategoryTheory.Preadditive.Biproducts
 import Mathlib.Algebra.Group.AddChar
 import VOA.Maintained.Examples.Huang.LatticeFusion
-import VOA.Classification.COne.RankOneTheta
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.RankOneTheta
 
 /-!
 # Tensor-category foundations for Huang's theorem

@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
 import VOA.Maintained.Examples.AffineGeneral.RootSpaceSimple
-import VOA.Moonshine.LatticeMorphRigid
-import VOA.Moonshine.LatticeGradedDim
-import VOA.Moonshine.TrialitySl2
+import VOA.Maintained.Foundations.Dependencies.Moonshine.LatticeMorphRigid
+import VOA.Maintained.Foundations.Dependencies.Moonshine.LatticeGradedDim
+import VOA.Maintained.Foundations.Dependencies.Moonshine.TrialitySl2
 
 /-!
 # The weight-one Lie algebra of a lattice VOA is simple

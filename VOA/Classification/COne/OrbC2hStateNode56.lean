@@ -1,22 +1,3 @@
-import VOA.Classification.COne.OrbC2hBounded
-import VOA.Classification.COne.OrbC2hAssemble
-import VOA.Classification.COne.OrbC2hNine
-set_option maxSynthPendingDepth 3
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option Elab.async false
-set_option linter.style.longLine false
-namespace VOA.Classification.COne.OrbC2h
-open VOA VOA.LatGen VOA.LatGen.Triplet VOA.SparseRational PlusC2Eval PlusUnitary
-  PlusC2 OrbC2c OrbC2e OrbC2f OrbC2g LatMod
-def node56_sector0 : RawPoly ℕ := []
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.OrbC2hStateNode56
 
-def node56_sector1 : RawPoly ℕ := []
-
-def node56 : SectorVector := [(-1, node56_sector0), (1, node56_sector1)]
-theorem node56_check : VectorCertificate (neutralBoundS JR (11) nineData) node56 := by decide +kernel
-
-theorem node56_value : (V2m 4 four_ge_one).smul (ls 4 JR) (11) (evaluate nineData) = evaluate node56 :=
-  neutralBound_value JR (11) nineData node56 node56_check
-
-end VOA.Classification.COne.OrbC2h
+/-! Generated compatibility import. The maintained source is in VOA/Maintained. -/

@@ -1,7 +1,7 @@
 import VOA.Maintained.TensorCategories.Huang.TensorCatSpectrum
-import VOA.Huang.HuangODEThreeConvergence
-import VOA.Huang.HuangODEThreeAlgebra
-import VOA.Huang.HuangODEThreeC1
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeConvergence
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeAlgebra
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeC1
 
 /-! # From local joint coefficient bounds to five-point sewing
 

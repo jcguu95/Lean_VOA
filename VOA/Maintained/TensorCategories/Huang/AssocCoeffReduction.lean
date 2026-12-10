@@ -3,7 +3,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
-import VOA.Huang.HuangODEIterPoint
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterPoint
 import VOA.Maintained.TensorCategories.Huang.LogRemovalCoeff
 
 /-!

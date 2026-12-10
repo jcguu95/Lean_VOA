@@ -1,7 +1,7 @@
 import VOA.Maintained.TensorCategories.Classification.COne.McRaeM2Graded
 import VOA.Maintained.Logarithmic.Classification.COne.McRaeM1Main
-import VOA.Classification.COne.AdmissibleOrdinaryC2
-import VOA.Classification.COne.PlusRat2DualSwap
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.AdmissibleOrdinaryC2
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.PlusRat2DualSwap
 
 /-!
 # McRae's route: finite-length weak modules of a `C₂`-cofinite VOA are graded

@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEProductFinite
-import VOA.Huang.HuangODEIterPointAlg
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterPointAlg
 
 /-! Generalized-weight Jacobi descent at the product collision point.
 Multiplication by (1-X)^totalLevel cancels every collision pole in the

@@ -1,4 +1,4 @@
-import VOA.Huang.HuangODEThreeSepRing
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeSepRing
 
 /-! Coupled logarithmic inner Euler chains over the actual regular bidisc
 coefficient ring. The successor log component remains present at every step;

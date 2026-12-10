@@ -3,7 +3,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
-import VOA.Classification.COne.FeiginFuchsLower
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.FeiginFuchsLower
 
 /-!
 # Orders of the Kac factors at the Lee–Yang point `t = 2/5` of the vacuum curve

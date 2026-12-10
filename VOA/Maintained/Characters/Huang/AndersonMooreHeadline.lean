@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Characters.Huang.AndersonMooreMain
-import VOA.Classification.COne.MainCurrent
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.MainCurrent
 
 /-!
 # The Gannon–Rayhaun headline with the Anderson–Moore input discharged

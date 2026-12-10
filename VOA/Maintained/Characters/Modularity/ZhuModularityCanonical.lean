@@ -6,10 +6,10 @@ Authors: Leonardo Rastelli, Fedor K. Popov
 import VOA.Maintained.Characters.Modularity.GNProp8PBW
 import VOA.Maintained.Characters.Modularity.ZhuStronglyRational
 import VOA.Maintained.Characters.Modularity.LowestWeightExistence
-import VOA.Classification.COne.McRaeO1FinitePhi
+import VOA.Maintained.Foundations.Dependencies.Classification.COne.McRaeO1FinitePhi
 import VOA.Maintained.Examples.Examples.ZhuInstantiation
 import VOA.Maintained.Examples.Examples.TrivialRationalityLattice
-import VOA.Huang.ZhuSemisimple
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuSemisimple
 import VOA.Maintained.Modules.Modules.StronglyRational
 
 /-!

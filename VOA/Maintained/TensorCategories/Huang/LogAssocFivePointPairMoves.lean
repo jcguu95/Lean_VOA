@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocFivePointPairModes
-import VOA.Huang.HuangODEThreeSepPairRing
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeSepPairRing
 
 /-!
 # The five moves of the pair (blow-up) chart

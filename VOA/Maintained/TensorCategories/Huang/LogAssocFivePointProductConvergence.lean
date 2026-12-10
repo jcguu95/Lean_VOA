@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocFivePointJointGrowth
-import VOA.Huang.HuangODEThreeGrowth
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeGrowth
 
 /-! Absolute double convergence and genuine Fubini for every original log
 coefficient and the full finite logarithmic polynomial. -/

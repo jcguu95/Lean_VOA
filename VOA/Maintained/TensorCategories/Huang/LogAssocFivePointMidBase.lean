@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocFivePointC1Induction
-import VOA.Huang.HuangODEThreeSepMidRing
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeSepMidRing
 
 /-!
 # The middle (iterate-in-product) shape as a normalized three-slot series

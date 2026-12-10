@@ -1,4 +1,4 @@
-import VOA.Huang.HuangODEModes
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEModes
 import VOA.Maintained.TensorCategories.Modules.LogTensorPzJacobiModes
 
 /-! Genuine Huang mode relations for logarithmic coefficients.

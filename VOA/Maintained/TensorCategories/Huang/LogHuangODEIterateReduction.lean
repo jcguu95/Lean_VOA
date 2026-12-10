@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogHuangODEProductFinite
-import VOA.Huang.HuangODEIterate
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEIterate
 
 /-! Genuine generalized-weight regular reduction for logarithmic iterates.
 All four moves use full Jacobi and truncation of the actual log coefficients.

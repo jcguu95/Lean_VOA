@@ -5,7 +5,7 @@ Authors: Leonardo Rastelli, Fedor K. Popov
 -/
 import VOA.Maintained.TensorCategories.Modules.LogTensorArOppModes
 import VOA.Maintained.TensorCategories.Modules.LogTensorPzJacobiModes
-import VOA.Huang.LiConverseExtract
+import VOA.Maintained.Foundations.Dependencies.Huang.LiConverseExtract
 
 /-! # Genuine opposite Jacobi for generalized logarithmic modules
 

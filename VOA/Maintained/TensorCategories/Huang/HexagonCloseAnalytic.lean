@@ -1,4 +1,4 @@
-import VOA.Huang.BraidRibbonHexagon
+import VOA.Maintained.Foundations.Dependencies.Huang.BraidRibbonHexagon
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Analytic.IsolatedZeros

@@ -1,5 +1,5 @@
 import VOA.Maintained.TensorCategories.Huang.LogAssocFivePointSpectrum
-import VOA.Huang.HuangODEThreeConvergence
+import VOA.Maintained.Foundations.Dependencies.Huang.HuangODEThreeConvergence
 
 /-! Genuine summability and Fubini for the literal two-weight logarithmic
 pentagon arrays. Actual finite generalized spectra reduce full complex

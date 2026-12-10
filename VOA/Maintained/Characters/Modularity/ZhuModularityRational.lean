@@ -3,7 +3,7 @@ Copyright (c) 2026 Leonardo Rastelli and Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Leonardo Rastelli
 -/
-import VOA.Huang.ZhuSemisimple
+import VOA.Maintained.Foundations.Dependencies.Huang.ZhuSemisimple
 import VOA.Maintained.Characters.Modularity.ZhuStronglyRational
 
 /-!
