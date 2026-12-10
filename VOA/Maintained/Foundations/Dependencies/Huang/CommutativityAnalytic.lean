@@ -203,8 +203,10 @@ theorem analyticOnNhd_iterValue_upper (hV : StronglyRational W) (i₁ : P₁.IsI
         (α₁ + α₂ - 1 - R.h) (x - 1) 1) {x | 0 < x.im ∧ ‖x - 1‖ < 1} := by
   have hS := analyticOnNhd_iterSeries hV i₁ i₂ i₃ i₄ hY₃ hYt h₁ h₂ h₃ hf
   have hopen : IsOpen {x : ℂ | 0 < x.im ∧ ‖x - 1‖ < 1} :=
-    (isOpen_lt continuous_const Complex.continuous_im).inter
-      (isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const)
+    (show IsOpen {x : ℂ | 0 < x.im} from
+      isOpen_lt continuous_const Complex.continuous_im).inter
+      (show IsOpen {x : ℂ | ‖x - 1‖ < 1} from
+        isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const)
   intro x hx
   have hmodel : AnalyticAt ℂ (fun x : ℂ => (x - 1) ^ (-(α₁ + α₂ - 1 - R.h) - 1)
       * ∑' p : ℕ, iterCoeff Y₃ Yt f w₂ w₁ w₃ ((α₁ + α₂ - 1 - R.h) - p)
@@ -486,8 +488,10 @@ theorem analyticOnNhd_iterValue_slit (hV : StronglyRational W) {P₁ P₂ P₃ P
         (α₁ + α₂ - 1 - R.h) (x - 1) 1) {x | ‖x - 1‖ < 1 ∧ 1 < x.re} := by
   have hS := analyticOnNhd_iterSeries hV i₁ i₂ i₃ i₄ hY₃ hYt h₁ h₂ h₃ hf
   have hopen : IsOpen {x : ℂ | ‖x - 1‖ < 1 ∧ 1 < x.re} :=
-    (isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const).inter
-      (isOpen_lt continuous_const Complex.continuous_re)
+    (show IsOpen {x : ℂ | ‖x - 1‖ < 1} from
+      isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const).inter
+      (show IsOpen {x : ℂ | 1 < x.re} from
+        isOpen_lt continuous_const Complex.continuous_re)
   intro x hx
   have hmodel : AnalyticAt ℂ (fun x : ℂ => (x - 1) ^ (-(α₁ + α₂ - 1 - R.h) - 1)
       * ∑' p : ℕ, iterCoeff Y₃ Yt f w₂ w₁ w₃ ((α₁ + α₂ - 1 - R.h) - p)
