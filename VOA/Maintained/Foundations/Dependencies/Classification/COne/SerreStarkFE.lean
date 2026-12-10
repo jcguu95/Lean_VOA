@@ -172,7 +172,7 @@ theorem axisFn_inv {N : ℕ} (hN : 0 < N) (f : ℂ → ℂ) {x : ℝ} (hx : 0 < 
   have hpos : 0 ≤ Real.sqrt N / 2 * x := by positivity
   have e3 : ((Real.sqrt N / 2 * x : ℝ) : ℂ) ^ (1 / 2 : ℂ) =
       (((Real.sqrt N / 2 * x) ^ (1 / 2 : ℝ) : ℝ) : ℂ) := by
-    rw [Complex.ofReal_cpow hpos]; push_cast; rfl
+    rw [Complex.ofReal_cpow hpos]; push_cast
   rw [e3, Real.mul_rpow (by positivity) hx.le, feRoot]
   have hne : (((Real.sqrt N / 2) ^ (1 / 2 : ℝ) * x ^ (1 / 2 : ℝ) : ℝ) : ℂ) ≠ 0 := by
     rw [Complex.ofReal_ne_zero]
