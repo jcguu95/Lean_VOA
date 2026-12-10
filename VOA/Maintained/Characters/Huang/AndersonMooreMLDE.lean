@@ -240,7 +240,8 @@ theorem slashInv_S_apply {G : Type*} [FunLike G ℍ ℂ] {k : ℤ} [SlashInvaria
   rw [SL_slash_apply, UpperHalfPlane.modular_S_smul, ModularGroup.denom_S] at h
   have hz0 : z ≠ 0 := ne_zero_of_mem_imGT hz
   have hm : -1 / z ∈ imGT 0 := neg_one_div_mem_imGT hz
-  rw [ofComplex_apply_of_im_pos hm, ofComplex_apply_of_im_pos hz]
+  rw [ofComplex_apply_of_im_pos (show 0 < (-1 / z).im from hm),
+    ofComplex_apply_of_im_pos (show 0 < z.im from hz)]
   have he : (UpperHalfPlane.mk (-(⟨z, hz⟩ : ℍ) : ℂ)⁻¹
       (by simpa using (⟨z, hz⟩ : ℍ).im_inv_neg_coe_pos) : ℍ) = ⟨-1 / z, hm⟩ := by
     ext; simp [neg_div, inv_neg]
@@ -262,7 +263,8 @@ theorem slashInv_T_apply {G : Type*} [FunLike G ℍ ℂ] {k : ℤ} [SlashInvaria
     rw [ModularGroup.denom_apply, ModularGroup.T]; simp
   rw [hd, _root_.one_zpow, mul_one] at h
   have hm : z + 1 ∈ imGT 0 := add_one_mem_imGT hz
-  rw [ofComplex_apply_of_im_pos hm, ofComplex_apply_of_im_pos hz, ← h]
+  rw [ofComplex_apply_of_im_pos (show 0 < (z + 1).im from hm),
+    ofComplex_apply_of_im_pos (show 0 < z.im from hz), ← h]
   congr 1
   ext; simp [add_comm]
 
