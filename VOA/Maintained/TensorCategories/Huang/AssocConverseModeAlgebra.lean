@@ -116,12 +116,14 @@ theorem single_mem_of_mode_stable {ι : Type v} [Finite ι]
         rw [← Pi.single_smul, ← Pi.single_smul]
         have he : FreeAlgebra.ι ℂ (a, m) • x = mode ((R i).isMod.YM a) m x :=
           congrArg (fun g : Module.End ℂ (R i).carrier => g x)
-            (FreeAlgebra.lift_ι_apply _ _)
+            (FreeAlgebra.lift_ι_apply (R := ℂ)
+              (fun am : 𝒱 × ℤ => mode ((R i).isMod.YM am.1) am.2) (a, m))
         rw [he]
       change p (Pi.single i (Pi.single b (mode ((R i).isMod.YM a) m x))) l k = _
       rw [he, p.map_smul]
       exact congrArg (fun g : Module.End ℂ (R l).carrier => g (p (Pi.single i (Pi.single b x)) l k))
-        (FreeAlgebra.lift_ι_apply _ _)
+        (FreeAlgebra.lift_ι_apply (R := ℂ)
+          (fun am : 𝒱 × ℤ => mode ((R l).isMod.YM am.1) am.2) (a, m))
     have hf0 := hom_eq_zero_of_not_iso (iR i) (iR l) (fun h => hli (hne i l h)) f hf
     intro x
     exact LinearMap.congr_fun hf0 x

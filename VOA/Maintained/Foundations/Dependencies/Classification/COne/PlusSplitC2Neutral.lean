@@ -78,7 +78,7 @@ theorem omega_pow_eq_zero (hm5 : 5 ≤ m) :
     rw [phi_latStateGen]
     have he : topCoeff m (2 * k) q = topCoeff m (2 * k) S := by
       dsimp [q]
-      simp only [topCoeff, coeff_smul, MvPolynomial.coeff_add, smul_eq_mul]
+      simp only [topCoeff, AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_add, smul_eq_mul]
       rw [← topCoeff, ← topCoeff, topCoeff_sigmaN, Even.neg_one_pow (even_two_mul k)]
       ring
     rw [he]

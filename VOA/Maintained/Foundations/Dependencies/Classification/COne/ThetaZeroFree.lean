@@ -44,9 +44,11 @@ def th4 (τ : ℂ) : ℂ := jacobiTheta (τ + 1)
 theorem th2_eq (τ : ℂ) :
     th2 τ = cexp (Real.pi * I * τ / 4) * jacobiTheta₂ (τ / 2) τ := by
   rw [th2, rankOneTheta_eq_jacobiTheta₂]
-  congr 1
-  · congr 1; push_cast; ring
-  · congr 1 <;> push_cast <;> ring
+  apply congrArg₂ (fun (a b : ℂ) => a * b)
+  · apply congrArg cexp
+    push_cast
+    ring
+  · apply congrArg₂ jacobiTheta₂ <;> push_cast <;> ring
 
 /-- `ϑ(z, τ + 1) = ϑ(z + ½, τ)`. -/
 theorem jacobiTheta₂_add_one_right (z τ : ℂ) :
@@ -142,21 +144,44 @@ theorem thetaProd8_T (τ : ℂ) : thetaProd8 (τ + 1) = thetaProd8 τ := by
 
 /-! ## Holomorphy and decay -/
 
+set_option profiler true in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 theorem differentiableOn_rankOneTheta_real (n₀ : ℤ) {r : ℤ} (hr : r ≠ 0) {t : ℝ} (ht : 0 < t) :
     DifferentiableOn ℂ (rankOneTheta n₀ r t) upperSet := by
   intro τ hτ
-  have hfun : rankOneTheta n₀ r t = fun z =>
-      cexp (2 * Real.pi * I * t * (n₀ : ℂ) ^ 2 * z) *
-        jacobiTheta₂ (2 * t * r * n₀ * z) (2 * t * (r : ℂ) ^ 2 * z) :=
-    funext (rankOneTheta_eq_jacobiTheta₂ n₀ r t)
-  rw [hfun]
-  refine DifferentiableAt.differentiableWithinAt ?_
-  refine ((differentiableAt_id.const_mul _).cexp).mul ?_
-  have him : 0 < (2 * t * (r : ℂ) ^ 2 * τ).im := im_two_mul_sq_mul_pos hr ht hτ
-  have hJ := (hasFDerivAt_jacobiTheta₂ (2 * t * r * n₀ * τ) him).differentiableAt
-  have hg : DifferentiableAt ℂ (fun z : ℂ => (2 * t * r * n₀ * z, 2 * t * (r : ℂ) ^ 2 * z)) τ :=
-    DifferentiableAt.prodMk (differentiableAt_id.const_mul _) (differentiableAt_id.const_mul _)
-  exact DifferentiableAt.comp (g := fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) τ hJ hg
+  let a : ℂ := 2 * (Real.pi : ℂ) * I * (t : ℂ) * (n₀ : ℂ) ^ 2
+  let b : ℂ := 2 * (t : ℂ) * (r : ℂ) * (n₀ : ℂ)
+  let c : ℂ := 2 * (t : ℂ) * (r : ℂ) ^ 2
+  have hfun : rankOneTheta n₀ r t = fun z : ℂ =>
+      cexp (a * z) * jacobiTheta₂ (b * z) (c * z) := by
+    funext z
+    rw [rankOneTheta_eq_jacobiTheta₂]
+    all_goals
+      apply congrArg₂ (fun (x y : ℂ) => x * y)
+      · apply congrArg cexp
+        dsimp [a] <;> push_cast <;> ring
+      · apply congrArg₂ jacobiTheta₂
+        · dsimp [b] <;> push_cast <;> ring
+        · dsimp [c] <;> push_cast <;> ring
+  have hExp : DifferentiableAt ℂ (fun z : ℂ => cexp (a * z)) τ :=
+    (differentiableAt_id.const_mul a).cexp
+  have him : 0 < (c * τ).im := by
+    have hArg : c * τ = 2 * t * (r : ℂ) ^ 2 * τ := by
+      dsimp [c] <;> push_cast <;> ring
+    rw [hArg]
+    exact im_two_mul_sq_mul_pos hr ht hτ
+  have hJ : DifferentiableAt ℂ (fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) (b * τ, c * τ) :=
+    (hasFDerivAt_jacobiTheta₂ (b * τ) him).differentiableAt
+  have hPair : DifferentiableAt ℂ (fun z : ℂ => (b * z, c * z)) τ :=
+    (differentiableAt_id.const_mul b).prodMk (differentiableAt_id.const_mul c)
+  have hTheta : DifferentiableAt ℂ (fun z : ℂ => jacobiTheta₂ (b * z) (c * z)) τ :=
+    DifferentiableAt.comp (f := fun z : ℂ => (b * z, c * z))
+      (g := fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) τ hJ hPair
+  have hf : DifferentiableWithinAt ℂ
+      (fun z : ℂ => cexp (a * z) * jacobiTheta₂ (b * z) (c * z)) upperSet τ :=
+    (hExp.mul hTheta).differentiableWithinAt
+  exact hf.congr (fun z _ => congrFun hfun z) (congrFun hfun τ)
+
 
 theorem differentiableOn_jacobiTheta : DifferentiableOn ℂ jacobiTheta upperSet :=
   fun _ hτ => (differentiableAt_jacobiTheta hτ).differentiableWithinAt

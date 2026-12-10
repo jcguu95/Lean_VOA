@@ -35,24 +35,44 @@ theorem rankOneTheta_add_int (n₀ : ℤ) (r t : ℕ) (τ : ℂ) (b : ℤ) :
     rwa [Int.cast_natCast] at this
   simpa using hper.int_mul b τ
 
+set_option profiler true in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 theorem differentiableOn_rankOneTheta (n₀ : ℤ) {r t : ℕ} (hr : 0 < r) (ht : 0 < t) :
     DifferentiableOn ℂ (rankOneTheta n₀ r t) upperSet := by
   intro τ hτ
-  have hfun : rankOneTheta n₀ r t = fun z =>
-      cexp (2 * Real.pi * I * (t : ℝ) * (n₀ : ℂ) ^ 2 * z) *
-        jacobiTheta₂ (2 * (t : ℝ) * (r : ℤ) * n₀ * z) (2 * (t : ℝ) * ((r : ℤ) : ℂ) ^ 2 * z) :=
-    funext (rankOneTheta_eq_jacobiTheta₂ n₀ r t)
-  rw [hfun]
-  refine DifferentiableAt.differentiableWithinAt ?_
-  refine ((differentiableAt_id.const_mul _).cexp).mul ?_
-  have him : 0 < (2 * ((t : ℕ) : ℝ) * (((r : ℕ) : ℤ) : ℂ) ^ 2 * τ).im :=
-    im_two_mul_sq_mul_pos (by exact_mod_cast hr.ne') (by exact_mod_cast ht) hτ
-  have hJ := (hasFDerivAt_jacobiTheta₂ (2 * ((t : ℕ) : ℝ) * ((r : ℕ) : ℤ) * n₀ * τ)
-    him).differentiableAt
-  have hg : DifferentiableAt ℂ (fun z : ℂ => (2 * ((t : ℕ) : ℝ) * ((r : ℕ) : ℤ) * n₀ * z,
-      2 * ((t : ℕ) : ℝ) * (((r : ℕ) : ℤ) : ℂ) ^ 2 * z)) τ :=
-    DifferentiableAt.prodMk (differentiableAt_id.const_mul _) (differentiableAt_id.const_mul _)
-  exact DifferentiableAt.comp (g := fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) τ hJ hg
+  let a : ℂ := 2 * (Real.pi : ℂ) * I * (t : ℂ) * (n₀ : ℂ) ^ 2
+  let b : ℂ := 2 * (t : ℂ) * (r : ℂ) * (n₀ : ℂ)
+  let c : ℂ := 2 * (t : ℂ) * (r : ℂ) ^ 2
+  have hfun : rankOneTheta n₀ r t = fun z : ℂ =>
+      cexp (a * z) * jacobiTheta₂ (b * z) (c * z) := by
+    funext z
+    rw [rankOneTheta_eq_jacobiTheta₂]
+    all_goals
+      apply congrArg₂ (fun (x y : ℂ) => x * y)
+      · apply congrArg cexp
+        dsimp [a] <;> push_cast <;> ring
+      · apply congrArg₂ jacobiTheta₂
+        · dsimp [b] <;> push_cast <;> ring
+        · dsimp [c] <;> push_cast <;> ring
+  have hExp : DifferentiableAt ℂ (fun z : ℂ => cexp (a * z)) τ :=
+    (differentiableAt_id.const_mul a).cexp
+  have him : 0 < (c * τ).im := by
+    have hArg : c * τ = 2 * (t : ℝ) * ((r : ℤ) : ℂ) ^ 2 * τ := by
+      dsimp [c] <;> push_cast <;> ring
+    rw [hArg]
+    exact im_two_mul_sq_mul_pos (by exact_mod_cast hr.ne') (by exact_mod_cast ht) hτ
+  have hJ : DifferentiableAt ℂ (fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) (b * τ, c * τ) :=
+    (hasFDerivAt_jacobiTheta₂ (b * τ) him).differentiableAt
+  have hPair : DifferentiableAt ℂ (fun z : ℂ => (b * z, c * z)) τ :=
+    (differentiableAt_id.const_mul b).prodMk (differentiableAt_id.const_mul c)
+  have hTheta : DifferentiableAt ℂ (fun z : ℂ => jacobiTheta₂ (b * z) (c * z)) τ :=
+    DifferentiableAt.comp (f := fun z : ℂ => (b * z, c * z))
+      (g := fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) τ hJ hPair
+  have hf : DifferentiableWithinAt ℂ
+      (fun z : ℂ => cexp (a * z) * jacobiTheta₂ (b * z) (c * z)) upperSet τ :=
+    (hExp.mul hTheta).differentiableWithinAt
+  exact hf.congr (fun z _ => congrFun hfun z) (congrFun hfun τ)
+
 
 /-- **Multiplier law of `θ_{n₀,r,t}` on `Γ₁(N)`**, `24 ∣ N`, `4 t r² ∣ N`. -/
 theorem rankOneTheta_multiplier {N : ℕ} (h24 : 24 ∣ N) (n₀ : ℤ) {r t : ℕ} (hr : 0 < r)
