@@ -54,12 +54,12 @@ def eNoLast {n k : ℕ} :
   left_inv s := by
     ext1
     simp only [Sym.map_map]
-    refine (Sym.map_congr fun v hv => ?_).trans (Sym.map_id' _)
+    refine (Sym.map_congr rfl fun v hv => ?_).trans (Sym.map_id' _)
     have hne : v ≠ Fin.last (n + 1) := fun h => s.2 (h ▸ hv)
     simp [hne]
   right_inv s := by
     simp only [Sym.map_map]
-    refine (Sym.map_congr fun v _ => ?_).trans (Sym.map_id' _)
+    refine (Sym.map_congr rfl fun v _ => ?_).trans (Sym.map_id' _)
     simp [Fin.castSucc_ne_last]
 
 theorem symSum_cons {n k : ℕ} (a : Fin n) (s : Sym (Fin n) k) :

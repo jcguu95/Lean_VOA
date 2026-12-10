@@ -39,8 +39,8 @@ section Maschke
 
 variable {G : Type} [Group G]
 
-theorem rho_comp (N : FDRep ℂ G) (a b : G) : Action.ρ N a ≫ Action.ρ N b = Action.ρ N (b * a) := by
-  rw [map_mul, End.mul_def]
+theorem rho_comp (N : FDRep ℂ G) (a b : G) : (Action.ρ N a).asHom ≫ (Action.ρ N b).asHom = (Action.ρ N (b * a)).asHom := by
+  rw [map_mul, End.mul_asHom]
 
 /-- **Maschke** for `FDRep ℂ G`: an injective morphism has an equivariant retraction. -/
 theorem exists_retraction [Finite G] {M N : FDRep ℂ G} (ι : M ⟶ N)
@@ -52,7 +52,7 @@ theorem exists_retraction [Finite G] {M N : FDRep ℂ G} (ι : M ⟶ N)
   have h0 : ι.hom ≫ r0 = 𝟙 _ := by
     apply FGModuleCat.hom_ext
     exact hr0l
-  let rr : N.V ⟶ M.V := (Fintype.card G : ℂ)⁻¹ • ∑ u : G, Action.ρ N u⁻¹ ≫ r0 ≫ Action.ρ M u
+  let rr : N.V ⟶ M.V := (Fintype.card G : ℂ)⁻¹ • ∑ u : G, (Action.ρ N u⁻¹).asHom ≫ r0 ≫ (Action.ρ M u).asHom
   refine ⟨⟨rr, fun g => ?_⟩, ?_⟩
   · simp only [rr, Linear.comp_smul, Linear.smul_comp, Preadditive.comp_sum, Preadditive.sum_comp,
       Category.assoc]
@@ -66,7 +66,7 @@ theorem exists_retraction [Finite G] {M N : FDRep ℂ G} (ι : M ⟶ N)
   · apply Action.Hom.ext
     change ι.hom ≫ rr = 𝟙 _
     simp only [rr, Linear.comp_smul, Preadditive.comp_sum]
-    have : ∀ u : G, ι.hom ≫ Action.ρ N u⁻¹ ≫ r0 ≫ Action.ρ M u = 𝟙 _ := fun u => by
+    have : ∀ u : G, ι.hom ≫ (Action.ρ N u⁻¹).asHom ≫ r0 ≫ (Action.ρ M u).asHom = 𝟙 _ := fun u => by
       rw [← Category.assoc, ← ι.comm, Category.assoc, reassoc_of% h0, rho_comp, mul_inv_cancel,
         map_one]
       rfl
@@ -183,7 +183,7 @@ def embComp (W : FDRep ℂ (AutG ω)) (k : EmbIdx ω W) : W.V ⟶ ω.obj (regObj
     (compMap ω W ((Module.finBasis ℂ W.V).coord k.1) (Module.finBasis ℂ (ω.obj regObj) k.2))
 
 theorem embComp_comm (W : FDRep ℂ (AutG ω)) (k : EmbIdx ω W) (g : AutG ω) :
-    Action.ρ W g ≫ embComp ω W k = embComp ω W k ≫ extMor ω (AutG.val ω g) regObj := by
+    (Action.ρ W g).asHom ≫ embComp ω W k = embComp ω W k ≫ extMor ω (AutG.val ω g) regObj := by
   apply FGModuleCat.hom_ext
   apply LinearMap.ext
   intro w
@@ -195,7 +195,7 @@ def embMor (W : FDRep ℂ (AutG ω)) : W.V ⟶ ω.obj (embObj ω W) :=
   ∑ k, embComp ω W k ≫ ω.map (biproduct.ι (fun _ : EmbIdx ω W => (regObj (D := D))) k)
 
 theorem embMor_comm (W : FDRep ℂ (AutG ω)) (g : AutG ω) :
-    Action.ρ W g ≫ embMor ω W = embMor ω W ≫ extMor ω (AutG.val ω g) (embObj ω W) := by
+    (Action.ρ W g).asHom ≫ embMor ω W = embMor ω W ≫ extMor ω (AutG.val ω g) (embObj ω W) := by
   simp only [embMor, Preadditive.comp_sum, Preadditive.sum_comp]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [reassoc_of% (embComp_comm ω W k g), Category.assoc]

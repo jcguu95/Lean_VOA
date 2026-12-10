@@ -6,7 +6,7 @@ set_option maxRecDepth 10000
 set_option linter.style.longLine false
 
 theorem d4_sumsq_020 :
-    ((d4Roots.map fun t => formL d4GL [1, 1, 0, 1] t ^ 2).sum) = 24 := by
+    ((d4Roots.map fun t => formL d4GL [1, 0, 1, 1] t ^ 2).sum) = 24 := by
   decide +kernel
 
 theorem d4_sumsq_021 :
@@ -18,7 +18,7 @@ theorem d4_sumsq_022 :
   decide +kernel
 
 theorem d4_sumsq_023 :
-    ((d4Roots.map fun t => formL d4GL [1, 2, 1, 1] t ^ 2).sum) = 24 := by
+    ((d4Roots.map fun t => formL d4GL [1, 1, 2, 1] t ^ 2).sum) = 24 := by
   decide +kernel
 
 theorem d4_chunk_01 :

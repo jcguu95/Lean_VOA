@@ -192,7 +192,8 @@ theorem rank_boundQ (m : ℕ) :
     rw [PD_map_eval]; exact rank_compress_le _ f
   have hrk' : Module.finrank ℂ
       (LinearMap.range ((PD (1 + m) f).map (Polynomial.eval c0)).mulVecLin) =
-      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := rfl
+      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := by
+    rw [Matrix.finrank_range_mulVecLin]
   have h1 : (VOA.Classification.COne.FFLower.pp (1 + m) : ℤ) =
       (Fintype.card (VermaPartitions (1 + m)) : ℤ) := rfl
   have h2 : (VOA.Classification.COne.FFLower.pp m : ℤ) =
