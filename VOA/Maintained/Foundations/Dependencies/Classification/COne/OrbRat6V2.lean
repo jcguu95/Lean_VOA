@@ -65,9 +65,7 @@ theorem V_HF (x : Sp) : ho (fo x) - fo (ho x) = (-2 : ℂ) • fo x := by
   rw [VertexOperatorAlgebra.zeroMode_apply, VertexOperatorAlgebra.zeroMode_apply, fo_eq, fo_eq,
     show (1 : ℤ) - 1 = 0 by norm_num, VertexOperatorAlgebra.zeroMode_leibniz,
     smul_h_charge (-a1 1 : (latP 1).carrier), PreVertexAlgebra.smul_smul_left, add_sub_cancel_right]
-  congr 1
-  show (((2 : ℤ) * (-1 : ℤ) : ℤ) : ℂ) = -2
-  norm_num
+  congr 1 <;> norm_num
 
 /-- `e^{3β}`. -/
 abbrev v0 : Sp := latChargeGen (latP 1) (3 : ℤ)

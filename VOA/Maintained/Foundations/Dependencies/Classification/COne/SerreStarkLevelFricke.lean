@@ -339,7 +339,8 @@ theorem fricke_fricke {N : ℕ} (hN : 0 < N) (f : ℂ → ℂ) {τ : ℂ} (hτ :
       ((4 / N : ℝ) : ℂ) ^ (1 / 2 : ℂ) * (-I * ((N : ℂ) * τ / 2)) ^ (1 / 2 : ℂ) := by
     rw [hsplit, ofReal_mul_cpow (by positivity) hz]
   have hcz : (-I * ((N : ℂ) * τ / 2)) ^ (1 / 2 : ℂ) ≠ 0 := by
-    rw [Ne, cpow_eq_zero_iff]; tauto
+    rw [cpow_def_of_ne_zero hz]
+    exact Complex.exp_ne_zero _
   simp only [fricke]
   rw [← hw, hww, hNw, hθ4, hθN, hcp]
   field_simp
