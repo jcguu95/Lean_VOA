@@ -156,7 +156,7 @@ theorem topCoeff_ExF_one (w : ℕ) {F : FockN (rank (latP m))} (hF : F ∈ ExF (
     simp at hs
   · simp [topCoeff]
   · intro x y _ _ hx hy; simp only [topCoeff, MvPolynomial.coeff_add] at hx hy ⊢; rw [hx, hy, add_zero]
-  · intro c x _ hx; simp only [topCoeff, coeff_smul, smul_eq_mul] at hx ⊢; rw [hx, mul_zero]
+  · intro c x _ hx; simp only [topCoeff, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at hx ⊢; rw [hx, mul_zero]
 
 theorem phi_ExFil_one (w : ℕ) {x : LatModuleGen (latP m)} (hx : x ∈ ExFil (latP m) 1 0) :
     phi m w x = 0 := by
@@ -261,7 +261,7 @@ theorem topCoeff_FilF (w : ℕ) {e : ℤ} (hw : e < w) {F : FockN (rank (latP m)
     omega
   · simp [topCoeff]
   · intro x y _ _ hx hy; simp only [topCoeff, MvPolynomial.coeff_add] at hx hy ⊢; rw [hx, hy, add_zero]
-  · intro c x _ hx; simp only [topCoeff, coeff_smul, smul_eq_mul] at hx ⊢; rw [hx, mul_zero]
+  · intro c x _ hx; simp only [topCoeff, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at hx ⊢; rw [hx, mul_zero]
 
 /-- **The powers of `ω`**: `ω₍₋₁₎^k 𝟙 = P_k ⊗ e⁰` with `deg P_k ≤ 2k` and
 `Φ_{2k} = 2^{−k}`. -/
@@ -348,7 +348,7 @@ theorem coeff_sigmaN (s : (ℕ × Fin (rank (latP m))) →₀ ℕ) (q : FockN (r
     (sigmaN (rank (latP m)) q).coeff s = (-1 : ℂ) ^ (s.sum fun _ k => k) * q.coeff s := by
   induction q using MvPolynomial.induction_on' with
   | monomial t c =>
-    rw [sigmaN_monomial', coeff_smul, coeff_monomial, smul_eq_mul]
+    rw [sigmaN_monomial', AddMonoidAlgebra.coeff_smul_apply, coeff_monomial, smul_eq_mul]
     split_ifs with h
     · subst h; rfl
     · simp
