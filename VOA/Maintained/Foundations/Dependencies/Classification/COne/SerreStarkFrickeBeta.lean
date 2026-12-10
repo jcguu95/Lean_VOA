@@ -622,6 +622,7 @@ theorem frickeBeta_holds (hprim : S.ψ.IsPrimitive) (hev : S.ψ.Even) (g : S.V) 
       rw [Nat.factorization_def _ (S.prime p), Nat.factorization_def _ (S.prime p),
         Nat.factorization_def _ (S.prime p)] at hD
       rw [Nat.factorization_def _ (S.prime p)] at hle
+      simp only [Nat.padicValNat_def] at hp
       have := hm p
       omega
 
