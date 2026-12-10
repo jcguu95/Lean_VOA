@@ -223,6 +223,8 @@ theorem psEval_DOp (κ σ : ℂ) {Z : PowerSeries ℂ} (hZ : Z ∈ SubexpPS) {y 
     psEval_add hθ hκ hy, psEval_C_mul, psEval_C_mul,
     psEval_sub SubexpPS.one_mem X_mem_subexp hy, psEval_one, psEval_X]
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **`d/dt ∘ Ev = Ev ∘ DOp`** on the overlap domain. -/
 theorem hasDerivAt_Ev (κ σ : ℂ) {Z : PowerSeries ℂ} (hZ : Z ∈ SubexpPS) {t : ℂ}
     (ht : t ∈ overlapDomain) : HasDerivAt (Ev κ σ Z) (Ev κ σ (DOp κ σ Z) t) t := by

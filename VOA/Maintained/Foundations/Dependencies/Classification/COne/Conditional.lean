@@ -491,6 +491,8 @@ theorem eta_S {τ : ℂ} (hτ : 0 < τ.im) :
   have := ModularForm.eta_comp_eq_csqrt_I_inv hτ
   simpa using this
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **`S`-transformation of `θ_{n₀,r,t}/η`** (B1 + Mathlib's `η(-1/τ)`), GR (3.15):
 `θ_{n₀,r,t}(-1/τ)/η(-1/τ) = (r√(2t))⁻¹ Σ_{j mod r} e^{2πi j n₀/r} θ_{j,r,1/(4tr²)}(τ)/η(τ)`. -/
 theorem theta_div_eta_S (n₀ : ℤ) (r : ℕ) [NeZero r] {t : ℝ} (ht : 0 < t) {τ : ℂ}
@@ -514,8 +516,10 @@ theorem theta_div_eta_S (n₀ : ℤ) (r : ℕ) [NeZero r] {t : ℝ} (ht : 0 < t)
   rw [← Finset.sum_div]
   field_simp
   congr 1
-  refine Finset.sum_congr rfl fun x _ => ?_
-  ring_nf
+  funext x
+  congr 1
+  congr 1
+  ring
 
 
 /-! ## 3. Elementary facts about modular data -/

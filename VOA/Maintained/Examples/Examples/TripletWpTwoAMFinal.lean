@@ -27,6 +27,10 @@ open VOA.LatGen.WpTwoVirasoroCoords
 
 private noncomputable abbrev Ltwo : IntegralLattice := latP 2
 
+set_option maxRecDepth 8192 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- Reassemble the state identity from the collected normal-product ledger. -/
 theorem amTwoCoordinateIdentity_of_hProductExpected (hp : 1 ≤ 2)
     (hH : (tripletLatticeVOA 2 hp).smul (Htrip 2) (-5) (Htrip 2) =
