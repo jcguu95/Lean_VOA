@@ -118,10 +118,10 @@ def LengthLETwoTowerIndex (N : ℕ) := {m : ℕ // 1 ≤ m ∧ 2 * m ≤ N}
 instance (N : ℕ) : DecidableEq (LengthLETwoTowerIndex N) := Subtype.instDecidableEq
 
 noncomputable instance (N : ℕ) : Fintype (LengthLETwoTowerIndex N) := by
-  exact Fintype.ofFinset
+  exact Fintype.ofFinset (p := {m : ℕ | 1 ≤ m ∧ 2 * m ≤ N})
     ((Finset.range (N + 1)).filter fun m => 1 ≤ m ∧ 2 * m ≤ N) (by
       intro m
-      simp only [Finset.mem_filter, Finset.mem_range]
+      simp only [Finset.mem_filter, Finset.mem_range, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨-, hm⟩
         exact hm
