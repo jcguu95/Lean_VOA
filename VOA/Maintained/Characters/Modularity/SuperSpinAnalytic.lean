@@ -293,6 +293,7 @@ theorem tendstoUniformlyOn_spinQAnalytic (p : SpinPair) (k : Nat) {c : Real} (hc
           (mul_nonneg hC0 (pow_nonneg (lt_trans zero_lt_one (one_lt_qAux hrpos hr1)).le N))
     _ = C * (qAux r * r) ^ N := by rw [mul_pow]; ring
 
+set_option maxHeartbeats 1000000 in
 theorem differentiableOn_spinQAnalytic (p : SpinPair) (k : Nat) :
     DifferentiableOn Complex (spinQAnalytic p k) (imGT 0) := by
   have heq : spinQAnalytic p k =
