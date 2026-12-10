@@ -137,6 +137,8 @@ theorem smul_eq_self_imp {X : Matrix ι ι ℂ} (hX : IsUnit X) [Nonempty ι] {c
   have := congrFun (congrFun h1 i) i
   simpa using! this
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **DLN §4.3: the scaled twist law forces `β = 1` and the Galois word.** -/
 theorem galoisWord_of_scaledTwist (ρ : SL2Z →* Matrix ι ι ℂ) {n : ℕ}
     (hk : KernelContainsGamma ρ n) {a b : ℤ} (hab : a * b ≡ 1 [ZMOD n]) (σ : ℂ ≃+* ℂ)
@@ -256,6 +258,10 @@ theorem galoisWord_of_scaledTwist (ρ : SL2Z →* Matrix ι ι ℂ) {n : ℕ}
     have : IsUnit (G * ρ ModularGroup.T) := hGU.mul htU
     rw [htw] at this
     exact not_isUnit_zero this
+  have conj_mul (A B : Matrix ι ι ℂ) :
+      (G * A * Gi) * (G * B * Gi) = G * (A * B) * Gi := by
+    simp only [mul_assoc]
+    rw [← mul_assoc Gi G, hGiG, one_mul]
   have hβ3 : β * β * β = 1 := by
     have hcube := congrArg (fun X => mapσ σ (mapσ σ X)) (congrArg ρ ST_cube)
     simp only [map_mul] at hcube
@@ -268,10 +274,7 @@ theorem galoisWord_of_scaledTwist (ρ : SL2Z →* Matrix ι ι ℂ) {n : ℕ}
     rw [h1, h2] at hcube
     have h3 : G * s * Gi * (β⁻¹ • (G * ρ ModularGroup.T * Gi)) =
         β⁻¹ • (G * (s * ρ ModularGroup.T) * Gi) := by
-      rw [mul_smul_comm]
-      congr 1
-      simp only [mul_assoc]
-      rw [← mul_assoc Gi G, hGiG, one_mul]
+      rw [mul_smul_comm, conj_mul]
     rw [h3] at hcube
     have hst := congrArg ρ ST_cube
     simp only [map_mul] at hst
@@ -281,14 +284,9 @@ theorem galoisWord_of_scaledTwist (ρ : SL2Z →* Matrix ι ι ℂ) {n : ℕ}
         (β⁻¹ • (G * (s * ρ ModularGroup.T) * Gi)) =
         (β⁻¹ * β⁻¹ * β⁻¹) • (G * (s * s) * Gi) := by
       simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
-      congr 1
-      · ring
-      rw [← hst]
+      rw [conj_mul, conj_mul, hst]
       simp only [mul_assoc]
-      rw [← mul_assoc Gi G, hGiG, one_mul, ← mul_assoc Gi G, hGiG, one_mul]
-    have rhs : G * s * Gi * (G * s * Gi) = G * (s * s) * Gi := by
-      simp only [mul_assoc]
-      rw [← mul_assoc Gi G, hGiG, one_mul]
+    have rhs : G * s * Gi * (G * s * Gi) = G * (s * s) * Gi := conj_mul s s
     rw [lhs, rhs] at hcube
     have hXU : IsUnit (G * (s * s) * Gi) :=
       (hGU.mul (hsU.mul hsU)).mul ⟨⟨Gi, G, hGiG, hGGi⟩, rfl⟩

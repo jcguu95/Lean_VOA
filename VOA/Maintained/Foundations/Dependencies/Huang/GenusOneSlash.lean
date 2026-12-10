@@ -50,6 +50,8 @@ theorem deriv_sSlash (α : ℂ) {f : ℂ → ℂ}
   have hcomp := ((hf _ (mobiusC_mem_imGT ModularGroup.S hz)).differentiableAt
     ((isOpen_imGT 0).mem_nhds (mobiusC_mem_imGT ModularGroup.S hz))).hasDerivAt.comp z
       (hasDerivAt_mobiusC ModularGroup.S hz)
+  have hden : denomC ModularGroup.S z = z := by simp [denomC, ModularGroup.S]
+  rw [hden] at hcomp
   have hd := (hpow.mul hcomp).deriv
   change _root_.deriv (sSlash α f) z = _ at hd
   rw [hd]
@@ -57,7 +59,7 @@ theorem deriv_sSlash (α : ℂ) {f : ℂ → ℂ}
   rw [Complex.cpow_sub _ _ hz0, Complex.cpow_one]
   simp only [denomC, ModularGroup.S, Matrix.of_apply, Matrix.cons_val_one,
     Matrix.cons_val_zero, Int.cast_one, Int.cast_zero, one_mul, add_zero,
-    mul_one, zpow_neg, zpow_ofNat]
+    mul_one, _root_.zpow_neg, zpow_ofNat, inv_pow]
   ring
 
 /-- The quasimodular anomaly cancels for complex weights as well. -/

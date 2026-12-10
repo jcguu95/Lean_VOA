@@ -144,9 +144,11 @@ theorem restrict_span_nondegenerate_of_orthogonal_family {ι : Type*}
   apply LinearMap.IsOrthoᵢ.nondegenerate_of_not_isOrtho_basis_self e
   · rw [LinearMap.isOrthoᵢ_def]
     intro i j hij
-    simpa [e, LinearMap.IsOrtho] using! horth i j hij
+    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e j) = 0
+    simpa [e] using! horth i j hij
   · intro i
-    simpa [e, LinearMap.IsOrtho] using! hdiag i
+    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e i) ≠ 0
+    simpa [e] using! hdiag i
 
 end OrthogonalPositivity
 

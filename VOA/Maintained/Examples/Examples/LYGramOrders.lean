@@ -73,6 +73,8 @@ theorem factorA (u v : ℕ) (t : ℂ) (ht : t ≠ 0) :
   · simp only [if_neg h1, if_neg h2]
     ring
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 theorem gA_cont (u v : ℕ) : ContinuousAt (gA u v) t0 := by
   unfold gA
   refine ContinuousAt.div (ContinuousAt.mul ?_ ?_) (continuousAt_const.mul continuousAt_id)
@@ -136,6 +138,8 @@ theorem factorB (u v : ℕ) (t : ℂ) (ht : t ≠ 0) :
   · simp only [if_neg h1, if_neg h2]
     ring
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 theorem gB_cont (u v : ℕ) : ContinuousAt (gB u v) t0 := by
   unfold gB
   refine ContinuousAt.div (ContinuousAt.mul ?_ ?_) (continuousAt_const.mul continuousAt_id)

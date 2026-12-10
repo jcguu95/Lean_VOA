@@ -186,7 +186,7 @@ theorem exists_sing_of_ne (G : ModeGrading ρ Mdeg) (K : Submodule ℂ M)
   have hdie : ∃ j, u j = 0 := by
     by_contra hall
     push Not at hall
-    have hinf : Set.Infinite H.HasEigenvalue := by
+    have hinf : Set.Infinite {x : ℂ | H.HasEigenvalue x} := by
       refine Set.infinite_of_injective_forall_mem (f := fun j : ℕ => c - 2 * (j : ℂ)) ?_ ?_
       · intro i j hij
         simp only [sub_right_inj, mul_eq_mul_left_iff, OfNat.ofNat_ne_zero, or_false,

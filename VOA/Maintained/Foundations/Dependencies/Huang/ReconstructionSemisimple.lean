@@ -4,6 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 import VOA.Maintained.Foundations.Dependencies.Huang.ReconstructionPairing
+import Mathlib.Algebra.Algebra.TransferInstance
 import Mathlib.LinearAlgebra.FreeModule.Basic
 
 /-!
@@ -86,8 +87,15 @@ variable (ω : D ⥤ FGModuleCat ℂ)
 /-- The algebra `∏_i End(ω X_i)` of natural endomorphisms of `ω`. -/
 def RAlg := ∀ i : F.ι, (ω.obj (F.simple i) ⟶ ω.obj (F.simple i))
 
-instance : Ring (RAlg ω) := inferInstanceAs (Ring (∀ i : F.ι, End (ω.obj (F.simple i))))
-instance : Algebra ℂ (RAlg ω) := inferInstanceAs (Algebra ℂ (∀ i : F.ι, End (ω.obj (F.simple i))))
+/-- Transport endomorphism operations through the End wrapper. -/
+private def RAlg.endEquiv : RAlg ω ≃ (∀ i : F.ι, End (ω.obj (F.simple i))) where
+  toFun a i := End.of (a i)
+  invFun a i := (a i).asHom
+  left_inv a := rfl
+  right_inv a := rfl
+
+instance : Ring (RAlg ω) := (RAlg.endEquiv ω).ring
+instance : Algebra ℂ (RAlg ω) := Equiv.algebra ℂ (RAlg.endEquiv ω)
 instance : Module.Finite ℂ (RAlg ω) :=
   inferInstanceAs (Module.Finite ℂ (∀ i : F.ι, (ω.obj (F.simple i) ⟶ ω.obj (F.simple i))))
 
@@ -102,9 +110,9 @@ instance : Module.Finite ℂ (RAlg ω) :=
 @[ext] theorem RAlg.ext {a b : RAlg ω} (h : ∀ i, a i = b i) : a = b := funext h
 
 theorem end_add_comp {V W : FGModuleCat ℂ} (x y : End V) (g : V ⟶ W) :
-    (x + y) ≫ g = x ≫ g + y ≫ g := Preadditive.add_comp _ _ _ _ _ _
+    (x + y).asHom ≫ g = x.asHom ≫ g + y.asHom ≫ g := Preadditive.add_comp _ _ _ _ _ _
 theorem end_smul_comp {V W : FGModuleCat ℂ} (t : ℂ) (x : End V) (g : V ⟶ W) :
-    (t • x) ≫ g = t • (x ≫ g) := Linear.smul_comp _ _ _ _ _ _
+    (t • x).asHom ≫ g = t • (x.asHom ≫ g) := Linear.smul_comp _ _ _ _ _ _
 
 variable [ω.Additive] [ω.Linear ℂ]
 
@@ -208,14 +216,23 @@ theorem extMor_eq_sum (a : RAlg ω) {X : D} (d : Decomp X) :
 
 /-- `ext` as an algebra homomorphism `RAlg ω →ₐ[ℂ] End (ω X)`. -/
 def extAlgHom (X : D) : RAlg ω →ₐ[ℂ] End (ω.obj X) where
-  toFun a := extMor ω a X
-  map_one' := extMor_one ω X
-  map_mul' a b := by rw [extMor_mul, End.mul_def]
-  map_zero' := extMor_zero ω X
-  map_add' a b := extMor_add ω a b X
+  toFun a := End.of (extMor ω a X)
+  map_one' := by
+    apply End.ext
+    exact extMor_one ω X
+  map_mul' a b := by
+    apply End.ext
+    exact extMor_mul ω a b X
+  map_zero' := by
+    apply End.ext
+    exact extMor_zero ω X
+  map_add' a b := by
+    apply End.ext
+    exact extMor_add ω a b X
   commutes' t := by
-    change extMor ω (t • 1) X = t • (1 : End (ω.obj X))
-    rw [extMor_smul, extMor_one]; rfl
+    apply End.ext
+    change extMor ω (t • 1) X = t • (𝟙 (ω.obj X))
+    rw [extMor_smul, extMor_one]
 
 /-- `ext` as a linear map. -/
 def extLin (X : D) : RAlg ω →ₗ[ℂ] (ω.obj X ⟶ ω.obj X) where

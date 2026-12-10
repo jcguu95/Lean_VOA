@@ -355,6 +355,8 @@ theorem c2_pair_ιm' (c ν μ : ℂ) (f : M₀ →ₗ[ℂ] ℂ) (w₁ : M₁) (w
   c2_ιm'_geom_van (F := normalizedCoeff (pairY₁ (M₀ := M₀)) (pairY₂ P ZT) XY c ν μ f
     w₁ w₂ w₃ w₄ N₀ s) (fun m n => c2_normalizedSeries _ _ _ _ _ _ _ _ _ _ m n) k m n
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- Reindexing `(a,b) ↔ (i,k) = (a-b, b+l)` for the second-slot move of the pair chart. -/
 theorem sum_pairZ_reindex (l M N I K : ℕ) (hI : M < I) (hK : N + l < K) (F : ℤ → ℤ → ℂ)
     (hF : ∀ x y, x < 0 ∨ y < 0 → F x y = 0) :
@@ -434,6 +436,8 @@ theorem sum_pairZ_reindex (l M N I K : ℕ) (hI : M < I) (hK : N + l < K) (F : �
   · intro x _ hne
     exact hval x.1 x.2 (hle x hne)
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **Second slot move** of the pair chart (`u₋₁ z`). -/
 theorem pairSeries_two
     (hP : IsIntertwiningOperator AU AV A₀ P)
@@ -613,6 +617,8 @@ theorem pairSeries_two
   rw [hout, hone, hfour, hthree]
   ring
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- Reindexing `(a,b) ↔ (i,j) = (b, a-b+k)` for the third-slot move of the pair chart. -/
 theorem sum_pairX_reindex (k M N I J : ℕ) (M' N' : ℤ) (hM : M' = M + k) (hN : N' = N)
     (hI : N < I) (hJ : M + k < J) (F : ℤ → ℤ → ℂ)
@@ -689,6 +695,8 @@ theorem sum_pairX_reindex (k M N I J : ℕ) (M' N' : ℤ) (hM : M' = M + k) (hN 
   · intro x _ hne
     exact hval x.1 x.2 (hle x hne)
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **Third slot move** of the pair chart (`u₋₁ x`): the two-dimensional coefficients
 `(xy)^{1+j}(1+xy)^{-1-j}` and `x^{k+1}y^{k+1}(1 - x(1-y))^{-k-1}` appear. -/
 theorem pairSeries_three

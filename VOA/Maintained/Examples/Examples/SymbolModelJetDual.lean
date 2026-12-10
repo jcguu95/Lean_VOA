@@ -54,6 +54,8 @@ theorem evalBase_killU (Q : JetPoly) : evalBase (killU Q) = evalBase Q := by
     · rfl
   exact AlgHom.congr_fun h Q
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 theorem killU_jetDer_h (m : ℕ) (Q : JetPoly) :
     killU (jetDer (2, m) Q) = jetDer (2, m) (killU Q) := by
   induction Q using MvPolynomial.induction_on with

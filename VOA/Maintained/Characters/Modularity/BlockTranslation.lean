@@ -65,6 +65,8 @@ theorem mem_imGT_add_one {z : ℂ} (hz : z ∈ imGT 0) : z + 1 ∈ imGT 0 := by
   simp only [imGT, Set.mem_setOf_eq] at hz ⊢
   simpa using hz
 
+set_option maxHeartbeats 2000000 in
+-- The expanded proof exceeds the default elaboration budget at this toolchain.
 /-- **The block conditions are `T`-stable.** -/
 theorem IsAnalyticBlock.translate (hF : IsAnalyticBlock W F) :
     IsAnalyticBlock W (blockTranslate F) where
@@ -80,20 +82,13 @@ theorem IsAnalyticBlock.translate (hF : IsAnalyticBlock W F) :
     exact congrFun (hF.vanish ka hka a ha v) (z + 1)
   negTwo := fun ka hka a ha v z hz => by
     have h := hF.negTwo ka hka a ha v (z + 1) (mem_imGT_add_one hz)
-    refine Eq.trans ?_ h
-    congr 1
-    refine finsum_congr (fun m => ?_)
-    rw [zhuGC_add_one]
-    rfl
+    simpa only [blockTranslate, zhuGC_add_one] using h
   omega := fun v z hz => by
     have h := hF.omega v (z + 1) (mem_imGT_add_one hz)
     have hd : _root_.deriv (blockTranslate F v) z = _root_.deriv (F v) (z + 1) :=
       deriv_comp_add_const (f := F v) (a := 1) (x := z)
     rw [show blockTranslate F (Lsq W (-2) v) z = F (Lsq W (-2) v) (z + 1) from rfl, h, hd]
-    congr 1
-    refine finsum_congr (fun m => ?_)
-    rw [zhuGC_add_one]
-    rfl
+    simp only [blockTranslate, zhuGC_add_one]
 
 /-- Translation as a `ℂ`-linear endomorphism of `𝒱 → ℂ → ℂ`. -/
 def blockTranslateₗ : (𝒱 → ℂ → ℂ) →ₗ[ℂ] (𝒱 → ℂ → ℂ) where
