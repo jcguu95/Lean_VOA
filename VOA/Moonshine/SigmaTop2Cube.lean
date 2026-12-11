@@ -36,7 +36,6 @@ attribute [-instance] instCommGroupOfIsSimpleGroupOfIsNilpotent
 set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
-set_option maxHeartbeats 10000000
 
 namespace VOA.Moonshine.SigmaTop
 
@@ -143,10 +142,23 @@ theorem Qa_bp_mem (hβ : gv β = ind D) {S : Finset (Fin 24)} (hS : S ⊆ D) {i 
     Qscr golayN (golayRoot i) (bp β S) = bp β (S.erase i) := by
   have hf : golayN.form (golayRoot i) (β - dl S) = -1 := by
     rw [form_root_sub β hβ]; simp [ind, hi, hS hi]
-  rw [bp, map_smul, Qscr_of_form_neg_one hf, smul_smul, bp]
+  have hscreen : Qscr golayN (golayRoot i) (bp β S) =
+      (nuC β S * εN (golayRoot i) (β - dl S)) •
+        latChargeGen golayN (golayRoot i + (β - dl S)) := by
+    calc
+      Qscr golayN (golayRoot i) (bp β S)
+          = nuC β S • Qscr golayN (golayRoot i) (latChargeGen golayN (β - dl S)) :=
+        (Qscr golayN (golayRoot i)).map_smul (nuC β S) _
+      _ = nuC β S • (εN (golayRoot i) (β - dl S) •
+          latChargeGen golayN (golayRoot i + (β - dl S))) :=
+        congrArg (fun y : LatModuleGen golayN => nuC β S • y) (Qscr_of_form_neg_one hf)
+      _ = (nuC β S * εN (golayRoot i) (β - dl S)) •
+          latChargeGen golayN (golayRoot i + (β - dl S)) :=
+        smul_smul _ _ _
+  rw [hscreen, bp]
   have e1 : golayRoot i + (β - dl S) = β - dl (S.erase i) := by rw [dl_erase hi]; abel
   rw [e1]
-  congr 1
+  refine congrArg (fun c : ℂ => c • latChargeGen golayN (β - dl (S.erase i))) ?_
   have hn := nuC_insert β (Finset.notMem_erase i S)
   rw [Finset.insert_erase hi] at hn
   rw [hn]
@@ -172,11 +184,31 @@ theorem Qm_bp_not (hβ : gv β = ind D) {S : Finset (Fin 24)} {i : Fin 24} (hiD 
     golayEps i • Qscr golayN (-golayRoot i) (bp β S) = bp β (insert i S) := by
   have hf : golayN.form (-golayRoot i) (β - dl S) = -1 := by
     rw [form_negroot_sub β hβ]; simp [ind, hi, hiD]
-  rw [bp, map_smul, Qscr_of_form_neg_one hf, smul_smul, smul_smul, bp, nuC_insert β hi]
+  have hscreen : golayEps i • Qscr golayN (-golayRoot i) (bp β S) =
+      ((golayEps i * nuC β S) * εN (-golayRoot i) (β - dl S)) •
+        latChargeGen golayN (-golayRoot i + (β - dl S)) := by
+    calc
+      golayEps i • Qscr golayN (-golayRoot i) (bp β S)
+          = golayEps i • (nuC β S • Qscr golayN (-golayRoot i)
+              (latChargeGen golayN (β - dl S))) :=
+        congrArg (fun y : LatModuleGen golayN => golayEps i • y)
+          ((Qscr golayN (-golayRoot i)).map_smul (nuC β S) _)
+      _ = golayEps i • (nuC β S • (εN (-golayRoot i) (β - dl S) •
+          latChargeGen golayN (-golayRoot i + (β - dl S)))) :=
+        congrArg (fun y : LatModuleGen golayN => golayEps i • (nuC β S • y))
+          (Qscr_of_form_neg_one hf)
+      _ = (golayEps i * nuC β S) • (εN (-golayRoot i) (β - dl S) •
+          latChargeGen golayN (-golayRoot i + (β - dl S))) :=
+        smul_smul _ _ _
+      _ = ((golayEps i * nuC β S) * εN (-golayRoot i) (β - dl S)) •
+          latChargeGen golayN (-golayRoot i + (β - dl S)) :=
+        smul_smul _ _ _
+  rw [hscreen, bp, nuC_insert β hi]
   have e1 : -golayRoot i + (β - dl S) = β - dl (insert i S) := by rw [dl_insert hi]; abel
   rw [e1]
   simp only [εN, latticeCocycle_neg_left]
-  congr 1; ring
+  apply congrArg (fun c : ℂ => c • latChargeGen golayN (β - dl (insert i S)))
+  ring
 
 theorem Qm_bp_mem (hβ : gv β = ind D) {S : Finset (Fin 24)} (hS : S ⊆ D) {i : Fin 24} (hi : i ∈ S) :
     Qscr golayN (-golayRoot i) (bp β S) = 0 := by
@@ -471,7 +503,8 @@ theorem golayChiMod_vecP (hβ : gv β = ind D) (h4 : 4 ∣ D.card) (φ : Fin 24 
   refine Finset.sum_congr rfl fun S hS => ?_
   have hS' := Finset.mem_powerset.mp hS
   rw [aut_smul, golayChiMod_bp β hβ h4 hS', smul_smul, smul_smul, prodC_chivec hS']
-  congr 1; ring
+  apply congrArg (fun c : ℂ => c • bp β S)
+  ring
 
 theorem golaySigma_vecP (hβ : gv β = ind D) (h4 : 4 ∣ D.card) (φ : Fin 24 → Fin 2 → ℂ) :
     golaySigma (vecP β D φ) = cD D • vecP β D (fun m => gvec (chivec (ginv (φ m)))) := by
@@ -535,10 +568,12 @@ theorem dl_full (hβ : gv β = ind D) : dl D = β + β := by
 /-- **`Θ` on a codeword state**: `Θ e^β = ξ(1_D) e^{−β}` for `β = 1_D` (`4 ∣ |D|`). -/
 theorem golayTheta_codeword (hβ : gv β = ind D) (h4 : 4 ∣ D.card) :
     golayTheta (latChargeGen golayN β) = xi (ind D) • latChargeGen golayN (-β) := by
-  rw [← vecP_up β, golayTheta_vecP β hβ h4]
+  have htheta := (congrArg golayTheta (vecP_up β (D := D)).symm).trans
+    (golayTheta_vecP β hβ h4 (fun _ => ![1, 0]))
+  rw [htheta]
   simp only [theta_local]
   rw [vecP_down, bp, nuC, dl_full β hβ, show β - (β + β) = -β by abel]
-  congr 1
+  refine congrArg (fun c : ℂ => c • latChargeGen golayN (-β)) ?_
   obtain ⟨m, hm⟩ := h4
   rw [hm, pow_mul, Complex.I_pow_four, one_pow, inv_one, mul_one]
   have h := εN_sq β β
