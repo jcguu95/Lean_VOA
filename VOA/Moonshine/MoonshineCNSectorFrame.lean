@@ -29,7 +29,7 @@ theorem hypLorentzianFrame_forward_backward :
   rintro ⟨j, a⟩
   fin_cases a <;>
     simp [hypLorentzianFrameForward, hypLorentzianFrameBackward,
-      smul_add, smul_sub, smul_smul] <;>
+      smul_add, smul_sub, smul_smul, bind₁_X_right] <;>
       match_scalars <;> ring_nf <;> norm_num [Complex.I_sq]
 
 theorem hypLorentzianFrame_backward_forward :
@@ -38,7 +38,7 @@ theorem hypLorentzianFrame_backward_forward :
   rintro ⟨j, a⟩
   fin_cases a <;>
     simp [hypLorentzianFrameForward, hypLorentzianFrameBackward,
-      smul_add, smul_sub, smul_smul] <;>
+      smul_add, smul_sub, smul_smul, bind₁_X_right] <;>
       match_scalars <;> ring_nf <;> norm_num [Complex.I_sq]
 
 def hypLorentzianFrameEquiv : hypFock ≃ₐ[ℂ] hypFock :=
