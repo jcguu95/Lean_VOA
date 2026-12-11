@@ -153,7 +153,7 @@ theorem lhs_basis {n m : leech.carrier} (hn : n ∈ halfFourChi 1) (hm : m ∈ h
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [hP_smul_left, map_smul, phiTT_hP, psi_z hn0 hm0, hP_smul_right, smul_smul, smul_smul,
     smul_smul]
-  congr 1
+  refine congrArg (fun c : ℂ => c • hP (cw l) (zz n m)) ?_
   ring
 
 theorem rhs_basis {n m : leech.carrier} (hn : n ∈ halfFourChi 1) (hm : m ∈ halfFourChi 1) :
@@ -168,7 +168,7 @@ theorem rhs_basis {n m : leech.carrier} (hn : n ∈ halfFourChi 1) (hm : m ∈ h
     Finset.smul_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [hP_smul_left, smul_smul, smul_smul, smul_smul]
-  congr 1
+  refine congrArg (fun c : ℂ => c • hP (cw l) (zz n m)) ?_
   ring
 
 /-- **The top-pair identity on the basis** `x_n, x_m` (`n, m ∈ S₁`). -/
