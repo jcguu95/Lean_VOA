@@ -53,7 +53,9 @@ lemma infinite_admissible_primes_gt {N : ℕ} (hN : 0 < N) (x : ℝ) :
   have h := Nat.infinite_setOf_prime_modEq_one hN.ne'
   have hfin : {p : ℕ | (p : ℝ) ≤ x}.Finite :=
     (Set.finite_Iic ⌊x⌋₊).subset fun p hp => Nat.le_floor hp
-  exact (h.diff hfin).mono fun p hp => ⟨hp.1.1, hp.1.2, not_le.mp hp.2⟩
+  exact (h.diff hfin).mono
+    (s := {p : ℕ | (p.Prime ∧ p ≡ 1 [MOD N]) ∧ ¬ ((p : ℝ) ≤ x)})
+    fun p hp => ⟨hp.1.1, hp.1.2, not_le.mp hp.2⟩
 
 lemma rat_mul_den_eq_num_real (q : ℚ) : (q : ℝ) * q.den = q.num := by
   exact_mod_cast Rat.mul_den_eq_num q
