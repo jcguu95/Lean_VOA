@@ -95,3 +95,9 @@ We thank **Fedor K. Popov** and **Leonardo Rastelli** for the original LeanVOA
 work. This maintained fork builds on their formalization.
 
 This project is licensed under **Apache-2.0**. See `LICENSE`.
+
+## Geometric Conway–Norton extension
+
+The default build also checks `VOA.Moonshine.MoonshineCNGeometry`. This extends the analytic Conway–Norton result to a holomorphic equivalence between the cusp compactification and the Riemann sphere, using the geometry bridge from [upstream PR #1](https://github.com/Fedor-Popov/Lean_VOA/pull/1). It uses TauCeti's standard Riemann-sphere structure and does not establish the separate identification of the VOA automorphism group with the Monster.
+
+TauCeti is pinned to `0ad56898acd612932cd1b43df90a95bf37ea0ad9`; Lean and Mathlib retain the versions in `lean-toolchain` and `lake-manifest.json`. The original nine maintained VOA entry points remain available individually. Integration validation is in progress; the earlier verification counts describe the nine-area baseline.

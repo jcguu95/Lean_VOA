@@ -17,6 +17,8 @@ package VOA where
 
 require "leanprover-community" / "mathlib" @ git "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
+require TauCeti from git "https://github.com/TauCetiProject/TauCeti.git" @ "0ad56898acd612932cd1b43df90a95bf37ea0ad9"
+
 lean_lib VOA where
   allowNonModules := true
 
@@ -61,3 +63,8 @@ lean_lib VOAExamples where
   roots := #[`VOA.Maintained.Examples]
   allowNonModules := true
 
+
+@[default_target]
+lean_lib VOAMoonshineGeometry where
+  roots := #[`VOA.Moonshine.MoonshineCNGeometry]
+  allowNonModules := true
