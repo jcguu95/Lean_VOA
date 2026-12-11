@@ -181,7 +181,8 @@ noncomputable def chargesS (t : TLeechT) : AddSubgroup lam0.carrier where
     calc Wop (a + b) t = (εN (phiR x) (phiR y) * εN (phiR x) (phiR y)) • Wop (a + b) t := by
           rw [hs, one_smul]
       _ = εN (phiR x) (phiR y) • (εN (phiR x) (phiR y) • Wop (a + b) t) := by rw [smul_smul]
-      _ = εN (phiR x) (phiR y) • ((εN (phiR x) (phiR y) * xi (x + y)) • t) := by rw [← hm]
+      _ = εN (phiR x) (phiR y) • ((εN (phiR x) (phiR y) * xi (x + y)) • t) :=
+        congrArg (fun v : TLeechT => εN (phiR x) (phiR y) • v) hm.symm
       _ = xi (x + y) • t := by rw [smul_smul, ← mul_assoc, hs, one_mul]
   neg_mem' := by
     rintro a ⟨x, hx, ha⟩
@@ -198,7 +199,7 @@ noncomputable def chargesS (t : TLeechT) : AddSubgroup lam0.carrier where
     have : Wop (-a) t = (xi x)⁻¹ • (latticeCocycle golayN (phiR x) (phiR x) • t) := by
       rw [← hm, smul_smul, inv_mul_cancel₀ hne, one_smul]
     rw [this, smul_smul]
-    congr 1
+    refine congrArg (fun c : ℂ => c • t) ?_
     rw [← hx']; field_simp
 
 theorem mem_chargesS {t : TLeechT} {a : lam0.carrier} (h : a ∈ chargesS t) {y : Fin 24 → ℤ}
@@ -260,13 +261,13 @@ theorem isSeed_of_charges {t : TLeechT} (h : ∀ j, aP 0 j ∈ chargesS t) : IsS
   · rw [AP_eq_Wop hjk, LinearMap.smul_apply, mem_chargesS (hP j k) (phiR_pair j k).symm,
       xi_pair j k, smul_smul]
     have hs := εN_sq (golayRoot j) (golayRoot k)
-    congr 1
+    refine congrArg (fun c : ℂ => c • t) ?_
     linear_combination (-(1 / 2 : ℂ)) * hs
   · rw [AM_eq_Wop hjk, LinearMap.smul_apply, mem_chargesS (hM j k) (phiR_pairM j k).symm,
       xi_pairM j k, smul_smul]
     have hs := εN_sq (golayRoot j) (golayRoot k)
     have he := golayEps_mul_self k
-    congr 1
+    refine congrArg (fun c : ℂ => c • t) ?_
     linear_combination (1 / 2 : ℂ) * (golayEps k * golayEps k) * hs + (1 / 2 : ℂ) * he
 
 /-! ## §4  Codeword relations: `W(2b_D) = ξ(1_D)` from `Θ` on the spinor `e^{1_D}` -/
