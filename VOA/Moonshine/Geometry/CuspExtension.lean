@@ -83,8 +83,8 @@ theorem continuousAt_filledCoordinate_ofCusp
   | ofQuotient p =>
     obtain ⟨z, hz, rfl⟩ := (ofQuotient_mem_cuspNhd_iff D A).mp hx
     have h := hA (D.scaling • z) ((TauCeti.Subgroup.CuspDatum.mem_horodisc D).mp hz).le
-    change S (F (Quotient.mk (orbitRel Γ ℍ) z) : OnePoint ℂ)
-    simpa only [Set.mem_ofPred_eq, Set.mem_preimage, inv_smul_smul] using h
+    change (F (Quotient.mk (orbitRel Γ ℍ) z) : OnePoint ℂ) ∈ S
+    simpa only [Set.mem_ofPred_eq, Set.mem_eq_mem, Set.mem_preimage, inv_smul_smul] using h
 
 /-- Holomorphy in the interior is unchanged by adjoining cusp points. -/
 theorem mdifferentiableAt_filledCoordinate_ofQuotient
