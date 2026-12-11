@@ -288,7 +288,7 @@ lemma summable_lipschitz_majorant :
       (jCoeffMajorant_nonneg n)) (pow_nonneg (Real.exp_pos _).le n)) (fun n => ?_)
     ((summable_jCoeffMajorant_mul_exp one_pos).mul_left (Real.exp (2 * π)))
   have ha := jCoeffMajorant_nonneg n
-  have e1 : Real.exp (-(4 * π)) ^ n = Real.exp (n * (-(4 * π))) := (Real.exp_nat_mul _ n).symm
+  have e1 : Real.exp (-(4 * π)) ^ n = Real.exp (n * (-(4 * π))) := by rw [Real.exp_nat_mul]
   have e2 : Real.exp (2 * π) * (jCoeffMajorant n * Real.exp (-2 * π * (n + 1) * 1)) =
       jCoeffMajorant n * (Real.exp (n * (2 * π)) * Real.exp (n * (-(4 * π)))) := by
     rw [← Real.exp_add, mul_left_comm, ← Real.exp_add]
