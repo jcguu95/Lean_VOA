@@ -36,6 +36,8 @@ attribute [-instance] instCommGroupOfIsSimpleGroupOfIsNilpotent
 set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
+set_option maxHeartbeats 10000000
+
 namespace VOA.Moonshine.SigmaTop
 
 open VOA VOA.Moonshine VOA.IntegralLattice VOA.LatGen VOA.Moonshine.Triality HeisenbergN VOA.LatGen.Screen

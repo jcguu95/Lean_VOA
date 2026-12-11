@@ -195,7 +195,7 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℂ L] (S : Submodule ℂ L)
 
 /-- Words in a basis of `S` to multisets in a basis of `L`, through `T(S) ≅ U(L)` and PBW. -/
 def wordPBWEquiv : (List I →₀ ℂ) ≃ₗ[ℂ] (Multiset A →₀ ℂ) :=
-  Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toList.symm ≪≫ₗ Z.tensorAlgebra.repr.symm ≪≫ₗ
+  Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toListEquiv.symm ≪≫ₗ Z.tensorAlgebra.repr.symm ≪≫ₗ
     LinearEquiv.ofBijective (tensorGeneratorToEnveloping S).toLinearMap hbij ≪≫ₗ pbwCoordinates Y
 
 /-- **Diagonal intertwining.**  A Lie endomorphism preserving `S`, diagonal in both bases, is
@@ -208,8 +208,8 @@ theorem wordPBWEquiv_diag (φ : L →ₗ⁅ℂ⁆ L) (hφ : ∀ u ∈ S, φ u �
   set h : S →ₗ[ℂ] S := φ.toLinearMap.restrict (p := S) (q := S) hφ with hhdef
   have hh : ∀ i, h (Z i) = ν i • Z i := fun i => Subtype.ext (by simp [hhdef, hZ])
   set t := Z.tensorAlgebra.repr.symm
-    (Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toList.symm v) with ht
-  have h1 : Z.tensorAlgebra.repr.symm (Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toList.symm
+    (Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toListEquiv.symm v) with ht
+  have h1 : Z.tensorAlgebra.repr.symm (Finsupp.domLCongr (R := ℂ) (M := ℂ) FreeMonoid.toListEquiv.symm
       (finsuppDiag (fun w => (w.map ν).prod) v)) = tensorGeneratorMap S h t := by
     rw [finsuppDiag_domLCongr, LinearEquiv.symm_apply_eq]
     rw [tensorGeneratorMap, tensorAlgebra_repr_lift_diag Z h ν hh, ht,

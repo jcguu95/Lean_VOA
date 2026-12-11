@@ -149,7 +149,7 @@ theorem hasSum_qFun (z : ℍ) :
 theorem qExpansion_qFun : qExpansion 1 qFun = X := by
   ext m
   letI : FunLike (ℍ → ℂ) ℍ ℂ := ⟨id, Function.injective_id⟩
-  exact (qExpansion_coeff_unique (F := ℍ → ℂ) (h := 1) qFun one_pos analyticAt_qFun hasSum_qFun
+  exact (qExpansion_coeff_unique (f := qFun) (h := 1) one_pos analyticAt_qFun hasSum_qFun
     m).symm
 
 theorem analyticAt_Δ : AnalyticAt ℂ (cuspFunction 1 (discriminant : ℍ → ℂ)) 0 := by

@@ -48,7 +48,7 @@ theorem mem_MV3_weight_int {k : ℤ} {x : frameSector 1} :
   rw [mem_MV3_weight, adjWeight_cast]
 
 /-- The weight-raising products of lower-weight states of `MV3`, inside `V_Λ⁺`. -/
-def Lv (n : ℤ) : Set VPlus := (frameSector 1).subtype '' lowerProdM MV3 n
+noncomputable def Lv (n : ℤ) : Set VPlus := (frameSector 1).subtype '' lowerProdM MV3 n
 
 theorem span_Lv_eq (n : ℤ) :
     span ℂ (Lv n) = (span ℂ (lowerProdM MV3 n)).map (frameSector 1).subtype :=
