@@ -67,9 +67,11 @@ theorem yAN_mem (a : lam0.carrier) : yAN a ∈ (orbifold golayK).carrier := by
       smul_smul, tc_neg, eV_neg, add_comm]
     have he := charVal_ne_zero lam0 golayE a
     have ht := tc_ne_zero a
-    congr 1
-    · congr 1; field_simp
-    · congr 1; field_simp
+    refine congrArg₂ (fun v w : LatModuleGen golayN => v + w) ?_ ?_
+    · refine congrArg (fun c : ℂ => c • latChargeGen golayN (inclN a)) ?_
+      field_simp
+    · refine congrArg (fun c : ℂ => c • latChargeGen golayN (inclN (-a))) ?_
+      field_simp
 
 /-- `yAN` as a state of the orbifold. -/
 noncomputable def yA (a : lam0.carrier) : (orbifold golayK).carrier := ⟨yAN a, yAN_mem a⟩
@@ -290,7 +292,8 @@ theorem golaySigma_yAN {S : Finset (Fin 24)} (h : Even S.card) (hS : S ⊆ D) :
     Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun S' _ => ?_
   rw [smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul, coefS]
-  congr 1; ring
+  apply congrArg (fun c : ℂ => c • bp (inclN (bAD hDA)) S')
+  ring
 
 open Classical in
 theorem coef_odd_zero {S S' : Finset (Fin 24)} (h : Even S.card) (hS : S ⊆ D) (hS' : S' ⊆ D)
@@ -666,7 +669,7 @@ theorem term_eval {t : TLeechT} (ht : IsSeed t) {S S' : Finset (Fin 24)} (h : _r
       = (C0 hDA S n * ∏ i ∈ S', zetaS S n i) • eL n (Wop (bAD hDA) t) := by
   rw [tauStar, map_smul, eL_comm_apply, eL_eq_Wop, Wop_aSA_seed hDA ht he', map_smul, map_smul,
     smul_smul, smul_smul, smul_smul, smul_smul]
-  congr 1
+  refine congrArg (fun c : ℂ => c • _) ?_
   rw [KS, coef_even hDA hD8 h hS hS' he', form_sign hDA he', prod_zetaS, C0]
   have hn := nuC_eps_xi hDA hS'
   have htc : tc (aSA hDA S') * (tc (aSA hDA S'))⁻¹ = 1 := mul_inv_cancel₀ (tc_ne_zero _)
@@ -860,7 +863,8 @@ theorem lhs_term {t : TLeechT} (ht : IsSeed t) {S : Finset (Fin 24)} (h : _root_
   rw [phiV3_frameX0P_any (tauStar_neg t) h0' h4', ← hP_smul_right, tauStar, smul_comm,
     eps_eL_add _ _ ⟨-1, by rw [hf]; norm_num⟩, eL_eq_Wop, Wop_aSA_seed hDA ht h, map_smul, map_smul,
     smul_smul, smul_smul]
-  congr 2
+  refine congrArg (hP (cw (blk (inclΛ (aSA hDA S) + n)))) ?_
+  refine congrArg (fun c : ℂ => c • _) ?_
   rw [← tc_eps_xi_eq hDA hS]; ring
 
 /-! ## §14  The normalisation `c⋆` along octad moves -/
@@ -996,7 +1000,7 @@ theorem octad_out {t : TLeechT} (ht : IsSeed t) {S : Finset (Fin 24)} (h : _root
         (form_self_add (form_aSA_self hDA hD8 ⟨m, hm⟩ hS) h4 hf) ?_
       rw [lv_add, Pi.add_apply, hlb, zero_add]; exact int_sq_nine hn3
     rw [hblk, hP_smul_right]
-    congr 1
+    refine congrArg (fun c : ℂ => c • _) ?_
     have hc := cE_aSA_add hDA ⟨m, hm⟩ hS hn0
     have hsg : sgnBlk (inclΛ (aSA hDA S) + n) = sgnBlk n := by
       rw [sgnBlk, sgnBlk, hblk, lv_add, Pi.add_apply, hlb, zero_add]
@@ -1034,7 +1038,7 @@ theorem octad_out {t : TLeechT} (ht : IsSeed t) {S : Finset (Fin 24)} (h : _root
       have heL : eL (-n) (Wop (bAD hDA) t) = eL n (Wop (bAD hDA) t) :=
         congrArg (fun f : End ℂ TLeechT => f (Wop (bAD hDA) t)) (eT_neg leech leech_even leech_isUnit_det_gramMat n)
       rw [hblk, heL, hP_smul_right]
-      congr 1
+      refine congrArg (fun c : ℂ => c • _) ?_
       have hc := cE_aSA_add hDA ⟨m, hm⟩ hS hn0'
       have hsg : sgnBlk (inclΛ (aSA hDA S) + -n) = sgnBlk (-n) := by
         rw [sgnBlk, sgnBlk, hblk, blk_neg, hlbn, lv_neg, Pi.neg_apply]
@@ -1242,7 +1246,7 @@ theorem octad_in {t : TLeechT} (ht : IsSeed t) {S : Finset (Fin 24)} (h : _root_
         (form_self_add (form_aSA_self hDA hD8 ⟨m, hm⟩ hS) h4 hf)
         (by rw [hlvl₀]; split_ifs <;> norm_num)
     rw [hblk, hP_smul_right, ← neg_smul]
-    congr 1
+    refine congrArg (fun c : ℂ => c • _) ?_
     have hc := cE_aSA_add hDA ⟨m, hm⟩ hS hn0
     have hnb : lv n b = (if b ∈ S then -1 else 1) * (-3) := lv_eq_of_pS hpb3
     have hsgn : sgnBlk n = -(if b ∈ S then (-1 : ℂ) else 1) := by
@@ -1337,7 +1341,7 @@ theorem octad_in {t : TLeechT} (ht : IsSeed t) {S : Finset (Fin 24)} (h : _root_
       have heL : eL (-n) (Wop (bAD hDA) t) = eL n (Wop (bAD hDA) t) :=
         congrArg (fun f : End ℂ TLeechT => f (Wop (bAD hDA) t)) (eT_neg leech leech_even leech_isUnit_det_gramMat n)
       rw [hblk, heL, hP_smul_right, ← neg_smul]
-      congr 1
+      refine congrArg (fun c : ℂ => c • _) ?_
       have hc := cE_aSA_add hDA ⟨m, hm⟩ hS hn0'
       have hnb : lv n b = (if b ∈ S then -1 else 1) * 3 := lv_eq_of_pS hpb3
       have hsgn : sgnBlk (-n) = -(if b ∈ S then (-1 : ℂ) else 1) := by
