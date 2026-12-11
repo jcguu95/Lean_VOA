@@ -56,10 +56,9 @@ def sigmaGradedLetters {κ : Type*} (ι : κ → Type*) [∀ s, Finite (ι s)] (
       have hs : s = s0 := hd hx
       subst hs
       exact ⟨i, rfl⟩
-    · convert Set.finite_empty
-      ext x
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
-      exact fun hx => h ⟨x.1, hx⟩
+    · refine (Set.finite_empty : (∅ : Set (Σ s, ι s)).Finite).subset ?_
+      intro x hx
+      exact (h ⟨x.1, hx⟩).elim
 
 theorem sum_sigma_fiber {κ : Type*} {ι : κ → Type*} (d : κ → ℕ × ℕ) (hd : Function.Injective d)
     (F : (Σ s, ι s) → ℂ) (s0 : κ) [Fintype (ι s0)] (S : Finset (Σ s, ι s))
