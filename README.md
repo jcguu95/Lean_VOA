@@ -1,103 +1,143 @@
 # LeanVOA: A Modular Library for VOA Research
 
-This is a maintained fork of LeanVOA, providing definitions, constructions, and
-formalized theorems about vertex operator algebras (VOAs). Its purpose is to
-support new VOA research and formalization in Lean.
+This maintained fork of LeanVOA provides definitions, constructions, and
+formalized theorems about vertex operator algebras. It supports VOA research
+and formalization in Lean, with nine separately importable areas and a
+Conway–Norton Moonshine extension.
 
-We organize the selected theory into nine separately importable areas, together
-with their required support modules. Researchers can use an individual area or
-import the complete maintained entry.
+We intend to maintain the library, improve its APIs, and contribute reusable
+parts to **TauCeti** incrementally.
 
-We will maintain documentation, fix issues, and update dependencies. Our medium-
-and long-term goal is to contribute reusable parts of this library to
-**TauCeti**.
+## Definition conventions
 
-## What the library provides
+The main `VertexOperatorAlgebra` API assumes **CFT type**: integer weights,
+no negative-weight states, and `V₀ = ℂ1`. The library also provides broader
+structures:
 
-The nine maintained areas cover:
+- `GradedVertexOperatorAlgebra`: integer weights, finite-dimensional weight
+  spaces, and a uniform lower bound; negative weights are allowed.
+- `NearVOA`: drops both CFT type and weight-space finite-dimensionality,
+  without requiring a uniform lower bound.
+- `SuperNearVOA`: complex weights and finite-dimensional weight spaces,
+  with lower boundedness available as a separate hypothesis.
+- `OrdVModule`: complex-weight ordinary modules over the CFT-type VOA API.
 
-- Foundations and modules
-- Zhu theory and contragredient modules
-- Intertwining operators and logarithmic theory
-- Tensor categories and characters
-- Examples and constructions
+The library's `VertexAlgebra` includes translation covariance, but also
+inherits an integer grading and finite-dimensional weight spaces. It is
+therefore narrower than the ungraded notion used in some literature.
+`PreVertexAlgebra` alone does **not** contain translation covariance and
+should not be treated as the full vertex-algebra axioms.
 
-For example, character-related tools can be imported through:
+Many downstream results still take the CFT-type structure. Their current
+verification does not establish the corresponding results for every broader
+structure. Generalizing hypotheses and exposing the appropriate APIs is part
+of our maintenance work.
+
+## Imports
+
+Import an individual area or the complete maintained entry:
 
 ```lean
 import VOA.Maintained.Characters
-```
-
-The complete maintained entry is:
-
-```lean
+-- or:
 import VOA.Maintained
 ```
 
-Each area imports its required dependencies. Individual source modules can also
-be imported directly.
+The nine areas are Foundations, Modules, Zhu, Contragredient, Intertwining,
+Logarithmic, TensorCategories, Characters, and Examples. Each area imports
+its required support modules; individual source modules can also be imported
+directly.
 
-## Getting started
+For the geometric Conway–Norton result:
 
-With elan installed, obtain the Mathlib cache and build the area you need:
+```lean
+import VOA.Moonshine.MoonshineCNGeometry
+```
+
+The theorem `VOA.Moonshine.ConwayNorton.conwayNorton_geometric` turns the
+analytic Conway–Norton conditions into a holomorphic equivalence between
+TauCeti's cusp compactification and the standard Riemann sphere. On the
+interior this equivalence is the McKay–Thompson function; it retains the
+prescribed cusp value and q-normalization.
+
+This incorporates the geometry bridge from
+[upstream PR #1](https://github.com/Fedor-Popov/Lean_VOA/pull/1), adapted to
+the current toolchain and TauCeti's standard sphere structure. The theorem
+quantifies over the automorphisms of the constructed Moonshine VOA.
+Identifying that automorphism group with the Monster remains a separate
+step. The default targets do not import the project's CFSG extension.
+
+## Building
+
+With elan installed:
 
 ```sh
 lake exe cache get
-lake build +VOA.Maintained.Characters
+lake build
 ```
 
-To build the complete maintained entry:
+The default build checks both the complete maintained VOA entry and the
+geometric Conway–Norton entry. For an individual entry:
 
 ```sh
-lake build +VOA.Maintained
+lake build +VOA.Maintained.Characters
+lake build +VOA.Moonshine.MoonshineCNGeometry
 ```
 
-Lean and Mathlib versions are pinned in `lean-toolchain`, `lakefile.lean`, and
-`lake-manifest.json` for reproducibility.
-
-## Versions and verification
-
-The current pins are:
+Dependencies are pinned for reproducibility:
 
 - **Lean 4.37.0-rc1**
 - **Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`**
+- **TauCeti `0ad56898acd612932cd1b43df90a95bf37ea0ad9`**
 
-The mathematical source snapshot `5618b28804a3` was checked on 2026-12-10:
+The TauCeti snapshot uses the same Lean version, Mathlib revision, and nine
+shared dependency revisions as this fork.
 
-- Native compilation of all **4,570 maintained modules**, with exit code 0.
-- An axiom-dependency audit of **223,562 declarations**, including
-  **128,753 theorems**.
-- No axiom dependencies beyond Lean's standard axioms:
-  `propext`, `Classical.choice`, and `Quot.sound`.
+## Verification
 
-This verification covers the nine maintained areas, their required support
-modules, and the complete maintained entry. Other historical modules and
-Moonshine extensions will be verified separately.
+The mathematical source snapshot `ff3aef63ddfa` was checked on OD on
+2026-12-11:
+
+- The default native build passed, covering **4,988 project modules**.
+- The geometric entry's closure contains **972 project modules**: the
+  previously checked 963-module analytic closure and nine new modules.
+- The nine maintained VOA areas contain **4,570 modules**; their overlap
+  with the geometric entry is counted once in the 4,988-module total.
+- An axiom-dependency audit covered all declarations originating in these
+  project modules and the **794 TauCeti modules** loaded by the combined
+  imports: **259,386 declarations**, including **161,646 theorems**.
+- No audited declaration depends on axioms beyond `propext`,
+  `Classical.choice`, and `Quot.sound`.
+
+Mathlib and Lean's own declarations are outside those declaration counts.
+The build reused matching, previously checked dependency artifacts. An
+axiom audit checks proof dependencies; mathematical interpretation of the
+definitions and theorem statements still requires review.
+
+See `maintenance/geometric-verification.json` for the tested snapshot and
+counts. After building, reproduce the declaration audit with:
+
+```sh
+lake env lean maintenance/audit-geometric.lean
+```
+
+Its output is written under `.lake/geometric-verification/`.
+Historical modules outside the default import closures are not covered.
 
 ## Maintenance and upstream plans
 
-- **Short term:** Improve API documentation and examples for researchers,
-  maintain reproducible builds and axiom audits, and prepare the first
-  foundational modules for contribution to TauCeti.
-- **Medium term:** Align foundational definitions and interfaces with Mathlib
-  and TauCeti, and prepare reusable modules as incremental upstream
-  contributions.
-- **Long term:** Gradually merge the maintained content into TauCeti, while
-  continuing to use this fork as a working library for VOA research and
-  upstream integration.
+- **Short term:** Improve documentation and examples, maintain reproducible
+  builds and audits, and review the scope of foundational definitions.
+- **Medium term:** Align foundational APIs with Mathlib and TauCeti and
+  contribute reusable modules as incremental upstream changes.
+- **Long term:** Merge maintained content into TauCeti while keeping this
+  fork useful for VOA research and upstream integration.
 
-Issue reports, documentation improvements, and new formalized results useful
-for VOA research are welcome.
+Issue reports, documentation improvements, and contributions are welcome.
 
 ## Acknowledgements and license
 
-We thank **Fedor K. Popov** and **Leonardo Rastelli** for the original LeanVOA
-work. This maintained fork builds on their formalization.
+We thank **Fedor K. Popov** and **Leonardo Rastelli** for the original
+LeanVOA work. This maintained fork builds on their formalization.
 
-This project is licensed under **Apache-2.0**. See `LICENSE`.
-
-## Geometric Conway–Norton extension
-
-The default build also checks `VOA.Moonshine.MoonshineCNGeometry`. This extends the analytic Conway–Norton result to a holomorphic equivalence between the cusp compactification and the Riemann sphere, using the geometry bridge from [upstream PR #1](https://github.com/Fedor-Popov/Lean_VOA/pull/1). It uses TauCeti's standard Riemann-sphere structure and does not establish the separate identification of the VOA automorphism group with the Monster.
-
-TauCeti is pinned to `0ad56898acd612932cd1b43df90a95bf37ea0ad9`; Lean and Mathlib retain the versions in `lean-toolchain` and `lake-manifest.json`. The original nine maintained VOA entry points remain available individually. Integration validation is in progress; the earlier verification counts describe the nine-area baseline.
+Licensed under **Apache-2.0**; see `LICENSE`.
