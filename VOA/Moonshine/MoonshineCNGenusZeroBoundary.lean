@@ -322,7 +322,7 @@ theorem false_of_halfDisc_symmetry {N : ℕ} (hN : 0 < N) (F : ReplicableFamily 
       (differentiableOn_qSeriesExt hc).comp (differentiable_affC _ _).differentiableOn
         (fun z hz => affC_im_pos hp0 0 hz)
     have hconst := eq_of_comp_eq_of_mapsTo_compact isOpen_upperHalfPlaneSet
-      (convex_halfSpace_im_gt 0).isPreconnected hGd (fun z hz => hz.2)
+      (convex_halfSpace_im_gt 0).isPreconnected hGd (fun z (hz : z ∈ H) => hz.2)
       (isCompact_closedBall c₁ (a₁ * ρ)) hKH hτK (injOn_affC_comp ha₁0.ne' hinj) hGτ hw₀ hw₀K
     -- `f` would be constant
     obtain ⟨z, w, hz, hw, hne⟩ := qSeriesExt_exists_ne hc

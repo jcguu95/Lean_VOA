@@ -65,8 +65,6 @@ theorem envWordBasis_apply (w : FreeMonoid κ) : envWordBasis hτ bS w = envWord
   simp only [AlgEquiv.toLinearEquiv_apply, map_list_prod,
     List.map_map, envWord]
   congr 1
-  refine List.map_congr_left fun k _ => ?_
-  simp
 
 include hbS in
 theorem envWordBasis_mem (w : FreeMonoid κ) :
@@ -295,7 +293,7 @@ theorem finrank_envGraded_eq_wordCount (Γ : ℕ × ℕ) :
     finrank ℂ (envGraded wt hbr Γ) = wordCount degS lowS Γ := by
   rw [finrank_envGraded_of_basis wt hbr (envWordBasis hτ bS) (fun w => (w.toList.map degS).sum)
     (envWordBasis_mem wt hbr hτ bS degS hbS) Γ
-    ((wordsAux degS lowS Γ.1 Γ).map FreeMonoid.toList.symm.toEmbedding), Finset.card_map,
+    ((wordsAux degS lowS Γ.1 Γ).map FreeMonoid.toListEquiv.symm.toEmbedding), Finset.card_map,
     wordCount]
   intro w
   rw [Finset.mem_map_equiv, mem_wordsAux degS hdegS lowS hlowS Γ.1 Γ le_rfl]
