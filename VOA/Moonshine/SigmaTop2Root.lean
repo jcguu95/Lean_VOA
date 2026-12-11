@@ -277,7 +277,7 @@ theorem sig_lV_gP {j k : Fin 24} (hjk : j ≠ k) :
   conv_lhs => rw [h]
   rw [sig_smul, sig, ← golayToV0_sigma, golaySigma0_PPN hjk, hsub, LinearEquiv.map_add, LinearEquiv.map_smul,
     LinearEquiv.map_smul, LinearEquiv.map_smul, golayToV0_HHo, golayToV0_PPN hjk, golayToV0_MMN hjk]
-  congr 1
+  refine congrArg (fun v : V0Sub.carrier => (2 * kP j k)⁻¹ • v) ?_
   simp only [smul_smul]
   module
 
@@ -293,7 +293,7 @@ theorem sig_lV_gM {j k : Fin 24} (hjk : j ≠ k) :
   conv_lhs => rw [h]
   rw [sig_smul, sig, ← golayToV0_sigma, golaySigma0_MMN hjk, LinearEquiv.map_add, hsub, LinearEquiv.map_smul,
     LinearEquiv.map_smul, LinearEquiv.map_smul, golayToV0_HHo, golayToV0_PPN hjk, golayToV0_MMN hjk]
-  congr 1
+  refine congrArg (fun v : V0Sub.carrier => (2 * kM j k)⁻¹ • v) ?_
   simp only [smul_smul]
   module
 
@@ -353,7 +353,7 @@ theorem actT_sig_lV_gP {j k : Fin 24} (hjk : j ≠ k) (m : Fin 24) (t : TLeechT)
   rw [sig_lV_gP hjk, actT_smul_left, actT_sub_left', actT_add_left, actT_smul_left, actT_smul_left,
     actT_smul_left, actT_dV_hP, actT_lV_hP (gP_mem j k) (form_gP_self hjk),
     actT_lV_hP (gM_mem j k) (form_gM_self hjk)]
-  congr 1
+  refine congrArg (fun v : TP => (2 * kP j k)⁻¹ • v) ?_
   have h := root_block_eval hjk m t hPt hMt (1 / 8) 1
   simp only [one_smul, one_mul] at h
   rw [h]
@@ -367,7 +367,7 @@ theorem actT_sig_lV_gM {j k : Fin 24} (hjk : j ≠ k) (m : Fin 24) (t : TLeechT)
   rw [sig_lV_gM hjk, actT_smul_left, actT_add_left, actT_sub_left', actT_smul_left, actT_smul_left,
     actT_smul_left, actT_dV_hP, actT_lV_hP (gP_mem j k) (form_gP_self hjk),
     actT_lV_hP (gM_mem j k) (form_gM_self hjk)]
-  congr 1
+  refine congrArg (fun v : TP => (2 * kM j k)⁻¹ • v) ?_
   have h := root_block_eval hjk m t hPt hMt (1 / 8) (-1)
   simp only [neg_smul, one_smul, sub_neg_eq_add, neg_one_mul] at h
   have e : (1 / 8 : ℂ) • hP (dL (fw j) (fw k) (cw m)) t
