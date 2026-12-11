@@ -41,6 +41,7 @@ Consumed by `SimpleVnat` (simplicity via Li's theorem).
 -/
 
 set_option linter.style.longLine false
+set_option maxHeartbeats 10000000
 
 namespace VOA.Moonshine.SimpleNat
 
