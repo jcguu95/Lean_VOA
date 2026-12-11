@@ -269,7 +269,7 @@ noncomputable def chargesU (z : TLeechT) (N : Finset (Fin 24)) : AddSubgroup lam
     have : Wop (-a) z = (xiN N x)⁻¹ • (latticeCocycle golayN (phiR x) (phiR x) • z) := by
       rw [← hm, smul_smul, inv_mul_cancel₀ hne, one_smul]
     rw [this, smul_smul]
-    congr 1
+    refine congrArg (fun c : ℂ => c • z) ?_
     rw [← hx']; field_simp
 
 theorem mem_chargesU {z : TLeechT} {N : Finset (Fin 24)} {a : lam0.carrier} (h : a ∈ chargesU z N)
@@ -665,7 +665,7 @@ theorem termTT {z : TLeechT} {N : Finset (Fin 24)}
     (KS hDA S S' * (2 : ℂ) ^ (-(4 : ℤ))) • eL (inclΛ (aSA hDA S')) z
       = (C1 hDA S * ∏ i ∈ S', (Complex.I * (sg S i * uN N i))) • Wop (bAD hDA) z := by
   rw [eL_eq_Wop, Wop_aSA_eig hDA hd he', smul_smul, smul_smul]
-  congr 1
+  refine congrArg (fun c : ℂ => c • Wop (bAD hDA) z) ?_
   rw [KS, coef_even hDA hD8 h hS hS' he', xiN, chiN_neg_ind, prod_zT, C1]
   have hn := nuC_eps_xi hDA hS'
   have htc : tc (aSA hDA S') * (tc (aSA hDA S'))⁻¹ = 1 := mul_inv_cancel₀ (tc_ne_zero _)
@@ -728,7 +728,7 @@ theorem lhsTT {s : ZMod 2} {z : TLeechT} (hz : z ∈ leechFrameT s) {N : Finset 
   have hy : eL (inclΛ (aSA hDA S)) z
       = (XS hDA S * ((∏ _i ∈ S, Complex.I) * ∏ i ∈ S, uN N i)) • Wop (bAD hDA) z := by
     rw [eL_eq_Wop, Wop_aSA_eig hDA hd h, smul_smul, xiN, chiN_neg_ind]
-    congr 1
+    refine congrArg (fun c : ℂ => c • Wop (bAD hDA) z) ?_
     have := tc_eps_xi_eq hDA hS
     rw [Finset.prod_const, I_pow_eq S.card]
     linear_combination (∏ i ∈ S, uN N i) * this
@@ -748,10 +748,12 @@ theorem lhsTT {s : ZMod 2} {z : TLeechT} (hz : z ∈ leechFrameT s) {N : Finset 
   simp only [hl]
   rw [hy]
   simp only [hP_smul_right, smul_smul, Finset.smul_sum, smul_sub]
-  congr 1
-  · congr 1; ring
+  refine congrArg₂ (fun v w : TP => v - w) ?_ ?_
+  · refine congrArg (fun c : ℂ => c • hP (cw b) (Wop (bAD hDA) z)) ?_
+    ring
   · refine Finset.sum_congr rfl fun l _ => ?_
-    congr 1; ring
+    refine congrArg (fun c : ℂ => c • hP (cw l) (Wop (bAD hDA) z)) ?_
+    ring
 
 end OctTT
 
